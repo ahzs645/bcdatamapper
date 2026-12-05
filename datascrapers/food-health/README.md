@@ -28,6 +28,14 @@ npm run food-health:geocode
 
 This uses OpenStreetMap Nominatim, skips restaurants that already have coordinates, and saves progress back to `datascrapers/food-health/output/restaurants.json`.
 
+## Refresh Interior Health Water Advisories
+
+```bash
+python3 datascrapers/food-health/fetch_interior_health_advisories.py
+```
+
+Reads the feed behind Interior Health's advisory map (https://drinkingwaterforeveryone.ca/advisorymap/) and writes the systems with an advisory to `output/water/interior_health_advisories.json`. The feed admits browsers only from that site, so PGMaps reads this snapshot; it joins each advisory to the WaterToday notice for the same system (`src/maps/pgdata/water/noticeMerge.ts`). Phone numbers and street addresses are left out.
+
 ## Useful Direct Commands
 
 ```bash
