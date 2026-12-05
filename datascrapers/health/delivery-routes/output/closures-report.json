@@ -1,0 +1,960 @@
+{
+  "graph_fingerprint": "65017dbf39184f54",
+  "years": [
+    2006,
+    2025
+  ],
+  "events": 15360,
+  "by_group": {
+    "other": 10994,
+    "landslide": 488,
+    "wind_weather": 568,
+    "fire": 445,
+    "flooding": 382,
+    "snow_avalanche_cold": 2458,
+    "smoke": 25
+  },
+  "unsnapped": 153,
+  "unsnapped_by_group": {
+    "landslide": 7,
+    "other": 88,
+    "snow_avalanche_cold": 41,
+    "fire": 8,
+    "wind_weather": 6,
+    "flooding": 3
+  },
+  "spans_capped_at_days": {
+    "limit": 120,
+    "events": 174
+  },
+  "road_stretches": 28013,
+  "group_rules": {
+    "smoke": "smoke",
+    "fire": "forest fire|wild ?fire|grass fire|fire travel advisory|^(?!.*(vehicle|structur|house|building|residential|car fire|truck fire|semi|commercial)).*\\bfire\\b",
+    "landslide": "mud ?slide|rock ?slide|landslide|falling rock|\\bslide\\b|\\bmud\\b|debris flow",
+    "flooding": "flood|wash ?out|washed out|water pooling|high water|surface water",
+    "snow_avalanche_cold": "avalanche|snow|freezing rain|black ice|winter|ice covered|almost_impassable|icy",
+    "wind_weather": "wind|adverse weather|tree on road|trees down|hydro lines down|storm|heavy rain"
+  },
+  "closure_text_rule": "\\b(road|highway|bridge|route)( is)? closed\\b|\\bclosed in both directions\\b|\\bfull closure\\b",
+  "unsnapped_events": [
+    {
+      "id": "23079",
+      "year": 2006,
+      "road": "Highway 40 Both directions",
+      "group": "landslide"
+    },
+    {
+      "id": "23251",
+      "year": 2006,
+      "road": "Highway 1 Eastbound",
+      "group": "other"
+    },
+    {
+      "id": "-4698",
+      "year": 2007,
+      "road": "Highway 1 Both directions",
+      "group": "snow_avalanche_cold"
+    },
+    {
+      "id": "-4956",
+      "year": 2007,
+      "road": "Highway 23 Both directions",
+      "group": "snow_avalanche_cold"
+    },
+    {
+      "id": "44946",
+      "year": 2007,
+      "road": "Highway 99 Both directions",
+      "group": "snow_avalanche_cold"
+    },
+    {
+      "id": "47507",
+      "year": 2007,
+      "road": "Highway 6 Both directions",
+      "group": "fire"
+    },
+    {
+      "id": "47566",
+      "year": 2007,
+      "road": "Highway 99 Both directions",
+      "group": "other"
+    },
+    {
+      "id": "47567",
+      "year": 2007,
+      "road": "Highway 99 Northbound",
+      "group": "other"
+    },
+    {
+      "id": "51442",
+      "year": 2007,
+      "road": "Highway 40 Both directions",
+      "group": "snow_avalanche_cold"
+    },
+    {
+      "id": "51457",
+      "year": 2007,
+      "road": "Highway 40 Both directions",
+      "group": "snow_avalanche_cold"
+    },
+    {
+      "id": "51460",
+      "year": 2007,
+      "road": "Highway 40 Both directions",
+      "group": "snow_avalanche_cold"
+    },
+    {
+      "id": "51558",
+      "year": 2007,
+      "road": "Highway 40 Both directions",
+      "group": "snow_avalanche_cold"
+    },
+    {
+      "id": "53385",
+      "year": 2007,
+      "road": "Highway 1 Both directions",
+      "group": "other"
+    },
+    {
+      "id": "59628",
+      "year": 2008,
+      "road": "Highway 40 Both directions",
+      "group": "snow_avalanche_cold"
+    },
+    {
+      "id": "61572",
+      "year": 2008,
+      "road": "Highway 40 Both directions",
+      "group": "snow_avalanche_cold"
+    },
+    {
+      "id": "65697",
+      "year": 2008,
+      "road": "Highway 6 Both directions",
+      "group": "landslide"
+    },
+    {
+      "id": "65935",
+      "year": 2008,
+      "road": "Highway 1 Both directions",
+      "group": "fire"
+    },
+    {
+      "id": "65990",
+      "year": 2008,
+      "road": "Highway 1 Eastbound",
+      "group": "other"
+    },
+    {
+      "id": "66168",
+      "year": 2008,
+      "road": "Highway 3 Both directions",
+      "group": "other"
+    },
+    {
+      "id": "66461",
+      "year": 2008,
+      "road": "Highway 1 Both directions",
+      "group": "other"
+    },
+    {
+      "id": "-12763",
+      "year": 2008,
+      "road": "Highway 40 Both directions",
+      "group": "other"
+    },
+    {
+      "id": "-12764",
+      "year": 2008,
+      "road": "Highway 40 Both directions",
+      "group": "other"
+    },
+    {
+      "id": "67420",
+      "year": 2008,
+      "road": "Highway 1 Both directions",
+      "group": "other"
+    },
+    {
+      "id": "73583",
+      "year": 2009,
+      "road": "Highway 3 Both directions",
+      "group": "wind_weather"
+    },
+    {
+      "id": "74512",
+      "year": 2009,
+      "road": "Highway 5 Both directions",
+      "group": "other"
+    },
+    {
+      "id": "87267",
+      "year": 2009,
+      "road": "Highway 3B Both directions",
+      "group": "other"
+    },
+    {
+      "id": "90999",
+      "year": 2010,
+      "road": "Highway 40 Both directions",
+      "group": "snow_avalanche_cold"
+    },
+    {
+      "id": "98338",
+      "year": 2010,
+      "road": "Highway 6 Both directions",
+      "group": "other"
+    },
+    {
+      "id": "99145",
+      "year": 2010,
+      "road": "Highway 20 Both directions",
+      "group": "flooding"
+    },
+    {
+      "id": "-24120",
+      "year": 2010,
+      "road": "Highway 12 Both directions",
+      "group": "other"
+    },
+    {
+      "id": "99840",
+      "year": 2010,
+      "road": "Highway 16 Both directions",
+      "group": "other"
+    },
+    {
+      "id": "106728",
+      "year": 2011,
+      "road": "Highway 5 Northbound",
+      "group": "other"
+    },
+    {
+      "id": "-24940",
+      "year": 2011,
+      "road": "Highway 3 Both directions",
+      "group": "snow_avalanche_cold"
+    },
+    {
+      "id": "110687",
+      "year": 2011,
+      "road": "Highway 40 Both directions",
+      "group": "landslide"
+    },
+    {
+      "id": "113357",
+      "year": 2011,
+      "road": "Highway 1 Eastbound",
+      "group": "other"
+    },
+    {
+      "id": "124164",
+      "year": 2012,
+      "road": "Highway 1 Both directions",
+      "group": "other"
+    },
+    {
+      "id": "-31736",
+      "year": 2012,
+      "road": "Highway 1 Both directions",
+      "group": "snow_avalanche_cold"
+    },
+    {
+      "id": "-31739",
+      "year": 2012,
+      "road": "Highway 23 Both directions",
+      "group": "snow_avalanche_cold"
+    },
+    {
+      "id": "129951",
+      "year": 2012,
+      "road": "Highway 5 Southbound",
+      "group": "other"
+    },
+    {
+      "id": "-36268",
+      "year": 2012,
+      "road": "Head Bay Road Both directions",
+      "group": "other"
+    },
+    {
+      "id": "-37966",
+      "year": 2012,
+      "road": "Highway 97 Both directions",
+      "group": "snow_avalanche_cold"
+    },
+    {
+      "id": "-39276",
+      "year": 2013,
+      "road": "Highway 97 Both directions",
+      "group": "snow_avalanche_cold"
+    },
+    {
+      "id": "-38753",
+      "year": 2013,
+      "road": "Highway 97 Both directions",
+      "group": "snow_avalanche_cold"
+    },
+    {
+      "id": "-38755",
+      "year": 2013,
+      "road": "Highway 97 Both directions",
+      "group": "snow_avalanche_cold"
+    },
+    {
+      "id": "-46279",
+      "year": 2014,
+      "road": "Highway 1 Both directions",
+      "group": "snow_avalanche_cold"
+    },
+    {
+      "id": "166482",
+      "year": 2014,
+      "road": "Highway 3 Both directions",
+      "group": "other"
+    },
+    {
+      "id": "-45760",
+      "year": 2014,
+      "road": "Highway 3 Both directions",
+      "group": "snow_avalanche_cold"
+    },
+    {
+      "id": "176504",
+      "year": 2014,
+      "road": "Highway 5 Northbound",
+      "group": "other"
+    },
+    {
+      "id": "176459",
+      "year": 2014,
+      "road": "Highway 5 Southbound",
+      "group": "other"
+    },
+    {
+      "id": "174626",
+      "year": 2014,
+      "road": "Highway 5A Both directions",
+      "group": "other"
+    },
+    {
+      "id": "-46171",
+      "year": 2014,
+      "road": "Highway 23 Both directions",
+      "group": "snow_avalanche_cold"
+    },
+    {
+      "id": "171199",
+      "year": 2014,
+      "road": "Highway 29 Both directions",
+      "group": "fire"
+    },
+    {
+      "id": "195391",
+      "year": 2015,
+      "road": "Highway 40 Both directions",
+      "group": "landslide"
+    },
+    {
+      "id": "249653",
+      "year": 2017,
+      "road": "Highway 99 Both directions",
+      "group": "fire"
+    },
+    {
+      "id": "drivebc.ca/270973",
+      "year": 2018,
+      "road": "Highway 1",
+      "group": "other"
+    },
+    {
+      "id": "drivebc.ca/-67772",
+      "year": 2018,
+      "road": "Highway 97",
+      "group": "snow_avalanche_cold"
+    },
+    {
+      "id": "drivebc.ca/277017",
+      "year": 2018,
+      "road": "Highway 1",
+      "group": "snow_avalanche_cold"
+    },
+    {
+      "id": "drivebc.ca/-67750",
+      "year": 2018,
+      "road": "Highway 97",
+      "group": "snow_avalanche_cold"
+    },
+    {
+      "id": "drivebc.ca/-67863",
+      "year": 2018,
+      "road": "Highway 1",
+      "group": "snow_avalanche_cold"
+    },
+    {
+      "id": "drivebc.ca/-68129",
+      "year": 2018,
+      "road": "Highway 97",
+      "group": "snow_avalanche_cold"
+    },
+    {
+      "id": "drivebc.ca/-68201",
+      "year": 2018,
+      "road": "Highway 97",
+      "group": "snow_avalanche_cold"
+    },
+    {
+      "id": "drivebc.ca/-68723",
+      "year": 2018,
+      "road": "Highway 97",
+      "group": "snow_avalanche_cold"
+    },
+    {
+      "id": "drivebc.ca/DBC-3607",
+      "year": 2018,
+      "road": "Highway 91",
+      "group": "other"
+    },
+    {
+      "id": "drivebc.ca/DBC-3498",
+      "year": 2018,
+      "road": "Highway 5A",
+      "group": "other"
+    },
+    {
+      "id": "drivebc.ca/DBC-1474",
+      "year": 2018,
+      "road": "Highway 17",
+      "group": "other"
+    },
+    {
+      "id": "drivebc.ca/DBC-3344",
+      "year": 2018,
+      "road": "Highway 3",
+      "group": "other"
+    },
+    {
+      "id": "drivebc.ca/DBC-11240",
+      "year": 2019,
+      "road": "Highway 1",
+      "group": "other"
+    },
+    {
+      "id": "drivebc.ca/DBC-5432",
+      "year": 2019,
+      "road": "Highway 17",
+      "group": "other"
+    },
+    {
+      "id": "drivebc.ca/DBC-5652",
+      "year": 2019,
+      "road": "Highway 5",
+      "group": "snow_avalanche_cold"
+    },
+    {
+      "id": "drivebc.ca/DBC-12050",
+      "year": 2019,
+      "road": "Highway 91",
+      "group": "other"
+    },
+    {
+      "id": "drivebc.ca/DBC-10082",
+      "year": 2019,
+      "road": "Dog Creek Rd",
+      "group": "flooding"
+    },
+    {
+      "id": "drivebc.ca/DBC-14229",
+      "year": 2019,
+      "road": "Highway 3",
+      "group": "other"
+    },
+    {
+      "id": "drivebc.ca/DBC-14277",
+      "year": 2019,
+      "road": "Highway 3",
+      "group": "snow_avalanche_cold"
+    },
+    {
+      "id": "drivebc.ca/DBC-15351",
+      "year": 2019,
+      "road": "Highway 97",
+      "group": "other"
+    },
+    {
+      "id": "drivebc.ca/DBC-15360",
+      "year": 2019,
+      "road": "Coalmont Rd",
+      "group": "other"
+    },
+    {
+      "id": "drivebc.ca/DBC-27401",
+      "year": 2021,
+      "road": "Highway 5",
+      "group": "other"
+    },
+    {
+      "id": "drivebc.ca/DBC-28668",
+      "year": 2021,
+      "road": "Highway 93",
+      "group": "other"
+    },
+    {
+      "id": "drivebc.ca/DBC-26344",
+      "year": 2021,
+      "road": "Highway 99",
+      "group": "snow_avalanche_cold"
+    },
+    {
+      "id": "drivebc.ca/DBC-25867",
+      "year": 2021,
+      "road": "Highway 3A",
+      "group": "wind_weather"
+    },
+    {
+      "id": "drivebc.ca/DBC-26305",
+      "year": 2021,
+      "road": "Highway 1",
+      "group": "other"
+    },
+    {
+      "id": "drivebc.ca/DBC-26731",
+      "year": 2021,
+      "road": "Highway 16",
+      "group": "landslide"
+    },
+    {
+      "id": "drivebc.ca/DBC-29826",
+      "year": 2021,
+      "road": "Highway 1",
+      "group": "other"
+    },
+    {
+      "id": "drivebc.ca/DBC-27119",
+      "year": 2021,
+      "road": "Highway 97",
+      "group": "other"
+    },
+    {
+      "id": "drivebc.ca/DBC-35521",
+      "year": 2021,
+      "road": "Highway 3",
+      "group": "other"
+    },
+    {
+      "id": "drivebc.ca/DBC-27243",
+      "year": 2021,
+      "road": "Highway 1",
+      "group": "other"
+    },
+    {
+      "id": "drivebc.ca/DBC-34678",
+      "year": 2021,
+      "road": "Highway 6 NS",
+      "group": "other"
+    },
+    {
+      "id": "drivebc.ca/DBC-35535",
+      "year": 2021,
+      "road": "Highway 3",
+      "group": "landslide"
+    },
+    {
+      "id": "drivebc.ca/DBC-35385",
+      "year": 2021,
+      "road": "Highway 3",
+      "group": "flooding"
+    },
+    {
+      "id": "drivebc.ca/DBC-31588",
+      "year": 2021,
+      "road": "Highway 1",
+      "group": "other"
+    },
+    {
+      "id": "drivebc.ca/DBC-29466",
+      "year": 2021,
+      "road": "Highway 5",
+      "group": "other"
+    },
+    {
+      "id": "drivebc.ca/DBC-28045",
+      "year": 2021,
+      "road": "Highway 97",
+      "group": "snow_avalanche_cold"
+    },
+    {
+      "id": "drivebc.ca/DBC-28912",
+      "year": 2021,
+      "road": "Highway 1",
+      "group": "other"
+    },
+    {
+      "id": "drivebc.ca/DBC-36478",
+      "year": 2021,
+      "road": "Highway 31A",
+      "group": "wind_weather"
+    },
+    {
+      "id": "drivebc.ca/DBC-36325",
+      "year": 2021,
+      "road": "Highway 1",
+      "group": "other"
+    },
+    {
+      "id": "drivebc.ca/DBC-36973",
+      "year": 2022,
+      "road": "Highway 16",
+      "group": "other"
+    },
+    {
+      "id": "drivebc.ca/DBC-37156",
+      "year": 2022,
+      "road": "Highway 16",
+      "group": "snow_avalanche_cold"
+    },
+    {
+      "id": "drivebc.ca/DBC-36633",
+      "year": 2022,
+      "road": "Highway 1",
+      "group": "other"
+    },
+    {
+      "id": "drivebc.ca/DBC-37434",
+      "year": 2022,
+      "road": "Highway 1",
+      "group": "other"
+    },
+    {
+      "id": "drivebc.ca/DBC-36896",
+      "year": 2022,
+      "road": "Road 40",
+      "group": "snow_avalanche_cold"
+    },
+    {
+      "id": "drivebc.ca/DBC-45204",
+      "year": 2022,
+      "road": "Highway 99",
+      "group": "other"
+    },
+    {
+      "id": "drivebc.ca/DBC-45274",
+      "year": 2022,
+      "road": "Highway 1",
+      "group": "other"
+    },
+    {
+      "id": "drivebc.ca/DBC-47107",
+      "year": 2022,
+      "road": "Highway 91",
+      "group": "snow_avalanche_cold"
+    },
+    {
+      "id": "drivebc.ca/DBC-46245",
+      "year": 2022,
+      "road": "Highway 37",
+      "group": "other"
+    },
+    {
+      "id": "drivebc.ca/DBC-47803",
+      "year": 2022,
+      "road": "Highway 3",
+      "group": "other"
+    },
+    {
+      "id": "drivebc.ca/DBC-41271",
+      "year": 2022,
+      "road": "Highway 1",
+      "group": "other"
+    },
+    {
+      "id": "drivebc.ca/DBC-46385",
+      "year": 2022,
+      "road": "Highway 1",
+      "group": "other"
+    },
+    {
+      "id": "drivebc.ca/DBC-43173",
+      "year": 2022,
+      "road": "Highway 91",
+      "group": "other"
+    },
+    {
+      "id": "drivebc.ca/DBC-47739",
+      "year": 2022,
+      "road": "Highway 1",
+      "group": "snow_avalanche_cold"
+    },
+    {
+      "id": "drivebc.ca/DBC-44837",
+      "year": 2022,
+      "road": "Highway 1",
+      "group": "other"
+    },
+    {
+      "id": "drivebc.ca/DBC-48730",
+      "year": 2023,
+      "road": "Highway 97",
+      "group": "snow_avalanche_cold"
+    },
+    {
+      "id": "drivebc.ca/DBC-48540",
+      "year": 2023,
+      "road": "Highway 97",
+      "group": "snow_avalanche_cold"
+    },
+    {
+      "id": "drivebc.ca/DBC-48132",
+      "year": 2023,
+      "road": "Highway 1",
+      "group": "landslide"
+    },
+    {
+      "id": "drivebc.ca/DBC-49679",
+      "year": 2023,
+      "road": "Highway 1",
+      "group": "other"
+    },
+    {
+      "id": "drivebc.ca/DBC-55091",
+      "year": 2023,
+      "road": "Highway 97C",
+      "group": "other"
+    },
+    {
+      "id": "drivebc.ca/DBC-55618",
+      "year": 2023,
+      "road": "Highway 17",
+      "group": "other"
+    },
+    {
+      "id": "drivebc.ca/DBC-52668",
+      "year": 2023,
+      "road": "Highway 17",
+      "group": "other"
+    },
+    {
+      "id": "drivebc.ca/DBC-55456",
+      "year": 2023,
+      "road": "Road 40",
+      "group": "fire"
+    },
+    {
+      "id": "drivebc.ca/DBC-56472",
+      "year": 2023,
+      "road": "Highway 1",
+      "group": "other"
+    },
+    {
+      "id": "drivebc.ca/DBC-55971",
+      "year": 2023,
+      "road": "Highway 97",
+      "group": "other"
+    },
+    {
+      "id": "drivebc.ca/DBC-51156",
+      "year": 2023,
+      "road": "Highway 1",
+      "group": "other"
+    },
+    {
+      "id": "drivebc.ca/DBC-53969",
+      "year": 2023,
+      "road": "Highway 19",
+      "group": "wind_weather"
+    },
+    {
+      "id": "drivebc.ca/DBC-55453",
+      "year": 2023,
+      "road": "Road 40",
+      "group": "fire"
+    },
+    {
+      "id": "drivebc.ca/DBC-58687",
+      "year": 2023,
+      "road": "Road 40",
+      "group": "wind_weather"
+    },
+    {
+      "id": "drivebc.ca/DBC-59180",
+      "year": 2023,
+      "road": "Highway 97",
+      "group": "other"
+    },
+    {
+      "id": "drivebc.ca/DBC-58675",
+      "year": 2023,
+      "road": "Highway 1",
+      "group": "other"
+    },
+    {
+      "id": "drivebc.ca/DBC-58649",
+      "year": 2023,
+      "road": "Road 40",
+      "group": "fire"
+    },
+    {
+      "id": "drivebc.ca/DBC-58910",
+      "year": 2023,
+      "road": "Highway 99",
+      "group": "other"
+    },
+    {
+      "id": "drivebc.ca/DBC-59481",
+      "year": 2024,
+      "road": "Highway 17",
+      "group": "other"
+    },
+    {
+      "id": "drivebc.ca/DBC-60987",
+      "year": 2024,
+      "road": "Highway 5A",
+      "group": "other"
+    },
+    {
+      "id": "drivebc.ca/DBC-61031",
+      "year": 2024,
+      "road": "Highway 1",
+      "group": "snow_avalanche_cold"
+    },
+    {
+      "id": "drivebc.ca/DBC-62137",
+      "year": 2024,
+      "road": "Highway 1",
+      "group": "other"
+    },
+    {
+      "id": "drivebc.ca/DBC-65814",
+      "year": 2024,
+      "road": "Highway 17",
+      "group": "other"
+    },
+    {
+      "id": "drivebc.ca/DBC-65754",
+      "year": 2024,
+      "road": "Highway 3",
+      "group": "other"
+    },
+    {
+      "id": "drivebc.ca/DBC-63876",
+      "year": 2024,
+      "road": "Highway 97",
+      "group": "fire"
+    },
+    {
+      "id": "drivebc.ca/DBC-65685",
+      "year": 2024,
+      "road": "Highway 91",
+      "group": "other"
+    },
+    {
+      "id": "drivebc.ca/DBC-67432",
+      "year": 2024,
+      "road": "Highway 99",
+      "group": "other"
+    },
+    {
+      "id": "drivebc.ca/DBC-67493",
+      "year": 2024,
+      "road": "Highway 5",
+      "group": "other"
+    },
+    {
+      "id": "drivebc.ca/DBC-62791",
+      "year": 2024,
+      "road": "Highway 97C",
+      "group": "other"
+    },
+    {
+      "id": "drivebc.ca/DBC-65026",
+      "year": 2024,
+      "road": "Highway 1",
+      "group": "other"
+    },
+    {
+      "id": "drivebc.ca/DBC-66960",
+      "year": 2024,
+      "road": "Highway 99",
+      "group": "other"
+    },
+    {
+      "id": "drivebc.ca/DBC-68477",
+      "year": 2024,
+      "road": "Highway 7",
+      "group": "other"
+    },
+    {
+      "id": "drivebc.ca/DBC-70406",
+      "year": 2024,
+      "road": "Highway 3",
+      "group": "other"
+    },
+    {
+      "id": "drivebc.ca/DBC-73542",
+      "year": 2025,
+      "road": "Highway 91",
+      "group": "other"
+    },
+    {
+      "id": "drivebc.ca/DBC-72735",
+      "year": 2025,
+      "road": "Highway 19",
+      "group": "other"
+    },
+    {
+      "id": "drivebc.ca/DBC-73686",
+      "year": 2025,
+      "road": "Highway 1",
+      "group": "other"
+    },
+    {
+      "id": "drivebc.ca/DBC-74604",
+      "year": 2025,
+      "road": "Nisga'a Hwy",
+      "group": "wind_weather"
+    },
+    {
+      "id": "drivebc.ca/DBC-82518",
+      "year": 2025,
+      "road": "Highway 3",
+      "group": "other"
+    },
+    {
+      "id": "drivebc.ca/DBC-83190",
+      "year": 2025,
+      "road": "Highway 99",
+      "group": "other"
+    },
+    {
+      "id": "drivebc.ca/DBC-83432",
+      "year": 2025,
+      "road": "Highway 5",
+      "group": "other"
+    },
+    {
+      "id": "drivebc.ca/DBC-84528",
+      "year": 2025,
+      "road": "Highway 97",
+      "group": "snow_avalanche_cold"
+    },
+    {
+      "id": "drivebc.ca/DBC-85285",
+      "year": 2025,
+      "road": "Highway 16",
+      "group": "other"
+    },
+    {
+      "id": "drivebc.ca/DBC-85235",
+      "year": 2025,
+      "road": "Highway 93",
+      "group": "snow_avalanche_cold"
+    },
+    {
+      "id": "drivebc.ca/DBC-84602",
+      "year": 2025,
+      "road": "Highway 97",
+      "group": "snow_avalanche_cold"
+    }
+  ]
+}

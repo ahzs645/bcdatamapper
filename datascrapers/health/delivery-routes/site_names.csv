@@ -1,0 +1,28 @@
+site,name,authority_kind,basis,source_url
+17648966,ƛ̓uxválásu̓ilas Heiltsuk Hospital,hospital,"Current name, as Vancouver Coastal Health spells it (renamed from R.W. Large Memorial Hospital with the Heiltsuk Nation in 2023); the source layer loses the Heiltsuk letters as ?",https://www.vch.ca/en/news/rw-large-memorial-hospital-officially-renamed-luxvalasuilas-heiltsuk-hospital
+17646829,Elkford Health Centre,primary care centre,"IH location page; address matches. IH sends emergencies to Sparwood or Fernie, so the emergency listing may be out of date",https://www.interiorhealth.ca/locations/elkford-health-centre
+17652205,Valemount Health Centre,health centre,"NH facility page; address matches; weekday emergency hours",https://www.northernhealth.ca/find-a-facility/medical-clinics/valemount-health-centre
+17652178,Hudson's Hope Health Centre,health centre,"NH facility page; address matches; weekday emergency hours",https://www.northernhealth.ca/find-a-facility/medical-clinics/hudsons-hope-health-centre
+17651079,Port Alice Health Centre,same-day care clinic,"Island Health location page; address matches",https://www.islandhealth.ca/our-locations/hospitals-health-centre-locations/port-alice-health-centre
+17646784,South Similkameen Health Centre,health centre,"IH location page; address matches (Keremeos)",https://www.interiorhealth.ca/locations/south-similkameen-health-centre
+17646627,Victorian Community Health Centre of Kaslo,community health centre,"IH location page; address matches",https://www.interiorhealth.ca/locations/victorian-community-health-centre-of-kaslo
+17652193,Fraser Lake Community Health Centre,community health centre,"NH facility page gives 130 Langley Ave; the source layer gives 130 Chowsunket Street",https://www.northernhealth.ca/find-a-facility/health-units/fraser-lake-community-health-centre
+17652305,Atlin Health Centre,health centre,"NH facility page; address matches; emergency hours",https://www.northernhealth.ca/find-a-facility/health-units/atlin-heath-centre
+17647530,Edgewood Health Centre,primary care centre,"IH location page; address matches; nursing services only",https://www.interiorhealth.ca/locations/edgewood-health-centre
+17646767,Barriere Health Centre,health centre,"IH location page; address matches",https://www.interiorhealth.ca/locations/barriere-health-centre
+17650941,Zeballos Health Centre,same-day care clinic,"Island Health location page; address matches; nurse on site",https://www.islandhealth.ca/our-locations/hospitals-health-centre-locations/zeballos-health-centre
+17652189,Stikine Health Centre,health centre,"NH facility page; address matches (Dease Lake); emergency hours",https://www.northernhealth.ca/find-a-facility/medical-clinics/stikine-health-centre
+17649180,Whistler Health Care Centre,health centre,"VCH location page, read from search results (vch.ca refuses automated reads); address matches",https://www.vch.ca/en/location/whistler-health-care-centre
+17646810,Castlegar and District Community Health Centre,community health centre,"IH location page; address matches",https://www.interiorhealth.ca/locations/castlegar-district-community-health-centre
+17646776,Ashcroft Community Health Centre,community health centre,"IH location page; address matches; IH no longer calls it a hospital",https://www.interiorhealth.ca/locations/ashcroft-hospital-and-community-health-care-centre
+17646669,Slocan Community Health Centre,community health centre,"IH location page; address matches (New Denver)",https://www.interiorhealth.ca/locations/slocan-community-health-centre
+17652183,Stewart Health Centre,health centre,"NH facility page; address matches; emergency hours",https://www.northernhealth.ca/find-a-facility/health-units/stewart-health-centre
+17652162,Tumbler Ridge Health Centre,health centre,"NH facility page; address matches; emergency 8 am to 7 pm",https://www.northernhealth.ca/find-a-facility/health-units/tumbler-ridge-health-centre
+17647058,Lytton Primary Care Clinic,primary care clinic,"IH location page gives 1540 Silo Road; the source layer's 1535 St. Georges Road was the temporary clinic after the 2021 fire",https://www.interiorhealth.ca/locations/lytton-primary-care-clinic
+17646772,Sparwood Primary Health Care,primary care centre,"IH location page; address matches; emergency 8 am to 7 pm",https://www.interiorhealth.ca/locations/sparwood-primary-health-care
+17646788,West Chilcotin Health Centre,health centre,"IH location page; address matches (Tatla Lake)",https://www.interiorhealth.ca/locations/west-chilcotin-health-centre
+17649176,Pemberton Health Centre,community health centre,"VCH location page, read from search results (vch.ca refuses automated reads); address matches",https://www.vch.ca/en/location/pemberton-health-centre
+17650761,Tahsis Health Centre,same-day care clinic,"Island Health location page; address matches; nurse on site",https://www.islandhealth.ca/our-locations/hospitals-health-centre-locations/tahsis-health-centre
+17646759,Chase Health Centre,community health centre,"IH location page; address matches",https://www.interiorhealth.ca/locations/chase-health-centre
+17647924,Alexis Creek Health Centre,health centre,"IH location page gives 2591 Morton Road; the source layer gives 2592",https://www.interiorhealth.ca/locations/alexis-creek-health-centre
+17650759,Gold River Health Centre,same-day care clinic,"Island Health location page gives 495 Trumpeter Dr; the source layer's 601 appears on its lab and imaging pages",https://www.islandhealth.ca/our-locations/hospitals-health-centre-locations/gold-river-health-centre
