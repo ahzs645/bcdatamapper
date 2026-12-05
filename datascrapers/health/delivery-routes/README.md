@@ -149,10 +149,10 @@ In the 5 December 2026 run, routes with at least 1 km of such road, by route
 | Authority | Routes with seasonal road | Roads |
 | --- | --- | --- |
 | Fraser | 0, 0, 0 | — |
-| Interior | 0, 2, 5 | North Spencer, Texas Creek, Hickling, Archie Meadow |
+| Interior | 0, 1, 7 | Hickling, Archie Meadow, North Spencer, Texas Creek |
 | Northern | 21, 10, 23 | Wanglar Road (7.9 km on every Fort St. John route 1), Pavilion Road, Roads 213 and 223 |
 | Vancouver Coastal | 2, 2, 3 | Pavilion Road |
-| Vancouver Island | 0, 0, 22 | Pavilion Road (route 3 off the Island by ferry) |
+| Vancouver Island | 0, 0, 20 | Pavilion Road (route 3 off the Island by ferry) |
 
 Wanglar Road is the one that matters: it is a shortcut out of Fort St. John
 that every route 1 from the hospital takes, and MoTI does not maintain it in
