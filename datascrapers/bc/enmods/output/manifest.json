@@ -1,0 +1,81 @@
+{
+  "source": "BC Environmental Monitoring Data System (EnMoDS), Ministry of Environment and Parks",
+  "viewer": "https://experience.arcgis.com/experience/4a3bef7e2fe548ae8ec345af94611028",
+  "licence": "Open Government Licence - British Columbia",
+  "licenceUrl": "https://www2.gov.bc.ca/gov/content?id=A519A56BC2BF44E4A008B33FCF527F61",
+  "sources": {
+    "locations": {
+      "package": "https://catalogue.data.gov.bc.ca/dataset/environmental-monitoring-data-system-enmods-spatial-sampling-locations",
+      "title": "Environmental Monitoring Data System (EnMoDS) Spatial Sampling Locations",
+      "licence": "Open Government Licence - British Columbia",
+      "licenceUrl": "https://www2.gov.bc.ca/gov/content?id=A519A56BC2BF44E4A008B33FCF527F61",
+      "resource": "EnMoDS Sampling Locations (.csv)",
+      "url": "https://coms.api.gov.bc.ca/api/v1/object/e4e1829d-c1a1-4932-b275-de6e423a6d71",
+      "warehouseLayer": "WHSE_ENVIRONMENTAL_MONITORING.EMDS_MONITORING_LOCNS_SP",
+      "lastModified": "2026-12-04T09:00:48.000Z",
+      "bytes": 7119106
+    },
+    "groups": {
+      "package": "https://catalogue.data.gov.bc.ca/dataset/environmental-monitoring-data-system-enmods-spatial-sampling-location-groups",
+      "title": "Environmental Monitoring Data System (EnMoDS) Spatial Sampling Location Groups",
+      "licence": "Open Government Licence - British Columbia",
+      "licenceUrl": "https://www2.gov.bc.ca/gov/content?id=A519A56BC2BF44E4A008B33FCF527F61",
+      "resource": "Sampling Location Groups (.csv) ",
+      "url": "https://coms.api.gov.bc.ca/api/v1/object/c13886b1-3050-4d56-b8d8-a068feb172a8",
+      "warehouseLayer": "WHSE_ENVIRONMENTAL_MONITORING.EMDS_MONITORING_LOCN_GROUPS_SP",
+      "lastModified": "2026-12-04T09:00:54.000Z",
+      "bytes": 2361626
+    }
+  },
+  "generatedAt": "2026-12-04T20:57:57.785Z",
+  "files": {
+    "locations": {
+      "path": "enmods_locations.geojson.gz",
+      "gzipBytes": 1879646
+    },
+    "authorizations": {
+      "path": "enmods_authorizations.json.gz",
+      "gzipBytes": 35706
+    }
+  },
+  "notes": [
+    "Location IDs are the legacy EMS monitoring location IDs; EMS results and air station EMS_IDs join on them.",
+    "GROUP_NAMES lists the authorization numbers a location belongs to; enmods_authorizations gives each one's holder and type. The catalogue groups table is exactly these pairs and is not stored again.",
+    "Locations without coordinates in the source are kept with a null geometry.",
+    "Dates are the source's calendar dates (YYYY-MM-DD); WATERSHED_GROUP_CD is the Freshwater Atlas watershed group."
+  ],
+  "locations": 33166,
+  "withoutCoordinates": 932,
+  "withAuthorization": 15173,
+  "withSeveralAuthorizations": 410,
+  "authorizations": 3109,
+  "authorizationLocationPairs": 15615,
+  "observations": 27037812,
+  "types": {
+    "River, Stream, or Creek": 9983,
+    "Well": 6092,
+    "Stack": 4931,
+    "Lake or Pond": 2971,
+    "Outfall": 1596,
+    "Marine": 1575,
+    "Air Quality": 1265,
+    "Landfill": 943,
+    "In-Plant": 682,
+    "Seepage or Seepage Pools": 613,
+    "Ditch or Culvert": 607,
+    "Infiltration Pond": 349,
+    "Tile Field": 337,
+    "Open Burning": 187,
+    "Estuary": 174,
+    "Irrigation Spray/Sludge": 169,
+    "Land - Farm": 150,
+    "Terrestrial": 148,
+    "Storage": 113,
+    "Storm Sewer": 94,
+    "Spring or Hot Spring": 59,
+    "Septic Tank": 46,
+    "Combined Sewer": 40,
+    "(none)": 36,
+    "Detention Pond": 6
+  }
+}
