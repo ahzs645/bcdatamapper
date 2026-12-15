@@ -86,6 +86,11 @@ Scraper-related documentation lives in `docs/`:
   source, cache, licensing, validation, and route-index operations.
 - [EcoCat display and sub-project resource audit](docs/ecocat-display-resource-audit.md)
   with content coverage, browser treatment, ZIP findings, and licensing guardrails.
+- [Climate and health portal review](docs/climate-health-portal-review.md): what 14 public
+  climate/health portals hold, their endpoints and licences, and what we are missing.
+- [Climate and health sizes and plan](docs/climate-health-sizes-and-plan.md): measured sizes of the
+  missing geographies and datasets, what merges into existing data, which indices we can compute,
+  and where each map feature goes in PGMaps.
 
 Shared location helpers live under `datascrapers/bc/geocoder/`, including BC
 Address Geocoder query/cache/GeoJSON helpers, Overpass queries, OSM address
