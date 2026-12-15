@@ -1,0 +1,194 @@
+FSA,location_name,popw_obs_rank,popw_proj_rank
+V1V,Kelowna,1,1
+V1P,Kelowna,2,4
+V4V,Kelowna,3,2
+V1W,Kelowna,4,3
+V1H,Vernon,5,6
+V2N,Prince George,6,17
+V2K,Prince George,7,14
+V1S,Tobiano,8,8
+V1Y,Kelowna,9,5
+V1B,Vernon,10,12
+V9B,Victoria,11,16
+V4T,Westbank,12,7
+V1X,Kelowna,13,11
+V1R,Trail,14,10
+V2C,Kamloops,15,13
+V2E,Kamloops,16,21
+V2B,Kamloops,17,19
+V1Z,Kelowna,18,15
+V2M,Prince George,19,29
+V2J,Batnuni Lake,20,37
+V1A,Kimberley,21,18
+V2L,Prince George,22,31
+V2H,Kamloops,23,32
+V1N,Castlegar,24,22
+V1T,Vernon,25,25
+V0A,Invermere,26,26
+V1L,Nelson,27,24
+V3Z,Surrey,28,164
+V2A,Penticton,29,23
+V0H,Kelowna,30,38
+V1E,Salmon Arm,31,33
+V0G,Trail,32,30
+V0B,Sparwood,33,36
+V9E,Victoria,34,41
+V1J,Fort St. John,35,34
+V8W,Victoria,36,9
+V8K,Salt Spring Island,37,27
+V1C,Cranbrook,38,39
+V9Z,Sooke,39,47
+V1K,Merritt,40,48
+V9C,Victoria,41,53
+V8B,Squamish,42,46
+V1G,Dawson Creek,43,40
+V2G,Williams Lake,44,68
+V0E,Kelowna,45,57
+V8V,Victoria,46,28
+V8Y,Victoria,47,35
+V8M,North Saanich,48,42
+V7Z,Sechelt (Halfmoon Bay),49,58
+V8L,North Saanich,50,45
+V9L,Duncan,51,54
+V8Z,Victoria,52,52
+V0X,Chilliwack,53,84
+V9A,Victoria,54,49
+V2W,Maple Ridge,55,178
+V9G,Ladysmith,56,76
+V9X,Nanaimo,57,83
+V9H,Campbell River,58,69
+V0K,Kamloops,59,79
+V0C,Fort St. John,60,61
+V2Y,Langley,61,187
+V0J,Prince George,62,66
+V8E,Whistler,63,60
+V8S,Victoria,64,51
+V8X,Victoria,65,55
+V8P,Victoria,66,56
+V8T,Victoria,67,50
+V4R,Maple Ridge,68,177
+V9W,Campbell River,69,75
+V8R,Victoria,70,59
+V9J,Courtenay,71,87
+V9S,Nanaimo,72,62
+V9V,Nanaimo,73,65
+V0R,Nanaimo,74,82
+V8G,Thornhill,75,113
+V0L,Hanceville,76,95
+V4S,Mission,77,160
+V9Y,Port Alberni,78,88
+V9P,Parksville,79,72
+V9R,Nanaimo,80,70
+V9N,Courtenay,81,89
+V9T,Nanaimo,82,74
+V8N,Victoria,83,63
+V6C,Vancouver,84,20
+V9K,Qualicum Beach,85,77
+V9M,Comox,86,91
+V1M,Langley Township,87,167
+V0T,Vancouver,88,120
+V7G,North Vancouver,89,81
+V2Z,Langley,90,150
+V8A,Powell River,91,85
+V3A,Langley City,92,158
+V2X,Maple Ridge,93,157
+V0W,Atlin,94,97
+V6Z,Vancouver,95,43
+V0N,West Vancouver,96,103
+V3Y,Pitt Meadows,97,173
+V7P,West Vancouver,98,67
+V0P,Campbell River,99,93
+V7L,North Vancouver,100,71
+V7M,North Vancouver,101,73
+V0M,Agassiz,102,123
+V2R,Chilliwack,103,175
+V4W,Langley Township,104,156
+V4L,Delta,105,107
+V6B,Vancouver,106,44
+V4M,Delta,107,114
+V2V,Mission,108,161
+V8C,Kitimat,109,155
+V7J,North Vancouver,110,86
+V7H,North Vancouver,111,92
+V2P,Chilliwack,112,163
+V3M,New Westminster,113,121
+V5Y,Vancouver,114,96
+V5T,Vancouver,115,100
+V5L,Vancouver,116,94
+V6A,Vancouver,117,64
+V4G,Delta,118,129
+V6H,Vancouver,119,101
+V6J,Vancouver,120,99
+V7B,Richmond,121,140
+V7W,West Vancouver,122,104
+V6G,Vancouver,123,80
+V0V,Prince Rupert,124,128
+V4Z,Chilliwack,125,174
+V7K,North Vancouver,126,109
+V6E,Vancouver,127,78
+V3C,Port Coquitlam,128,133
+V5Z,Vancouver,129,102
+V6K,Vancouver,130,110
+V7T,West Vancouver,131,90
+V3H,Coquitlam,132,139
+V2S,Abbotsford,133,179
+V0S,Port Renfrew,134,115
+V3G,Abbotsford,135,182
+V5V,Vancouver,136,117
+V3L,New Westminster,137,134
+V7N,North Vancouver,138,105
+V7V,West Vancouver,139,98
+V7R,North Vancouver,140,106
+V6W,Richmond,141,146
+V5N,Vancouver,142,118
+V4E,Delta,143,138
+V6N,Vancouver,144,122
+V5K,Vancouver,145,108
+V3K,Coquitlam,146,135
+V8J,Prince Rupert,147,149
+V7X,Vancouver,148,111
+V7Y,Vancouver,149,112
+V6R,Vancouver,150,119
+V5C,Burnaby,151,132
+V4K,Delta,152,151
+V4B,White Rock,153,176
+V3B,Port Coquitlam,154,148
+V3J,Burnaby,155,143
+V4C,Delta,156,153
+V4X,Abbotsford,157,184
+V6L,Vancouver,158,126
+V6M,Vancouver,159,124
+V6S,Vancouver,160,127
+V5W,Vancouver,161,131
+V5A,Burnaby,162,147
+V4A,Surrey,163,180
+V7S,West Vancouver,164,116
+V6P,Vancouver,165,125
+V7A,Richmond,166,142
+V5M,Vancouver,167,130
+V5G,Burnaby,168,145
+V5B,Burnaby,169,137
+V7E,Richmond,170,154
+V2T,Abbotsford,171,186
+V4P,Surrey,172,185
+V5S,Vancouver,173,159
+V3E,Coquitlam,174,170
+V5J,Burnaby,175,162
+V6V,Richmond,176,171
+V5R,Vancouver,177,141
+V3N,Burnaby,178,168
+V6T,Vancouver,179,136
+V5E,Burnaby,180,169
+V3S,Surrey,181,193
+V5P,Vancouver,182,144
+V4N,Surrey,183,192
+V7C,Richmond,184,165
+V5X,Vancouver,185,152
+V5H,Burnaby,186,166
+V6Y,Richmond,187,172
+V3R,Surrey,188,183
+V3T,Surrey,189,188
+V6X,Richmond,190,181
+V3X,Surrey,191,190
+V3V,Surrey,192,189
+V3W,Surrey,193,191

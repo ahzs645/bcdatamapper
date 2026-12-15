@@ -8,9 +8,9 @@
     "rows": 193,
     "method": "Column-centred, sample-SD standardized PCA via numpy SVD; all 193 rows; no additional transformations",
     "variancePercent": [
-      62.6354433905288,
+      62.63544339052879,
       26.47631194581742,
-      10.888244663653794
+      10.88824466365379
     ],
     "firstTwoVariancePercent": 89.11175533634622,
     "reportedFirstTwoVariancePercent": 100,
@@ -27,16 +27,23 @@
     "rows": 193,
     "method": "Column-centred, sample-SD standardized PCA via numpy SVD; all 193 rows; no additional transformations",
     "variancePercent": [
-      47.93070623421291,
-      30.007259368413468,
+      47.9307062342129,
+      30.007259368413454,
       13.210841516831556,
-      5.969568497565682,
-      2.8816243829763875
+      5.9695684975656915,
+      2.881624382976384
     ],
-    "firstTwoVariancePercent": 77.93796560262638,
+    "firstTwoVariancePercent": 77.93796560262635,
     "reportedFirstTwoVariancePercent": 96,
     "matchesReportWithinOnePercentagePoint": false
   },
   "interpretation": "Diagnostic only, not a reconstructed CVI. The straightforward standardized PCA does not match Table 3. Direction reversals alone cannot explain eigenvalue differences. Input version, transformations or model specification need verification.",
-  "scoreStatus": "Not reproduced; no final CVI scores emitted"
+  "scoreStatus": "Not reproduced from these inputs. The dashboard's published scores are included as recovered (see scores).",
+  "recoveredScoreChecks": {
+    "obs_cviMaxGapToRescaledScore": 0.0054,
+    "proj_cviMaxGapToRescaledScore": 0.0055,
+    "anxietyMaxGapToRescaledScore": 0.0018,
+    "anxietyEqualsSurveyMean": 182,
+    "observedExposureVsPc1OfPrecipitationAndPm25": 1.0
+  }
 }
