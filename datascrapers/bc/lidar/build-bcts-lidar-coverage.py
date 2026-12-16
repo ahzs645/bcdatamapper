@@ -13,7 +13,9 @@ under its own survey's point clouds; a survey with no point clouds anywhere in t
 
 "Flown, no point cloud listed" is the part of an area inside a LidarBC acquisition footprint (layer 0 of
 the same service, the annual LiDAR project extents) that no listed point-cloud tile covers: ground flown
-but not yet available to download.
+but not yet available to download. "Flown again, newer flight not listed" is ground under a listed tile
+that a later footprint covers, with no tile listed from that year or after. Density is the index's own
+figure for a tile, the contract's rather than a count of the returns.
 
 Run: npm run bcts-lidar:build [-- --cache <dir>]  (the cache keeps downloads between runs)
 """
@@ -154,6 +156,26 @@ def coverage_band(pc_pct, gap_pct):
     return FLOWN_ONLY if plain == 'None' and round(gap_pct, 1) > 0 else plain
 
 
+NO_FLIGHT = 'No flight listed'
+NO_POINT_CLOUD = 'No point cloud'
+DENSITY_CLASSES = ['Under 8', '8', '9–16', '17 or more']
+
+
+def flight_class(flown_pct, newest_share):
+    """The newest flight over the largest part of the area."""
+    if not newest_share or band(round(flown_pct, 1)) == 'None':
+        return NO_FLIGHT
+    return str(max(newest_share, key=newest_share.get))
+
+
+def density_class(pc_pct, shares):
+    """The listed density over the largest part of the area."""
+    if not shares or band(round(pc_pct, 1)) == 'None':
+        return NO_POINT_CLOUD
+    d = max(shares, key=shares.get)
+    return 'Under 8' if d < 8 else '8' if d == 8 else '9–16' if d < 17 else '17 or more'
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--cache', help='folder that keeps the downloads between runs')
@@ -203,6 +225,15 @@ def main():
     acq_year_union = {y: union_all(v) for y, v in sorted(acq_by_year.items())}
     acq_any = union_all(list(acq_year_union.values()))
     flown_gap = acq_any.difference(pc_any)
+    # Ground given to its newest flight, and listed ground flown again with nothing listed since.
+    acq_newest, acq_seen, again_by_year = {}, None, {}
+    for y in sorted(acq_year_union, reverse=True):
+        acq_newest[y] = acq_year_union[y] if acq_seen is None else acq_year_union[y].difference(acq_seen)
+        acq_seen = acq_year_union[y] if acq_seen is None else union_all([acq_seen, acq_year_union[y]])
+        since = [u for z, u in year_union.items() if z >= y]
+        listed = acq_year_union[y].intersection(pc_any)
+        again_by_year[y] = listed.difference(union_all(since)) if since else listed
+    flown_again = union_all(list(again_by_year.values()))
 
     # Ground given to its newest acquisition year, and ground flown in more than one year.
     newest, seen, overlaps = {}, None, []
@@ -232,6 +263,7 @@ def main():
     totals = collections.Counter()
     # The same sums for the operating areas of each business area, keyed by its division code.
     ba_totals = collections.defaultdict(collections.Counter)
+    ba_again = collections.defaultdict(set)
     ba_tiles = collections.defaultdict(lambda: collections.defaultdict(set))
     for f in sorted(oa, key=lambda f: f['properties']['BCTS_OA_SYSID']):
         p = f['properties']
@@ -246,8 +278,8 @@ def main():
         years = {y: v for y, v in years.items() if v >= 0.005}
         newest_share = {y: pct(u) for y, u in newest.items() if g.intersects(u)}
         newest_share = {y: v for y, v in newest_share.items() if v >= 0.005}
-        density = {d: pct(u) for d, u in density_union.items() if g.intersects(u)}
-        density = {d: v for d, v in density.items() if v >= 0.5}
+        density_all = {d: pct(u) for d, u in density_union.items() if g.intersects(u)}
+        density = {d: v for d, v in density_all.items() if v >= 0.5}
         survey_tiles = collections.defaultdict(set)
         for i in tree.query(g, predicate='intersects'):
             if g.intersection(pc[i][1]).area > 0:
@@ -258,6 +290,10 @@ def main():
         gap_pct = pct(flown_gap)
         acq_years = {y: pct(u) for y, u in acq_year_union.items() if g.intersects(u)}
         acq_years = {y: v for y, v in acq_years.items() if v >= 0.005}
+        acq_newest_share = {y: pct(u) for y, u in acq_newest.items() if g.intersects(u)}
+        acq_newest_share = {y: v for y, v in acq_newest_share.items() if v >= 0.005}
+        again_pct = pct(flown_again)
+        again_years = sorted(y for y, u in again_by_year.items() if g.intersects(u) and pct(u) >= 0.05)
         record = {
             'oa_id': p['BCTS_OA_SYSID'],
             'name': p['OPERATING_AREA_NAME'],
@@ -274,6 +310,12 @@ def main():
             'flown_unavailable_ha': round(area * gap_pct / 1e6, 1),
             'flown_unavailable_band': band(round(gap_pct, 1)),
             'flown_years': sorted(acq_years),
+            'flight_year_class': flight_class(flown_pct, acq_newest_share),
+            'share_by_newest_flight': {str(y): round(v, 1) for y, v in acq_newest_share.items()},
+            'flown_again_pct': round(again_pct, 1),
+            'flown_again_ha': round(area * again_pct / 1e6, 1),
+            'flown_again_years': again_years,
+            'density_class': density_class(pc_pct, density_all),
             'years': sorted(years),
             'newest_year': max(years) if years else None,
             # The newest survey over the largest part of the area, so a corner flown later does not class it.
@@ -304,6 +346,7 @@ def main():
         totals['twice'] += g.intersection(flown_twice).area
         totals['acq'] += g.intersection(acq_any).area
         totals['acqgap'] += g.intersection(flown_gap).area
+        totals['again'] += g.intersection(flown_again).area
         totals['dem_footprints'] += g.intersection(dem_footprints).area
         totals['any'] += g.intersection(any_lidar).area
         for y, v in newest_share.items():
@@ -318,6 +361,13 @@ def main():
         t['twice'] += g.intersection(flown_twice).area
         t['acq'] += g.intersection(acq_any).area
         t['acqgap'] += g.intersection(flown_gap).area
+        t['again'] += g.intersection(flown_again).area
+        for y, v in acq_newest_share.items():
+            t[f'flight{y}'] += area * v / 100
+        for d, v in density_all.items():
+            t[f'density{d}'] += area * v / 100
+        for y in again_years:
+            ba_again[record['business_area_code']].add(y)
         t['dem'] += area * record['dem_pct'] / 100
         for y, v in newest_share.items():
             t[f'newest{y}'] += area * v / 100
@@ -348,6 +398,8 @@ def main():
         flown = {int(k[5:]): 100 * v / t['area'] for k, v in t.items() if k.startswith('flown')}
         acq_share = {int(k[3:]): 100 * v / t['area'] for k, v in t.items()
                      if k.startswith('acq') and k[3:].isdigit()}
+        flight_share = {int(k[6:]): v for k, v in t.items() if k.startswith('flight')}
+        density_share = {int(k[7:]): v for k, v in t.items() if k.startswith('density')}
         main = max(newest_share, key=newest_share.get) if newest_share else None
         surveys = sorted(((y, name, len(ids)) for (y, name), ids in ba_tiles[code].items()), reverse=True)
         name = rows[0]['business_area']
@@ -367,6 +419,11 @@ def main():
             'flown_unavailable_ha': round(t['acqgap'] / 1e4, 1),
             'flown_unavailable_band': band(round(gap_pct, 1)),
             'flown_years': sorted(y for y, v in acq_share.items() if v >= 0.005),
+            'flight_year_class': flight_class(100 * t['acq'] / t['area'], flight_share),
+            'flown_again_pct': round(100 * t['again'] / t['area'], 1),
+            'flown_again_ha': round(t['again'] / 1e4, 1),
+            'flown_again_years': sorted(ba_again[code]),
+            'density_class': density_class(pc_pct, density_share),
             'years': sorted(y for y, v in flown.items() if v >= 0.005),
             'newest_year': max((y for y, v in flown.items() if v >= 0.005), default=None),
             'main_newest_year': main,
@@ -401,6 +458,8 @@ def main():
         'flown_pct': share(totals['acq']),
         'flown_unavailable_ha': round(totals['acqgap'] / 1e4),
         'flown_unavailable_pct': share(totals['acqgap']),
+        'flown_again_ha': round(totals['again'] / 1e4),
+        'flown_again_pct': share(totals['again']),
         'any_lidar_pct': share(totals['any']),
         'dem_footprint_pct': share(totals['dem_footprints']),
         'flown_twice_pct': share(totals['twice']),
@@ -412,6 +471,10 @@ def main():
         'by_acquisition_year': [{'year': y, 'pct': share(totals[f'acq{y}'])} for y in acq_years_present],
         'by_band': [{'band': label, 'operating_areas': sum(r['coverage_band'] == label for r in records)}
                     for label in BAND_LABELS],
+        'by_flight_year': [{'year': label, 'operating_areas': n} for label, n in
+                           sorted(collections.Counter(r['flight_year_class'] for r in records).items())],
+        'by_density': [{'points_per_m2': label, 'operating_areas': sum(r['density_class'] == label for r in records)}
+                       for label in [NO_POINT_CLOUD, *DENSITY_CLASSES]],
         'by_flown_band': [{'band': label, 'operating_areas': sum(r['flown_unavailable_band'] == label for r in records)}
                           for label, _ in BANDS],
         'unchecked_dem_surveys': sorted(unchecked_surveys),
@@ -431,7 +494,8 @@ def main():
             'Shares measured in BC Albers (EPSG:3005) against the union of listed LidarBC tile footprints; '
             'an upper bound, since a listed tile can hold a sliver of points. Flown means inside a LidarBC '
             'acquisition footprint (the annual LiDAR project extents, layer 0 of the same index); flown with '
-            'no point cloud listed is that footprint outside every listed point-cloud tile. DEMs count only '
+            'no point cloud listed is that footprint outside every listed point-cloud tile. Density is the '
+            "index's stated figure, not a count of returns. DEMs count only "
             "under their survey's point clouds. No operating-area geometry is stored."
         ),
         'summary': summary,
