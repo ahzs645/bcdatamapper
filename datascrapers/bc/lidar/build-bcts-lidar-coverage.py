@@ -11,6 +11,10 @@ can hold only a sliver of points, so each share is the most that can hold data. 
 measured by PGMaps' coverage rule (`src/lib/lidar/lidarBcAreaCoverage.ts`): a DEM holds elevations only
 under its own survey's point clouds; a survey with no point clouds anywhere in the index is unchecked.
 
+"Flown, no point cloud listed" is the part of an area inside a LidarBC acquisition footprint (layer 0 of
+the same service, the annual LiDAR project extents) that no listed point-cloud tile covers: ground flown
+but not yet available to download.
+
 Run: npm run bcts-lidar:build [-- --cache <dir>]  (the cache keeps downloads between runs)
 """
 
@@ -44,8 +48,12 @@ LIDAR_LAYERS = {
     'dem2500': (5, 'OBJECTID,maptile,year,spacing,oper_name'),
     'dem20000': (6, 'OBJECTID,maptile,year,spacing,oper_name'),
 }
+# Annual LiDAR project extents (acquisition year) and the point-cloud tile index.
+ACQUISITION_LAYER = (0, 'OBJECTID,YEAR_')
 FULL_FROM = 95  # an area at least this share covered counts as covered in the summary
 BANDS = [('None', None), ('Under 25%', 25), ('25–50%', 50), ('50–75%', 75), ('75–95%', 95), ('95% or more', None)]
+FLOWN_ONLY = 'Flown, no point cloud listed'
+BAND_LABELS = ['None', FLOWN_ONLY, 'Under 25%', '25–50%', '50–75%', '75–95%', '95% or more']
 
 
 def get(url):
@@ -140,6 +148,12 @@ def band(pct):
     return '95% or more'
 
 
+def coverage_band(pc_pct, gap_pct):
+    """An area with no listed point cloud but inside an acquisition footprint is flown, not available."""
+    plain = band(round(pc_pct, 1))
+    return FLOWN_ONLY if plain == 'None' and round(gap_pct, 1) > 0 else plain
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--cache', help='folder that keeps the downloads between runs')
@@ -149,6 +163,7 @@ def main():
     oa = cached(args.cache, 'bcts_oa', read_operating_areas)['features']
     tiles = {name: cached(args.cache, name, lambda l=layer, f=fields: read_tiles(l, f))['features']
              for name, (layer, fields) in LIDAR_LAYERS.items()}
+    acquisition = cached(args.cache, 'acquisition', lambda: read_tiles(*ACQUISITION_LAYER))['features']
     display = cached(args.cache, 'display_copy', read_display_copy)['features']
     business_area_layer = cached(args.cache, 'business_area_layer', read_business_area_layer)['features']
 
@@ -179,6 +194,15 @@ def main():
     density_union = {d: union_all(v) for d, v in by_density.items()}
     survey_union = {k: union_all(v) for k, v in by_survey.items()}
     pc_any = union_all(list(year_union.values()))
+
+    # LidarBC's annual acquisition footprints, and the ground they cover that no listed tile covers.
+    acq_by_year = collections.defaultdict(list)
+    for f in acquisition:
+        if f['geometry']:
+            acq_by_year[int(f['properties']['YEAR_'])].append(make_valid(shape(f['geometry'])))
+    acq_year_union = {y: union_all(v) for y, v in sorted(acq_by_year.items())}
+    acq_any = union_all(list(acq_year_union.values()))
+    flown_gap = acq_any.difference(pc_any)
 
     # Ground given to its newest acquisition year, and ground flown in more than one year.
     newest, seen, overlaps = {}, None, []
@@ -230,6 +254,10 @@ def main():
                 survey_tiles[(int(pc[i][0]['year']), (pc[i][0]['oper_name'] or '').strip())].add(int(i))
         surveys = collections.Counter({k: len(v) for k, v in survey_tiles.items()})
         twice = pct(flown_twice)
+        flown_pct = pct(acq_any)
+        gap_pct = pct(flown_gap)
+        acq_years = {y: pct(u) for y, u in acq_year_union.items() if g.intersects(u)}
+        acq_years = {y: v for y, v in acq_years.items() if v >= 0.005}
         record = {
             'oa_id': p['BCTS_OA_SYSID'],
             'name': p['OPERATING_AREA_NAME'],
@@ -239,7 +267,13 @@ def main():
             'area_ha': round(area / 1e4, 1),
             'pointcloud_pct': round(pc_pct, 1),
             'pointcloud_ha': round(area * pc_pct / 1e6, 1),
-            'coverage_band': band(round(pc_pct, 1)),
+            'coverage_band': coverage_band(pc_pct, gap_pct),
+            'flown_pct': round(flown_pct, 1),
+            'flown_ha': round(area * flown_pct / 1e6, 1),
+            'flown_unavailable_pct': round(gap_pct, 1),
+            'flown_unavailable_ha': round(area * gap_pct / 1e6, 1),
+            'flown_unavailable_band': band(round(gap_pct, 1)),
+            'flown_years': sorted(acq_years),
             'years': sorted(years),
             'newest_year': max(years) if years else None,
             # The newest survey over the largest part of the area, so a corner flown later does not class it.
@@ -261,26 +295,36 @@ def main():
             f"Under a point-cloud tile: {record['pointcloud_pct']:.1f}%. Years flown: {years_text}."
             + (f" Density: {density_text} points/m²." if density_text else '')
             + (f" Flown in two or more years: {twice:.1f}%." if twice >= 0.05 else '')
+            + (f" In a LiDAR acquisition footprint with no point-cloud tile listed: {gap_pct:.1f}%."
+               if gap_pct >= 0.05 else '')
         )
         records.append(record)
         totals['area'] += area
         totals['pc'] += g.intersection(pc_any).area
         totals['twice'] += g.intersection(flown_twice).area
+        totals['acq'] += g.intersection(acq_any).area
+        totals['acqgap'] += g.intersection(flown_gap).area
         totals['dem_footprints'] += g.intersection(dem_footprints).area
         totals['any'] += g.intersection(any_lidar).area
         for y, v in newest_share.items():
             totals[f'newest{y}'] += area * v / 100
         for y, v in years.items():
             totals[f'flown{y}'] += area * v / 100
+        for y, v in acq_years.items():
+            totals[f'acq{y}'] += area * v / 100
         t = ba_totals[record['business_area_code']]
         t['area'] += area
         t['pc'] += g.intersection(pc_any).area
         t['twice'] += g.intersection(flown_twice).area
+        t['acq'] += g.intersection(acq_any).area
+        t['acqgap'] += g.intersection(flown_gap).area
         t['dem'] += area * record['dem_pct'] / 100
         for y, v in newest_share.items():
             t[f'newest{y}'] += area * v / 100
         for y, v in years.items():
             t[f'flown{y}'] += area * v / 100
+        for y, v in acq_years.items():
+            t[f'acq{y}'] += area * v / 100
         # A tile under two operating areas of one business area counts once.
         for key, ids in survey_tiles.items():
             ba_tiles[record['business_area_code']][key] |= ids
@@ -299,8 +343,11 @@ def main():
     for code, rows in grouped.items():
         t = ba_totals[code]
         pc_pct = 100 * t['pc'] / t['area']
+        gap_pct = 100 * t['acqgap'] / t['area']
         newest_share = {int(k[6:]): 100 * v / t['area'] for k, v in t.items() if k.startswith('newest')}
         flown = {int(k[5:]): 100 * v / t['area'] for k, v in t.items() if k.startswith('flown')}
+        acq_share = {int(k[3:]): 100 * v / t['area'] for k, v in t.items()
+                     if k.startswith('acq') and k[3:].isdigit()}
         main = max(newest_share, key=newest_share.get) if newest_share else None
         surveys = sorted(((y, name, len(ids)) for (y, name), ids in ba_tiles[code].items()), reverse=True)
         name = rows[0]['business_area']
@@ -313,7 +360,13 @@ def main():
             'area_ha': round(t['area'] / 1e4, 1),
             'pointcloud_ha': round(t['pc'] / 1e4, 1),
             'pointcloud_pct': round(pc_pct, 1),
-            'coverage_band': band(round(pc_pct, 1)),
+            'coverage_band': coverage_band(pc_pct, gap_pct),
+            'flown_pct': round(100 * t['acq'] / t['area'], 1),
+            'flown_ha': round(t['acq'] / 1e4, 1),
+            'flown_unavailable_pct': round(gap_pct, 1),
+            'flown_unavailable_ha': round(t['acqgap'] / 1e4, 1),
+            'flown_unavailable_band': band(round(gap_pct, 1)),
+            'flown_years': sorted(y for y, v in acq_share.items() if v >= 0.005),
             'years': sorted(y for y, v in flown.items() if v >= 0.005),
             'newest_year': max((y for y, v in flown.items() if v >= 0.005), default=None),
             'main_newest_year': main,
@@ -324,6 +377,7 @@ def main():
             'dem_pct': round(100 * t['dem'] / t['area'], 1),
             'areas_at_least_95_pct': sum(r['pointcloud_pct'] >= FULL_FROM for r in rows),
             'areas_without_pointcloud': sum(r['pointcloud_pct'] == 0 for r in rows),
+            'areas_flown_no_tile': sum(r['coverage_band'] == FLOWN_ONLY for r in rows),
             'surveys': [{'year': y, 'project': p, 'tiles': n} for y, p, n in surveys],
         }
         record['lidar_label'] = f"{record['pointcloud_pct']:.1f}%"
@@ -331,25 +385,35 @@ def main():
             f"{len(rows)} operating areas, {record['area_ha']:,.0f} ha. "
             f"Under a point-cloud tile: {record['pointcloud_pct']:.1f}%. "
             f"{record['areas_at_least_95_pct']} areas at least 95% covered, "
-            f"{record['areas_without_pointcloud']} with none."
+            f"{record['areas_without_pointcloud']} with none; "
+            f"{record['flown_unavailable_pct']:.1f}% in a LiDAR acquisition footprint with no tile listed."
         )
         business_areas.append(record)
     business_areas.sort(key=lambda b: -b['pointcloud_pct'])
     years_present = sorted({y for r in records for y in r['years']})
+    acq_years_present = sorted({y for r in records for y in r['flown_years']})
     summary = {
         'operating_areas': len(records),
         'area_ha': round(totals['area'] / 1e4),
         'pointcloud_ha': round(totals['pc'] / 1e4),
         'pointcloud_pct': share(totals['pc']),
+        'flown_ha': round(totals['acq'] / 1e4),
+        'flown_pct': share(totals['acq']),
+        'flown_unavailable_ha': round(totals['acqgap'] / 1e4),
+        'flown_unavailable_pct': share(totals['acqgap']),
         'any_lidar_pct': share(totals['any']),
         'dem_footprint_pct': share(totals['dem_footprints']),
         'flown_twice_pct': share(totals['twice']),
         'areas_at_least_95_pct': sum(r['pointcloud_pct'] >= FULL_FROM for r in records),
         'areas_without_pointcloud': sum(r['pointcloud_pct'] == 0 for r in records),
+        'areas_flown_no_tile': sum(r['coverage_band'] == FLOWN_ONLY for r in records),
         'by_year': [{'year': y, 'flown_pct': share(totals[f'flown{y}']), 'newest_pct': share(totals[f'newest{y}'])}
                     for y in years_present],
+        'by_acquisition_year': [{'year': y, 'pct': share(totals[f'acq{y}'])} for y in acq_years_present],
         'by_band': [{'band': label, 'operating_areas': sum(r['coverage_band'] == label for r in records)}
-                    for label, _ in BANDS],
+                    for label in BAND_LABELS],
+        'by_flown_band': [{'band': label, 'operating_areas': sum(r['flown_unavailable_band'] == label for r in records)}
+                          for label, _ in BANDS],
         'unchecked_dem_surveys': sorted(unchecked_surveys),
     }
     output = {
@@ -360,12 +424,15 @@ def main():
             'displayCopy': {'url': DISPLAY_LAYER, 'count': len(display), 'matchesWfs': True},
             'businessAreas': {'url': BUSINESS_AREA_LAYER, 'count': len(business_area_layer),
                               'licence': 'Open Government Licence - British Columbia'},
-            'lidarIndex': {'url': LIDAR, 'tiles': {name: len(v) for name, v in tiles.items()}},
+            'lidarIndex': {'url': LIDAR, 'tiles': {name: len(v) for name, v in tiles.items()},
+                           'acquisitionFootprints': len(acquisition)},
         },
         'method': (
             'Shares measured in BC Albers (EPSG:3005) against the union of listed LidarBC tile footprints; '
-            'an upper bound, since a listed tile can hold a sliver of points. DEMs count only under their '
-            "survey's point clouds. No operating-area geometry is stored."
+            'an upper bound, since a listed tile can hold a sliver of points. Flown means inside a LidarBC '
+            'acquisition footprint (the annual LiDAR project extents, layer 0 of the same index); flown with '
+            'no point cloud listed is that footprint outside every listed point-cloud tile. DEMs count only '
+            "under their survey's point clouds. No operating-area geometry is stored."
         ),
         'summary': summary,
         'records': records,
