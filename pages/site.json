@@ -1,11 +1,12 @@
 {
-  "folders": ["cciss", "census", "citypg", "drought", "fish-access", "forest", "network-availability"],
+  "folders": ["cciss", "census", "citypg", "drought", "fish-access", "fish-passage-crossings", "forest", "network-availability"],
   "mappings": [
     ["datascrapers/bc/cciss/output", "cciss"],
     ["datascrapers/census/output", "census"],
     ["datascrapers/citypg/output", "citypg"],
     ["datascrapers/bc/drought/output", "drought"],
     ["datascrapers/bc/fish-access/output", "fish-access"],
+    ["datascrapers/bc/fish-passage-crossings/output", "fish-passage-crossings"],
     [
       "datascrapers/bc/forest-map-sources/output/bc_bigtree_registry.geojson",
       "forest/big-trees/bc_bigtree_registry.geojson"

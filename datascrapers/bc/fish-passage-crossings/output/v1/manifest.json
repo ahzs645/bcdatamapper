@@ -1,0 +1,2068 @@
+{
+ "attribution": "Contains information from BCFISHPASS, which is made available here under the Open Database License (ODbL). Contains information licensed under the Open Government Licence - British Columbia.",
+ "bytes": 47269533,
+ "codes": {
+  "barrier_status": [
+   "BARRIER",
+   "PASSABLE",
+   "POTENTIAL",
+   "UNKNOWN"
+  ],
+  "crossing_feature_type": [
+   "DAM",
+   "RAIL",
+   "ROAD, DEMOGRAPHIC",
+   "ROAD, RESOURCE/OTHER",
+   "TRAIL",
+   "WEIR"
+  ],
+  "crossing_source": [
+   "CABD",
+   "MODELLED CROSSINGS",
+   "PSCIS",
+   "USER_CROSSINGS_MISC"
+  ],
+  "crossing_subtype_code": [
+   "BEAVER_DAM",
+   "BRIDGE",
+   "CRTBOX",
+   "CULVERT",
+   "DAM",
+   "FORD",
+   "LOG_JAM",
+   "OVAL",
+   "PIPEARCH",
+   "REMOVED",
+   "ROUND",
+   "SEDIMENT_PLUG",
+   "WEIR",
+   "WOODBOX"
+  ],
+  "crossing_type_code": [
+   "CBS",
+   "OBS",
+   "OTHER"
+  ],
+  "modelled_crossing_type_source": [
+   "FWA_EDGE_TYPE",
+   "FWA_EDGE_TYPE;FWA_STREAM_ORDER",
+   "FWA_EDGE_TYPE;FWA_STREAM_ORDER;GBA_RAILWAY_STRUCTURE_LINES_SP",
+   "FWA_EDGE_TYPE;FWA_STREAM_ORDER;MOT_ROAD_STRUCTURE_SP",
+   "FWA_EDGE_TYPE;FWA_STREAM_ORDER;MOT_ROAD_STRUCTURE_SP;TRANSPORT_LINE_STRUCTURE_CODE",
+   "FWA_EDGE_TYPE;FWA_STREAM_ORDER;TRANSPORT_LINE_STRUCTURE_CODE",
+   "FWA_EDGE_TYPE;GBA_RAILWAY_STRUCTURE_LINES_SP",
+   "FWA_EDGE_TYPE;MOT_ROAD_STRUCTURE_SP",
+   "FWA_EDGE_TYPE;MOT_ROAD_STRUCTURE_SP;TRANSPORT_LINE_STRUCTURE_CODE",
+   "FWA_EDGE_TYPE;TRANSPORT_LINE_STRUCTURE_CODE",
+   "FWA_STREAM_ORDER",
+   "FWA_STREAM_ORDER;GBA_RAILWAY_STRUCTURE_LINES_SP",
+   "FWA_STREAM_ORDER;MOT_ROAD_STRUCTURE_SP",
+   "FWA_STREAM_ORDER;MOT_ROAD_STRUCTURE_SP;TRANSPORT_LINE_STRUCTURE_CODE",
+   "FWA_STREAM_ORDER;TRANSPORT_LINE_STRUCTURE_CODE",
+   "GBA_RAILWAY_STRUCTURE_LINES_SP",
+   "MANUAL FIX",
+   "MOT_ROAD_STRUCTURE_SP",
+   "MOT_ROAD_STRUCTURE_SP;TRANSPORT_LINE_STRUCTURE_CODE",
+   "TRANSPORT_LINE_STRUCTURE_CODE"
+  ],
+  "pscis_status": [
+   "ASSESSED",
+   "DESIGN",
+   "HABITAT CONFIRMATION",
+   "REMEDIATED"
+  ]
+ },
+ "crossings": 524309,
+ "crs": "EPSG:4326 lon/lat (reprojected from EPSG:3005 BC Albers, NAD83)",
+ "fields": [
+  {
+   "description": "bcfishpass aggregated_crossings_id (text): the PSCIS stream_crossing_id for PSCIS crossings, 1000000000 + modelled_crossing_id for modelled ones, 1200000000 + id for misc user crossings, the CABD dam id (a UUID) for dams",
+   "name": "id",
+   "source": "aggregated_crossings_id"
+  },
+  {
+   "description": "longitude, degrees (NAD83, which is WGS84 within ~1 m), 6 decimals",
+   "name": "lon",
+   "source": "geom"
+  },
+  {
+   "description": "latitude, degrees, 6 decimals",
+   "name": "lat",
+   "source": "geom"
+  },
+  {
+   "description": "PSCIS (assessed), MODELLED CROSSINGS (road/rail line x FWA stream), CABD (dam), USER_CROSSINGS_MISC",
+   "name": "crossing_source",
+   "source": "crossing_source"
+  },
+  {
+   "description": "ROAD, RESOURCE/OTHER; ROAD, DEMOGRAPHIC; RAIL; TRAIL; DAM; WEIR",
+   "name": "crossing_feature_type",
+   "source": "crossing_feature_type"
+  },
+  {
+   "description": "OBS open-bottom structure (bridge, ford...), CBS closed-bottom structure (culvert), OTHER (dams, weirs)",
+   "name": "crossing_type_code",
+   "source": "crossing_type_code"
+  },
+  {
+   "description": "PSCIS / CABD structure: ROUND, OVAL, PIPEARCH, CRTBOX, WOODBOX, BRIDGE, FORD, CULVERT, DAM...; null for modelled crossings",
+   "name": "crossing_subtype_code",
+   "source": "crossing_subtype_code"
+  },
+  {
+   "description": "for modelled crossings typed OBS: why (FWA_EDGE_TYPE double-line river, FWA_STREAM_ORDER >= 6, TRANSPORT_LINE_STRUCTURE_CODE DRA bridge, MOT_ROAD_STRUCTURE_SP, GBA_RAILWAY_STRUCTURE_LINES_SP, MANUAL FIX; \";\"-separated); null otherwise",
+   "name": "modelled_crossing_type_source",
+   "source": "modelled_crossing_type_source"
+  },
+  {
+   "description": "BARRIER, POTENTIAL (modelled culvert, unassessed), PASSABLE, UNKNOWN",
+   "name": "barrier_status",
+   "source": "barrier_status"
+  },
+  {
+   "description": "ASSESSED, HABITAT CONFIRMATION, DESIGN, REMEDIATED; null if not in PSCIS",
+   "name": "pscis_status",
+   "source": "pscis_status"
+  },
+  {
+   "description": "Freshwater Atlas blue line key of the stream crossed",
+   "name": "blue_line_key",
+   "source": "blue_line_key"
+  },
+  {
+   "description": "route measure along the blue line, metres, 1 decimal",
+   "name": "downstream_route_measure",
+   "source": "downstream_route_measure"
+  },
+  {
+   "description": "Freshwater Atlas stream order at the crossing",
+   "name": "stream_order",
+   "source": "stream_order"
+  },
+  {
+   "description": "stream gradient at the crossing (rise/run, as in the source: 4 decimals)",
+   "name": "gradient",
+   "source": "gradient"
+  },
+  {
+   "description": "bcfishpass modelled channel width, metres, 2 decimals, from the crossing's stream segment (linear_feature_id) in the bcfishpass crossings release; null where not modelled",
+   "name": "channel_width",
+   "source": "channel_width"
+  }
+ ],
+ "file": "{\"fields\": [...], \"codes\": {field: [values]}, \"rows\": [[...]]}; a field listed in codes holds an index into its list, null stays null; rows sorted by blue_line_key, downstream_route_measure, id",
+ "format": 1,
+ "groups": [
+  {
+   "bytes": 326422,
+   "crossings": 3615,
+   "file": "groups/ADMS.json",
+   "group": "ADMS",
+   "sha256": "29401fdc60824a0f91d83658fe75fe84ff8d23d4ec0b56aab465e343df3cc407",
+   "withChannelWidth": 1084
+  },
+  {
+   "bytes": 582153,
+   "crossings": 6490,
+   "file": "groups/ALBN.json",
+   "group": "ALBN",
+   "sha256": "8930773e5688db529aac96f5c15550ced490f257b68bff9582b872031e987466",
+   "withChannelWidth": 1771
+  },
+  {
+   "bytes": 75079,
+   "crossings": 832,
+   "file": "groups/ATLL.json",
+   "group": "ATLL",
+   "sha256": "c715cb295c035ae34e9e78d0aba94ae54deaef57a5ac93ea229338c22ed3e6b4",
+   "withChannelWidth": 0
+  },
+  {
+   "bytes": 56022,
+   "crossings": 604,
+   "file": "groups/ATNA.json",
+   "group": "ATNA",
+   "sha256": "4df0267ab96ff50790e18262458de4bce3c2edd959274d73727c41dca8c0c291",
+   "withChannelWidth": 238
+  },
+  {
+   "bytes": 408286,
+   "crossings": 4524,
+   "file": "groups/BABL.json",
+   "group": "BABL",
+   "sha256": "6cd62ec4a23c0d2ce8b70ab11642b945213882406668ccf639096b81e81c51f4",
+   "withChannelWidth": 1556
+  },
+  {
+   "bytes": 100188,
+   "crossings": 1102,
+   "file": "groups/BABR.json",
+   "group": "BABR",
+   "sha256": "8634418dbd3a3527c2399e02185afc20021a1770df9c589515ef82df4ed07d72",
+   "withChannelWidth": 433
+  },
+  {
+   "bytes": 411248,
+   "crossings": 4552,
+   "file": "groups/BBAR.json",
+   "group": "BBAR",
+   "sha256": "6b6459b79674366a78cf16b71280e3639681bb93245b48ce75e942368374dfde",
+   "withChannelWidth": 1485
+  },
+  {
+   "bytes": 42606,
+   "crossings": 464,
+   "file": "groups/BEAV.json",
+   "group": "BEAV",
+   "sha256": "354a128474f54f926a7434e75844da9c63bc414b9f4a1b888899513cfdd96d2f",
+   "withChannelWidth": 0
+  },
+  {
+   "bytes": 67386,
+   "crossings": 738,
+   "file": "groups/BELA.json",
+   "group": "BELA",
+   "sha256": "6eec9b9418f7c1771f36a212081f338fd09d67b772dd241d8bb5aa97e47abb76",
+   "withChannelWidth": 327
+  },
+  {
+   "bytes": 56714,
+   "crossings": 610,
+   "file": "groups/BIGC.json",
+   "group": "BIGC",
+   "sha256": "8dd229ad9aed4d7d70f632cd146aab737a01739b954a2dd39bcc35baeb03be89",
+   "withChannelWidth": 0
+  },
+  {
+   "bytes": 230915,
+   "crossings": 2548,
+   "file": "groups/BLAR.json",
+   "group": "BLAR",
+   "sha256": "4c0531fe0d49b640fef4e5ed9431e43b7be2fbd53842939d3674ad2c8c0cade0",
+   "withChannelWidth": 755
+  },
+  {
+   "bytes": 9473,
+   "crossings": 88,
+   "file": "groups/BLUR.json",
+   "group": "BLUR",
+   "sha256": "f556e73b0bcd8d97a1ca4045486133b5fd8a64ff996d3170780307bdada5c81c",
+   "withChannelWidth": 0
+  },
+  {
+   "bytes": 504803,
+   "crossings": 5590,
+   "file": "groups/BONP.json",
+   "group": "BONP",
+   "sha256": "d0a594c999631f98a09aa404e466b18e263324d4a0308d16b08e9b8c63d39849",
+   "withChannelWidth": 1815
+  },
+  {
+   "bytes": 288725,
+   "crossings": 3212,
+   "file": "groups/BOWR.json",
+   "group": "BOWR",
+   "sha256": "2ad7435127831003db2633fb8b7f7235b4de521a6914d4c2b906534cde8326b6",
+   "withChannelWidth": 1005
+  },
+  {
+   "bytes": 127433,
+   "crossings": 1393,
+   "file": "groups/BRID.json",
+   "group": "BRID",
+   "sha256": "783ec9edbd2922bc03246c47cea99c655463608e57b562871d2ca8517d9c99be",
+   "withChannelWidth": 0
+  },
+  {
+   "bytes": 520702,
+   "crossings": 5787,
+   "file": "groups/BRKS.json",
+   "group": "BRKS",
+   "sha256": "d1caeb9086e92f873def352d78f5054c4745ee3bddfa06d51af9e6cd5ea598e8",
+   "withChannelWidth": 1584
+  },
+  {
+   "bytes": 487060,
+   "crossings": 5571,
+   "file": "groups/BULK.json",
+   "group": "BULK",
+   "sha256": "14bfb647293d26e27a471dd315e55ee21ffecde1506093dd03f38b51203fa327",
+   "withChannelWidth": 2984
+  },
+  {
+   "bytes": 469275,
+   "crossings": 5229,
+   "file": "groups/BULL.json",
+   "group": "BULL",
+   "sha256": "dec6b467f29cf56686bdc2daa59b2069ff37864adf460b3d5a7782ce5ea2d7fc",
+   "withChannelWidth": 0
+  },
+  {
+   "bytes": 119336,
+   "crossings": 1305,
+   "file": "groups/CAMB.json",
+   "group": "CAMB",
+   "sha256": "2952dc3e8a5d51da9ac4438a7cc459812ee430fc164289ef20cfa4ef1176793f",
+   "withChannelWidth": 458
+  },
+  {
+   "bytes": 73473,
+   "crossings": 799,
+   "file": "groups/CANO.json",
+   "group": "CANO",
+   "sha256": "b7610bf49233fca7baae02a806e880edf26c7c58ca9cc87f449419d1e93cae89",
+   "withChannelWidth": 0
+  },
+  {
+   "bytes": 193080,
+   "crossings": 2139,
+   "file": "groups/CARP.json",
+   "group": "CARP",
+   "sha256": "3e8aec1564a95ab8b220b0c8c988945164bf2a70de0a4a8227c8df2ee2ccc937",
+   "withChannelWidth": 0
+  },
+  {
+   "bytes": 123671,
+   "crossings": 1357,
+   "file": "groups/CARR.json",
+   "group": "CARR",
+   "sha256": "552caa1add3c79bfc0c2708abd4670fba5e36cf4408a5d142df9fd2c295abe20",
+   "withChannelWidth": 397
+  },
+  {
+   "bytes": 112549,
+   "crossings": 1231,
+   "file": "groups/CHES.json",
+   "group": "CHES",
+   "sha256": "e55cb7db024d78770e78d0bf247c475360d9a757035d784897deea7230e23b3e",
+   "withChannelWidth": 332
+  },
+  {
+   "bytes": 122756,
+   "crossings": 1349,
+   "file": "groups/CHIL.json",
+   "group": "CHIL",
+   "sha256": "4343788304e3762201048930271194e10ad9802e4a4202d1a3dc5c02a24f43dc",
+   "withChannelWidth": 450
+  },
+  {
+   "bytes": 53250,
+   "crossings": 572,
+   "file": "groups/CHIR.json",
+   "group": "CHIR",
+   "sha256": "b24dca5c5d9158bba1f01ad5983b0ddadfaf70a70be7fc4661f98411a418b5fd",
+   "withChannelWidth": 216
+  },
+  {
+   "bytes": 146740,
+   "crossings": 1623,
+   "file": "groups/CHWK.json",
+   "group": "CHWK",
+   "sha256": "997bd5b2d299582990dc751c8f2cfec285001bc2794aadde47e8cbb34f608c41",
+   "withChannelWidth": 670
+  },
+  {
+   "bytes": 235624,
+   "crossings": 2610,
+   "file": "groups/CLAY.json",
+   "group": "CLAY",
+   "sha256": "10d06d03c39c13421c59dac6a51c5f7995d1e1522c8068db6c5ec98c7ed6eb38",
+   "withChannelWidth": 758
+  },
+  {
+   "bytes": 210988,
+   "crossings": 2343,
+   "file": "groups/CLRH.json",
+   "group": "CLRH",
+   "sha256": "f0d3faaeb86a0007e0eb4985984b8356a90d2b40ecb491fc78c9f2bcf63e71e0",
+   "withChannelWidth": 0
+  },
+  {
+   "bytes": 104750,
+   "crossings": 1147,
+   "file": "groups/CLWR.json",
+   "group": "CLWR",
+   "sha256": "f2c5490b4cab46a8ecee4db3e2d08f2741ce975aaaefff0670c10e41b65d8e8c",
+   "withChannelWidth": 390
+  },
+  {
+   "bytes": 17937,
+   "crossings": 184,
+   "file": "groups/COAL.json",
+   "group": "COAL",
+   "sha256": "e0315461ac29a575506e5af94b129f249acf717198c745aae41bc7c40913a84a",
+   "withChannelWidth": 0
+  },
+  {
+   "bytes": 459446,
+   "crossings": 5109,
+   "file": "groups/COLR.json",
+   "group": "COLR",
+   "sha256": "4f60ae30697f662be2ddbc392e188de50bc7e906634b0916acc2566d80257108",
+   "withChannelWidth": 0
+  },
+  {
+   "bytes": 276937,
+   "crossings": 3062,
+   "file": "groups/COMX.json",
+   "group": "COMX",
+   "sha256": "c9abc4bd9454462ca6d44faff8d21b3827feff77be7c1295b758ce47cac5f371",
+   "withChannelWidth": 975
+  },
+  {
+   "bytes": 569228,
+   "crossings": 6318,
+   "file": "groups/COTR.json",
+   "group": "COTR",
+   "sha256": "21cc6aa566d8f46eb4578a210c5a259f938c9b0a7b65aab033fabd2b43d688dd",
+   "withChannelWidth": 1829
+  },
+  {
+   "bytes": 607534,
+   "crossings": 6738,
+   "file": "groups/COWN.json",
+   "group": "COWN",
+   "sha256": "0d0972d5aefc095de237c2d547fd0d29c32b590cc793d622510eebe99ac415cd",
+   "withChannelWidth": 1592
+  },
+  {
+   "bytes": 326341,
+   "crossings": 3622,
+   "file": "groups/CRKD.json",
+   "group": "CRKD",
+   "sha256": "b5475a6bab39fe5a535e559966255d5a3d2f08645d6d5d9b15db6d77e6d9747f",
+   "withChannelWidth": 0
+  },
+  {
+   "bytes": 183818,
+   "crossings": 2028,
+   "file": "groups/DEAD.json",
+   "group": "DEAD",
+   "sha256": "fc3461700c91634ca8739c6f8d2f6b8ee6828a71cb3f9f01a398df70aa0dcca9",
+   "withChannelWidth": 659
+  },
+  {
+   "bytes": 46125,
+   "crossings": 505,
+   "file": "groups/DEAL.json",
+   "group": "DEAL",
+   "sha256": "07986b640bf1271614662f607006c5109201b628eab74fc9642fba9620b25a52",
+   "withChannelWidth": 0
+  },
+  {
+   "bytes": 18558,
+   "crossings": 191,
+   "file": "groups/DEAR.json",
+   "group": "DEAR",
+   "sha256": "47462e6e3ff2eccd18aee9ed551681aa20ff3097632008f0bec2d4f5da9fa5b5",
+   "withChannelWidth": 0
+  },
+  {
+   "bytes": 173296,
+   "crossings": 1902,
+   "file": "groups/DOGC.json",
+   "group": "DOGC",
+   "sha256": "25acd8fda715b4b3a2bab65736abbded0c07ae4c534d129d8dffbbcb311b10ad",
+   "withChannelWidth": 602
+  },
+  {
+   "bytes": 59226,
+   "crossings": 641,
+   "file": "groups/DRIR.json",
+   "group": "DRIR",
+   "sha256": "9f807f42df80ab05bc05317052324a01f231b6ab05f16c57c6350765b4a12931",
+   "withChannelWidth": 209
+  },
+  {
+   "bytes": 156373,
+   "crossings": 1737,
+   "file": "groups/DUNC.json",
+   "group": "DUNC",
+   "sha256": "7ec95ca43a4737a5bfc8151c8ab4c00b72432355c8b43ca4048046c4ec48cb70",
+   "withChannelWidth": 0
+  },
+  {
+   "bytes": 83343,
+   "crossings": 925,
+   "file": "groups/DUNE.json",
+   "group": "DUNE",
+   "sha256": "c94e51640a10848fd715eea4c3ab6a3662cfcc1a9f3f24cf58caf7c3bf1af360",
+   "withChannelWidth": 0
+  },
+  {
+   "bytes": 599915,
+   "crossings": 6743,
+   "file": "groups/ELKR.json",
+   "group": "ELKR",
+   "sha256": "cb97e086d99987bc250f562473c860d60d7bfb07aaf2e4646747db741d36d302",
+   "withChannelWidth": 2944
+  },
+  {
+   "bytes": 83163,
+   "crossings": 906,
+   "file": "groups/EUCH.json",
+   "group": "EUCH",
+   "sha256": "881e40d55ae5b27fb071911da783346def81649051dc6f093da2083d3ae34325",
+   "withChannelWidth": 281
+  },
+  {
+   "bytes": 44563,
+   "crossings": 476,
+   "file": "groups/EUCL.json",
+   "group": "EUCL",
+   "sha256": "cb24e797dbfc8ba0b7b5db9e2db873ad093162825f011a7e40ab3f681e723fd4",
+   "withChannelWidth": 181
+  },
+  {
+   "bytes": 295609,
+   "crossings": 3265,
+   "file": "groups/FINA.json",
+   "group": "FINA",
+   "sha256": "3e1856c9de61a2edc1233c5bb35ef7c70df11483f6002c56d258bea3aa4b5c09",
+   "withChannelWidth": 0
+  },
+  {
+   "bytes": 97069,
+   "crossings": 1065,
+   "file": "groups/FINL.json",
+   "group": "FINL",
+   "sha256": "bac162fda538065da7a5117ce8296481240c0d1f43e8cfdf4a467c88b8354b61",
+   "withChannelWidth": 0
+  },
+  {
+   "bytes": 39411,
+   "crossings": 419,
+   "file": "groups/FIRE.json",
+   "group": "FIRE",
+   "sha256": "0a260f0bfa8d9a72e01c6aeca6f2ce1ac0d6414119da6ff53c44c36a7cafae83",
+   "withChannelWidth": 0
+  },
+  {
+   "bytes": 72323,
+   "crossings": 801,
+   "file": "groups/FONT.json",
+   "group": "FONT",
+   "sha256": "1874bc788aee6f966fb9c74dad099cdfdff74d07c39bc45600cbf74a811594d1",
+   "withChannelWidth": 0
+  },
+  {
+   "bytes": 5769,
+   "crossings": 45,
+   "file": "groups/FOXR.json",
+   "group": "FOXR",
+   "sha256": "6d9f7148beee368c87688f5d430331c9462a79c076657e45631e898a7e530c20",
+   "withChannelWidth": 0
+  },
+  {
+   "bytes": 625930,
+   "crossings": 6939,
+   "file": "groups/FRAN.json",
+   "group": "FRAN",
+   "sha256": "aff05a6c7888b7002328fa16e3b5c3b3f5836dc78a565119ee5962f9ba4859ea",
+   "withChannelWidth": 2424
+  },
+  {
+   "bytes": 542684,
+   "crossings": 6046,
+   "file": "groups/FRCN.json",
+   "group": "FRCN",
+   "sha256": "fa2d01f9eb96d67f3ecfd81c84918b917999d03d01cbe220a6e685333c86b234",
+   "withChannelWidth": 1921
+  },
+  {
+   "bytes": 2433,
+   "crossings": 8,
+   "file": "groups/FROG.json",
+   "group": "FROG",
+   "sha256": "98d5c6db2ded26d0372deb07589eefaa7d4dc10ef92e67aa4bfe52da3dd7b6a6",
+   "withChannelWidth": 0
+  },
+  {
+   "bytes": 5938,
+   "crossings": 47,
+   "file": "groups/GLAR.json",
+   "group": "GLAR",
+   "sha256": "6475ff30a7a96d655fead49892abfe5bbd7e6638db4065abe703bc47d844aee0",
+   "withChannelWidth": 27
+  },
+  {
+   "bytes": 478944,
+   "crossings": 5330,
+   "file": "groups/GOLD.json",
+   "group": "GOLD",
+   "sha256": "0a637100723709e21793a96cb39a1f1029b772facfeb7dce70836186ca0e4ce2",
+   "withChannelWidth": 1685
+  },
+  {
+   "bytes": 339154,
+   "crossings": 3796,
+   "file": "groups/GRAI.json",
+   "group": "GRAI",
+   "sha256": "f104c347f8d626af42c361cc977f29b7abc9b90865dcc4eb64ea8ce0ee7580fe",
+   "withChannelWidth": 1153
+  },
+  {
+   "bytes": 88862,
+   "crossings": 965,
+   "file": "groups/GRNL.json",
+   "group": "GRNL",
+   "sha256": "a9af45bf50a7a7cde74dfbb082ec4c3191752c07f0dc3bf37c1256f33199583d",
+   "withChannelWidth": 0
+  },
+  {
+   "bytes": 221281,
+   "crossings": 2434,
+   "file": "groups/GUIC.json",
+   "group": "GUIC",
+   "sha256": "ff0e7d56a522448e5b9808229f6144cb49d2001a87ceb73b1f00240fca577c64",
+   "withChannelWidth": 935
+  },
+  {
+   "bytes": 395885,
+   "crossings": 4413,
+   "file": "groups/HARR.json",
+   "group": "HARR",
+   "sha256": "4207cec18c8ea675fc208d882489824b1e9c4f518bddcf750fda75773b571f72",
+   "withChannelWidth": 1339
+  },
+  {
+   "bytes": 35218,
+   "crossings": 381,
+   "file": "groups/HAYR.json",
+   "group": "HAYR",
+   "sha256": "a04c3b00b8d07537f5278c9f0f68aa72f00c8a0568172b7867d3b0910a6106e6",
+   "withChannelWidth": 0
+  },
+  {
+   "bytes": 95116,
+   "crossings": 1044,
+   "file": "groups/HERR.json",
+   "group": "HERR",
+   "sha256": "ee319671126b6d87ae341be792ff2403e59e6e5b7dac3a0aacad8308d96fde0f",
+   "withChannelWidth": 362
+  },
+  {
+   "bytes": 268339,
+   "crossings": 2996,
+   "file": "groups/HOLB.json",
+   "group": "HOLB",
+   "sha256": "31dd29b3169cbeabcffb81d77051091a06bf250d0072c7f9749884ebf2da59b3",
+   "withChannelWidth": 852
+  },
+  {
+   "bytes": 134045,
+   "crossings": 1475,
+   "file": "groups/HOMA.json",
+   "group": "HOMA",
+   "sha256": "6df420c0aa2252a40ab1ee81ead2f02e99077ecfcf4d54eb3f99b1ea44f8f2ec",
+   "withChannelWidth": 644
+  },
+  {
+   "bytes": 209439,
+   "crossings": 2408,
+   "file": "groups/HORS.json",
+   "group": "HORS",
+   "sha256": "42d6a65932bdeaf63f5c3b4f45a0568bb80f472bc583084fc4cdeb5afbf0c8cf",
+   "withChannelWidth": 1316
+  },
+  {
+   "bytes": 33666,
+   "crossings": 357,
+   "file": "groups/INGR.json",
+   "group": "INGR",
+   "sha256": "8db0add3fc0616f77a1aec8ad275367d48465b675c80cd14ea3cdb7ccffd6044",
+   "withChannelWidth": 0
+  },
+  {
+   "bytes": 40162,
+   "crossings": 437,
+   "file": "groups/ISKR.json",
+   "group": "ISKR",
+   "sha256": "e76e08adcadb9df4ba410eb6347754416389426abb66706d7f740cd1ae09cc90",
+   "withChannelWidth": 0
+  },
+  {
+   "bytes": 460112,
+   "crossings": 5118,
+   "file": "groups/JERV.json",
+   "group": "JERV",
+   "sha256": "2063a76de77fffe2c832cf9d18154da0ee431cc6812d8c89818762478d6d649a",
+   "withChannelWidth": 1843
+  },
+  {
+   "bytes": 137545,
+   "crossings": 1538,
+   "file": "groups/KAHN.json",
+   "group": "KAHN",
+   "sha256": "e0ee88eeb522123e3aa2a678838e3c5224b115ffbafabc1c34091cc023cb68c3",
+   "withChannelWidth": 0
+  },
+  {
+   "bytes": 11418,
+   "crossings": 110,
+   "file": "groups/KAKC.json",
+   "group": "KAKC",
+   "sha256": "6ce205ebdbda248705fc428e669b0824f10d6438dbdb1c660e3f823ce63d5fb9",
+   "withChannelWidth": 0
+  },
+  {
+   "bytes": 81272,
+   "crossings": 901,
+   "file": "groups/KCHL.json",
+   "group": "KCHL",
+   "sha256": "ef21a0f5dba21a96738966be1a55772c43bdd3edbf9ddfb37f264db1ae1aa2f7",
+   "withChannelWidth": 0
+  },
+  {
+   "bytes": 1910,
+   "crossings": 2,
+   "file": "groups/KEEC.json",
+   "group": "KEEC",
+   "sha256": "ea1c56556be56236d1d5807fb7fc2c45d9c5730582927a44f7a0bcb76c9a095d",
+   "withChannelWidth": 2
+  },
+  {
+   "bytes": 1151412,
+   "crossings": 12866,
+   "file": "groups/KETL.json",
+   "group": "KETL",
+   "sha256": "54b379d76df0c35f8d28cca493ce4b75b4baae3f0048e0b85dde5106ba31c0f1",
+   "withChannelWidth": 0
+  },
+  {
+   "bytes": 385944,
+   "crossings": 4286,
+   "file": "groups/KHOR.json",
+   "group": "KHOR",
+   "sha256": "18d6fee94aeda3211c87ad46b92c7822990808e68a506530d7578873660d7adc",
+   "withChannelWidth": 0
+  },
+  {
+   "bytes": 57962,
+   "crossings": 628,
+   "file": "groups/KHTZ.json",
+   "group": "KHTZ",
+   "sha256": "30fe3f67e9e24fd9df5d7f448268c588481a852795c21d4ce5467288d238f0a7",
+   "withChannelWidth": 180
+  },
+  {
+   "bytes": 49851,
+   "crossings": 537,
+   "file": "groups/KINR.json",
+   "group": "KINR",
+   "sha256": "3e3cac97a5ee86cb5d315f99212e294e204b8a62b18c6944432e1dc86f8b5b56",
+   "withChannelWidth": 194
+  },
+  {
+   "bytes": 190800,
+   "crossings": 2141,
+   "file": "groups/KISK.json",
+   "group": "KISK",
+   "sha256": "9b4ff810dd5017a2b10b59602ce46853fb7266628ddaac108ce394df16cdbc0f",
+   "withChannelWidth": 0
+  },
+  {
+   "bytes": 245392,
+   "crossings": 2721,
+   "file": "groups/KISP.json",
+   "group": "KISP",
+   "sha256": "590db38c0bcc443d75ac83fa5038e584228f933261d9b568935f2c6d0fc3b257",
+   "withChannelWidth": 904
+  },
+  {
+   "bytes": 16066,
+   "crossings": 160,
+   "file": "groups/KITL.json",
+   "group": "KITL",
+   "sha256": "d984b7653d41c1cba002a93426845849c478d200f4b4b4293f503d7f74f77084",
+   "withChannelWidth": 86
+  },
+  {
+   "bytes": 170086,
+   "crossings": 1881,
+   "file": "groups/KITR.json",
+   "group": "KITR",
+   "sha256": "196aae36d932c44aad4dba80d29d5fef7cca3129c73ce7b378049b1e3561bf84",
+   "withChannelWidth": 668
+  },
+  {
+   "bytes": 15221,
+   "crossings": 154,
+   "file": "groups/KLAR.json",
+   "group": "KLAR",
+   "sha256": "663122d85a6679c4ac250880d1c531bb39aa271f44c114c1e1067fffa41da9af",
+   "withChannelWidth": 0
+  },
+  {
+   "bytes": 137502,
+   "crossings": 1512,
+   "file": "groups/KLIN.json",
+   "group": "KLIN",
+   "sha256": "e5bd3d167f561b52aac16716211a123adfec7b078a873998ce1e4dfefe658916",
+   "withChannelWidth": 546
+  },
+  {
+   "bytes": 238685,
+   "crossings": 2652,
+   "file": "groups/KLUM.json",
+   "group": "KLUM",
+   "sha256": "f1b6f988d7ff6a51eabe6cc197739ace38f6f71eb4877bb8837e1bad3e4c8116",
+   "withChannelWidth": 956
+  },
+  {
+   "bytes": 411395,
+   "crossings": 4567,
+   "file": "groups/KNIG.json",
+   "group": "KNIG",
+   "sha256": "f94c1b59fbf4575685843fd13b70d4e31c9cd46df91345a6d933726a2136ebef",
+   "withChannelWidth": 1426
+  },
+  {
+   "bytes": 779917,
+   "crossings": 8706,
+   "file": "groups/KOTL.json",
+   "group": "KOTL",
+   "sha256": "4c830754395b29dd50e5c5c006d56361576043d08bf450a0d7a6e96420e8c236",
+   "withChannelWidth": 0
+  },
+  {
+   "bytes": 397328,
+   "crossings": 4447,
+   "file": "groups/KOTR.json",
+   "group": "KOTR",
+   "sha256": "66186833b3035e4bca1f0032a33e012d6ec4e1cc27a9c41bbfe03117808d0001",
+   "withChannelWidth": 0
+  },
+  {
+   "bytes": 20319,
+   "crossings": 208,
+   "file": "groups/KSHR.json",
+   "group": "KSHR",
+   "sha256": "32e7038610259662115b491f8014bc1568a1005102b427c6a3619333a6644883",
+   "withChannelWidth": 85
+  },
+  {
+   "bytes": 3000,
+   "crossings": 14,
+   "file": "groups/KTSU.json",
+   "group": "KTSU",
+   "sha256": "11c15f83196dc3e88ccaee6fae599e45d0e8695585309b8c3ed239028e06b557",
+   "withChannelWidth": 6
+  },
+  {
+   "bytes": 22573,
+   "crossings": 232,
+   "file": "groups/KUMR.json",
+   "group": "KUMR",
+   "sha256": "e2df94d215ad1df62c154c891e38e81cb6020abf05f04a83d77d582afbfadc35",
+   "withChannelWidth": 67
+  },
+  {
+   "bytes": 20472,
+   "crossings": 213,
+   "file": "groups/KUSR.json",
+   "group": "KUSR",
+   "sha256": "2533ae420d24327950137d015875e5d2a98d83aade76a8adae0bf5df18c0852e",
+   "withChannelWidth": 0
+  },
+  {
+   "bytes": 785856,
+   "crossings": 8770,
+   "file": "groups/LARL.json",
+   "group": "LARL",
+   "sha256": "2d84f17bc732f74afa9bbf949752d445f78f37b2820fe6cf935e6c0ae69ee59d",
+   "withChannelWidth": 0
+  },
+  {
+   "bytes": 69205,
+   "crossings": 751,
+   "file": "groups/LBIR.json",
+   "group": "LBIR",
+   "sha256": "077fb91de3d7dfa68ee71f5061b79a56d4a9c05aae3c4d4afa061e9b657b08b7",
+   "withChannelWidth": 213
+  },
+  {
+   "bytes": 396081,
+   "crossings": 4473,
+   "file": "groups/LBTN.json",
+   "group": "LBTN",
+   "sha256": "2ca6caba9fed00fcf4b3a858c250523964962ccdc7720e54cbbf22f3037883e9",
+   "withChannelWidth": 0
+  },
+  {
+   "bytes": 383058,
+   "crossings": 4244,
+   "file": "groups/LCHL.json",
+   "group": "LCHL",
+   "sha256": "487de2bc20e2f26b38f7eee5e5bbd05ba91eb03a0f19447272f12718ccb0a11e",
+   "withChannelWidth": 1462
+  },
+  {
+   "bytes": 300408,
+   "crossings": 3307,
+   "file": "groups/LCHR.json",
+   "group": "LCHR",
+   "sha256": "4f9bd98df34f59c8be7be79c4d2ac6babc9368f5f62dc23a7bbbb039e5e9ec3c",
+   "withChannelWidth": 1196
+  },
+  {
+   "bytes": 17506,
+   "crossings": 176,
+   "file": "groups/LDEN.json",
+   "group": "LDEN",
+   "sha256": "18c26c50c1b62d99d5176e08cda43f497bc53fdd1430c938eb1a459320e4f9d5",
+   "withChannelWidth": 75
+  },
+  {
+   "bytes": 35370,
+   "crossings": 373,
+   "file": "groups/LEUT.json",
+   "group": "LEUT",
+   "sha256": "5106d165633cc788f4035e32a07618271d7f7ecd33aea81504e48110119741b0",
+   "withChannelWidth": 0
+  },
+  {
+   "bytes": 422184,
+   "crossings": 4753,
+   "file": "groups/LFRA.json",
+   "group": "LFRA",
+   "sha256": "e46da4aa763242fb1e762a69f402f237f3346ac3bc36e24887154a8594681c14",
+   "withChannelWidth": 2011
+  },
+  {
+   "bytes": 108389,
+   "crossings": 1208,
+   "file": "groups/LFRT.json",
+   "group": "LFRT",
+   "sha256": "11eedb5d959133610831e43b43bc8cc57a5a809ae8e1b13340e3dfd7ce015836",
+   "withChannelWidth": 0
+  },
+  {
+   "bytes": 322670,
+   "crossings": 3667,
+   "file": "groups/LHAF.json",
+   "group": "LHAF",
+   "sha256": "b9fef22c2a0c2de9601c3f340efcec90872c2ae7c6c3cc4bed2b944f29fc097f",
+   "withChannelWidth": 0
+  },
+  {
+   "bytes": 57516,
+   "crossings": 635,
+   "file": "groups/LIAR.json",
+   "group": "LIAR",
+   "sha256": "4d708b20c26311425265107e8aeb2d52cae3442d3abbdc54bb2275b1b88800dd",
+   "withChannelWidth": 0
+  },
+  {
+   "bytes": 293394,
+   "crossings": 3275,
+   "file": "groups/LILL.json",
+   "group": "LILL",
+   "sha256": "9179a6d57e5328f1792c42fdcf55e1335b8b6e8494e108fa0c3208154fbdcfd6",
+   "withChannelWidth": 1329
+  },
+  {
+   "bytes": 3885,
+   "crossings": 24,
+   "file": "groups/LISR.json",
+   "group": "LISR",
+   "sha256": "35cde62898ddb1dd7b5f40c2a9bde2570a1e25c3c99507377495227935db81aa",
+   "withChannelWidth": 9
+  },
+  {
+   "bytes": 6233,
+   "crossings": 51,
+   "file": "groups/LKEC.json",
+   "group": "LKEC",
+   "sha256": "6ea6e5c4a616a81c77f9861afcd4beaf08ab657aa7c0387f49e429adefbf99c8",
+   "withChannelWidth": 0
+  },
+  {
+   "bytes": 35830,
+   "crossings": 380,
+   "file": "groups/LKEL.json",
+   "group": "LKEL",
+   "sha256": "c80c0c19d04e529ec861f08615687e58c3a506280025c2361b6ba171660e840e",
+   "withChannelWidth": 155
+  },
+  {
+   "bytes": 114931,
+   "crossings": 1285,
+   "file": "groups/LMUS.json",
+   "group": "LMUS",
+   "sha256": "12fcc931a5b068576bced40ae3144c635fa695b7ff874c7656aae4f1220d0888",
+   "withChannelWidth": 0
+  },
+  {
+   "bytes": 150548,
+   "crossings": 1656,
+   "file": "groups/LNAR.json",
+   "group": "LNAR",
+   "sha256": "063e8b268d72a1242320a58d84b68fa0d3917be91986ed7af28c39ff159d32f5",
+   "withChannelWidth": 652
+  },
+  {
+   "bytes": 534780,
+   "crossings": 5935,
+   "file": "groups/LNIC.json",
+   "group": "LNIC",
+   "sha256": "ae82827b3c687161c1a37b4ac498895b88c4d82d969660d690ea559d42c5e9ba",
+   "withChannelWidth": 2198
+  },
+  {
+   "bytes": 152676,
+   "crossings": 1677,
+   "file": "groups/LNRS.json",
+   "group": "LNRS",
+   "sha256": "9568d0614e5abc4ad06e3be90d01a2dbda1315ca035efe4efc9efa2fd5055230",
+   "withChannelWidth": 0
+  },
+  {
+   "bytes": 757537,
+   "crossings": 8424,
+   "file": "groups/LNTH.json",
+   "group": "LNTH",
+   "sha256": "f6b85a2b37654fd5776be5b522ed2d68be229cd484dbbcc6acc45ef2a604b73f",
+   "withChannelWidth": 2678
+  },
+  {
+   "bytes": 130365,
+   "crossings": 1432,
+   "file": "groups/LOMI.json",
+   "group": "LOMI",
+   "sha256": "c1359384837ae8acad86a0364611c8019a3d296ca2b635dbb75867831a4ecff9",
+   "withChannelWidth": 0
+  },
+  {
+   "bytes": 171264,
+   "crossings": 1916,
+   "file": "groups/LPCE.json",
+   "group": "LPCE",
+   "sha256": "3a383f992e6d3feba36df1ae0835fc63bb646c69d12cac10238f3c647b830a3b",
+   "withChannelWidth": 0
+  },
+  {
+   "bytes": 61163,
+   "crossings": 674,
+   "file": "groups/LPET.json",
+   "group": "LPET",
+   "sha256": "ef441125e5bd2abee754e1b0eb1e0b44a32004edfb7830a54a4c1480529366ea",
+   "withChannelWidth": 0
+  },
+  {
+   "bytes": 65034,
+   "crossings": 719,
+   "file": "groups/LPRO.json",
+   "group": "LPRO",
+   "sha256": "184f89141fd114a025c7c565ea7eb47e209b2d20b14388db3d48dfd3f1a5fe46",
+   "withChannelWidth": 0
+  },
+  {
+   "bytes": 19935,
+   "crossings": 207,
+   "file": "groups/LRAN.json",
+   "group": "LRAN",
+   "sha256": "77b14b58b431f1f2268e56364e3a1e88ae116c033b5aee1ccda247494717011e",
+   "withChannelWidth": 0
+  },
+  {
+   "bytes": 18184,
+   "crossings": 183,
+   "file": "groups/LRDO.json",
+   "group": "LRDO",
+   "sha256": "af4c8192b80dde085fdd0c4b62940d0245e70b655deaf76fde522bd3425b9704",
+   "withChannelWidth": 48
+  },
+  {
+   "bytes": 180569,
+   "crossings": 1998,
+   "file": "groups/LSAL.json",
+   "group": "LSAL",
+   "sha256": "ed1890fa6ef998c234e0b421fdd47e47e1523818977b10ec4f8f2ee62c898c1b",
+   "withChannelWidth": 624
+  },
+  {
+   "bytes": 199902,
+   "crossings": 2246,
+   "file": "groups/LSIK.json",
+   "group": "LSIK",
+   "sha256": "1f140cce7524542a38e3af1605428e4b02bda2ced0e49f6a3bab833b082a8788",
+   "withChannelWidth": 0
+  },
+  {
+   "bytes": 120247,
+   "crossings": 1337,
+   "file": "groups/LSKE.json",
+   "group": "LSKE",
+   "sha256": "c4395e4fb5b35130efcef83fe40c10321e86b7a94ef538cc7dbc42452b20850a",
+   "withChannelWidth": 536
+  },
+  {
+   "bytes": 6922,
+   "crossings": 58,
+   "file": "groups/LSTR.json",
+   "group": "LSTR",
+   "sha256": "3e33b63065b798e1b4a46791988a91fea72d0819226ec9ccd3bc96cd8ee966c7",
+   "withChannelWidth": 21
+  },
+  {
+   "bytes": 124893,
+   "crossings": 1386,
+   "file": "groups/LTRE.json",
+   "group": "LTRE",
+   "sha256": "fc9ef6a04e75e6dd1b54a7d57162de7427b7ad9324b4e8e43db12d93cf3cb957",
+   "withChannelWidth": 412
+  },
+  {
+   "bytes": 352252,
+   "crossings": 3902,
+   "file": "groups/MAHD.json",
+   "group": "MAHD",
+   "sha256": "35fdec29e1b15674e3bc011aced61d965b257847a7e1c3029f97dc051e9a3a13",
+   "withChannelWidth": 1261
+  },
+  {
+   "bytes": 4663,
+   "crossings": 33,
+   "file": "groups/MBNK.json",
+   "group": "MBNK",
+   "sha256": "a99dab0c64ca9230473ee7ebc86ba2b5dcc4f6beb2417ba01742263c98f3c7ad",
+   "withChannelWidth": 11
+  },
+  {
+   "bytes": 246027,
+   "crossings": 2823,
+   "file": "groups/MCGR.json",
+   "group": "MCGR",
+   "sha256": "83d8f2b9a4679948f5719ceaab58a791cb7d293ff76443ec5fde2d8cdeb0b1df",
+   "withChannelWidth": 1420
+  },
+  {
+   "bytes": 41391,
+   "crossings": 451,
+   "file": "groups/MDEA.json",
+   "group": "MDEA",
+   "sha256": "ebb2853c1f46ed42a15b55b5703a77989a0969418f4c326261ae52409648fa6b",
+   "withChannelWidth": 0
+  },
+  {
+   "bytes": 14027,
+   "crossings": 137,
+   "file": "groups/MESC.json",
+   "group": "MESC",
+   "sha256": "0009dfe4d3e8d5e17d236f6e996b44fa6022156b6487bc0eaac0784be2d8b02b",
+   "withChannelWidth": 62
+  },
+  {
+   "bytes": 100470,
+   "crossings": 1106,
+   "file": "groups/MESI.json",
+   "group": "MESI",
+   "sha256": "29a43214f03aaa631ebddc167dca50e7b4236e1f86437e0bc6fdc67be3372286",
+   "withChannelWidth": 0
+  },
+  {
+   "bytes": 148485,
+   "crossings": 1613,
+   "file": "groups/MFRA.json",
+   "group": "MFRA",
+   "sha256": "05dd39bdf3836ae542031745a5e6a34535bb3cdd3deb1adbac7c0af72620a572",
+   "withChannelWidth": 584
+  },
+  {
+   "bytes": 109218,
+   "crossings": 1219,
+   "file": "groups/MFRT.json",
+   "group": "MFRT",
+   "sha256": "1ec8c89f31d1de6ecca00f9735434d058c24ca4614df5d4f0cfa4f4d5c56e6a7",
+   "withChannelWidth": 0
+  },
+  {
+   "bytes": 121698,
+   "crossings": 1352,
+   "file": "groups/MIDR.json",
+   "group": "MIDR",
+   "sha256": "f9b0b6299dd7a47d618f34d7fe5052744176754f35442c5f7f5a579af32d2b4f",
+   "withChannelWidth": 469
+  },
+  {
+   "bytes": 136635,
+   "crossings": 1529,
+   "file": "groups/MILL.json",
+   "group": "MILL",
+   "sha256": "282cc0412ef8537a5d206a068818a48cc4af789a75b4bf9e4b56ced24f5c7990",
+   "withChannelWidth": 0
+  },
+  {
+   "bytes": 24685,
+   "crossings": 261,
+   "file": "groups/MMUS.json",
+   "group": "MMUS",
+   "sha256": "2252ff2cdddbc1c530b5a75d52e478715dc5cea9b97f0ac536fe75867e37b281",
+   "withChannelWidth": 0
+  },
+  {
+   "bytes": 214016,
+   "crossings": 2391,
+   "file": "groups/MORI.json",
+   "group": "MORI",
+   "sha256": "fd42e28a2e33c8ecd0ab359ce5a488c12f7936897aeb25dfdc2e4ebfd48290b9",
+   "withChannelWidth": 734
+  },
+  {
+   "bytes": 530680,
+   "crossings": 5905,
+   "file": "groups/MORK.json",
+   "group": "MORK",
+   "sha256": "78ccfecf2f57ee42fe49dfa619d906b042000768ecb56c87fe920b9f7455d366",
+   "withChannelWidth": 1959
+  },
+  {
+   "bytes": 143633,
+   "crossings": 1597,
+   "file": "groups/MORR.json",
+   "group": "MORR",
+   "sha256": "f0b17af82104466acdab856e8b97b13bcea65d4ce7057348ff9007b59a56e721",
+   "withChannelWidth": 603
+  },
+  {
+   "bytes": 79508,
+   "crossings": 883,
+   "file": "groups/MPRO.json",
+   "group": "MPRO",
+   "sha256": "673f2569bd80630aeda044a08f0d1f099c99482993c21c252986fc6ebfd5c80b",
+   "withChannelWidth": 0
+  },
+  {
+   "bytes": 38817,
+   "crossings": 415,
+   "file": "groups/MSKE.json",
+   "group": "MSKE",
+   "sha256": "137224b679de00ac09dcae4694c56ba2526de18f894bee49417cb97afd31f44d",
+   "withChannelWidth": 125
+  },
+  {
+   "bytes": 50664,
+   "crossings": 544,
+   "file": "groups/MSTR.json",
+   "group": "MSTR",
+   "sha256": "6cf520968e2574898aa8d1676ca145dba087a71411997fadab2fc236de32e806",
+   "withChannelWidth": 254
+  },
+  {
+   "bytes": 386398,
+   "crossings": 4399,
+   "file": "groups/MURR.json",
+   "group": "MURR",
+   "sha256": "0630442c448cf687a7a32bba06a513129b7672b41a4ecc636056a928ffdb339a",
+   "withChannelWidth": 0
+  },
+  {
+   "bytes": 3165,
+   "crossings": 16,
+   "file": "groups/MURT.json",
+   "group": "MURT",
+   "sha256": "5fd2269825027ac8b0b4cb52ac6facb3ad0bba567bec93895a366110863bdd5c",
+   "withChannelWidth": 0
+  },
+  {
+   "bytes": 116649,
+   "crossings": 1282,
+   "file": "groups/MUSK.json",
+   "group": "MUSK",
+   "sha256": "18d3b510513a97744ab5ddab3d917bd4c5b1553f9c3786946ff6e0182cd86fba",
+   "withChannelWidth": 0
+  },
+  {
+   "bytes": 4862,
+   "crossings": 35,
+   "file": "groups/NAKR.json",
+   "group": "NAKR",
+   "sha256": "709e4315e64e4a45c045fb5a3bf3699160cddf18caff2437074e1def771d3bf6",
+   "withChannelWidth": 14
+  },
+  {
+   "bytes": 370181,
+   "crossings": 4092,
+   "file": "groups/NARC.json",
+   "group": "NARC",
+   "sha256": "cfc09fd675ccec7010c8858879b0ee82f5c2607b2a16b9a970defc10055ee33d",
+   "withChannelWidth": 1314
+  },
+  {
+   "bytes": 88884,
+   "crossings": 971,
+   "file": "groups/NASC.json",
+   "group": "NASC",
+   "sha256": "03ff1e8458c348163b6f0a7e1dcb21524592e6f955355e0c81176e84d03f34f9",
+   "withChannelWidth": 250
+  },
+  {
+   "bytes": 119000,
+   "crossings": 1312,
+   "file": "groups/NASR.json",
+   "group": "NASR",
+   "sha256": "4afcd726f13ae4a6ec6e3f81dda4050aa05ee2a9441fc7753bc1a87060b2d198",
+   "withChannelWidth": 464
+  },
+  {
+   "bytes": 297255,
+   "crossings": 3298,
+   "file": "groups/NATR.json",
+   "group": "NATR",
+   "sha256": "1a1a31b66c27f8e34e39a6755c0a6d1df88e3b5b9c4c7d2e46190af6e77dadac",
+   "withChannelWidth": 0
+  },
+  {
+   "bytes": 227290,
+   "crossings": 2509,
+   "file": "groups/NAZR.json",
+   "group": "NAZR",
+   "sha256": "ffed52cf1f743a324acc737075d38bb510baed1c1f360dfe92f543155ed881f9",
+   "withChannelWidth": 716
+  },
+  {
+   "bytes": 45038,
+   "crossings": 483,
+   "file": "groups/NECL.json",
+   "group": "NECL",
+   "sha256": "53d288672c81792d303265ce5091633ca16488fb67cdef7c62ade20350717a6a",
+   "withChannelWidth": 180
+  },
+  {
+   "bytes": 503714,
+   "crossings": 5594,
+   "file": "groups/NECR.json",
+   "group": "NECR",
+   "sha256": "e5d3e8b75e36516ff835481f59fdf5fe9dc135f0e9d68764b64ac300c6544035",
+   "withChannelWidth": 1898
+  },
+  {
+   "bytes": 100920,
+   "crossings": 1115,
+   "file": "groups/NEVI.json",
+   "group": "NEVI",
+   "sha256": "db50fb5f729e91929e386a76d016951600b00b756543fb990ebe1f4b82d7ab3f",
+   "withChannelWidth": 395
+  },
+  {
+   "bytes": 265709,
+   "crossings": 2923,
+   "file": "groups/NICL.json",
+   "group": "NICL",
+   "sha256": "2339d5550b94c0907062495f79a85b4141c909107f54fc79d4d6d0f38182552f",
+   "withChannelWidth": 1008
+  },
+  {
+   "bytes": 139873,
+   "crossings": 1541,
+   "file": "groups/NIEL.json",
+   "group": "NIEL",
+   "sha256": "6b21f83c84eb3cbb76b60dbddd8abd5c68019de3a025e0fac22067da8040afab",
+   "withChannelWidth": 542
+  },
+  {
+   "bytes": 436281,
+   "crossings": 4844,
+   "file": "groups/NIMP.json",
+   "group": "NIMP",
+   "sha256": "c08010ce0e129b3e73363356c9c3ec136ca06255cd8e9239fbaccff2e5e83615",
+   "withChannelWidth": 1520
+  },
+  {
+   "bytes": 997738,
+   "crossings": 11026,
+   "file": "groups/OKAN.json",
+   "group": "OKAN",
+   "sha256": "a7cee6c740be81bd1c5e4ed412917eddf8ce226fbaa3090af2bcc2f30dcc6505",
+   "withChannelWidth": 3851
+  },
+  {
+   "bytes": 41002,
+   "crossings": 439,
+   "file": "groups/OSPK.json",
+   "group": "OSPK",
+   "sha256": "4c93500677bec917619428983ad0e919df8ceb63b2343153c5ffaccb0e46a866",
+   "withChannelWidth": 0
+  },
+  {
+   "bytes": 197381,
+   "crossings": 2189,
+   "file": "groups/OWIK.json",
+   "group": "OWIK",
+   "sha256": "3562f4f7c56ae3e2de1e67754e0abad2727d54d0d1151c46f8263782da1acbb9",
+   "withChannelWidth": 788
+  },
+  {
+   "bytes": 187903,
+   "crossings": 2073,
+   "file": "groups/PARA.json",
+   "group": "PARA",
+   "sha256": "a60ca92afde66249dfe5806aeb8dfb54457d6547b51289a029d78e3974224758",
+   "withChannelWidth": 0
+  },
+  {
+   "bytes": 219379,
+   "crossings": 2415,
+   "file": "groups/PARK.json",
+   "group": "PARK",
+   "sha256": "f1738389ef39d0adaefd1727487ad468834364c313de5cebb3861f46f0fb51c1",
+   "withChannelWidth": 709
+  },
+  {
+   "bytes": 351045,
+   "crossings": 3960,
+   "file": "groups/PARS.json",
+   "group": "PARS",
+   "sha256": "8bd0b0e712b138b8488dcd784a6af8fa83f58a57a159020bc9793cd6c0560b01",
+   "withChannelWidth": 0
+  },
+  {
+   "bytes": 197102,
+   "crossings": 2179,
+   "file": "groups/PCEA.json",
+   "group": "PCEA",
+   "sha256": "5edccb377c0c62582016db5b6c2d9a826d633aefa1d0fad9b17a3ae689003870",
+   "withChannelWidth": 0
+  },
+  {
+   "bytes": 516782,
+   "crossings": 5771,
+   "file": "groups/PINE.json",
+   "group": "PINE",
+   "sha256": "192122adcaf7bb04b9e6c560de2e77e09064d064d2ec6fdcbe5676e07c5c955f",
+   "withChannelWidth": 0
+  },
+  {
+   "bytes": 1995,
+   "crossings": 3,
+   "file": "groups/PITR.json",
+   "group": "PITR",
+   "sha256": "90fe6a498db36310c9a0ff7c88fe9a2e0377f2e0c4eb613b32f45e9501c83e6e",
+   "withChannelWidth": 0
+  },
+  {
+   "bytes": 16367,
+   "crossings": 163,
+   "file": "groups/PORI.json",
+   "group": "PORI",
+   "sha256": "91fa5d71db3badddf5dd29cdfa6e0e1a06139e1c9887770a2008557a32c91464",
+   "withChannelWidth": 41
+  },
+  {
+   "bytes": 372578,
+   "crossings": 4117,
+   "file": "groups/QUES.json",
+   "group": "QUES",
+   "sha256": "6925c1926d05c6fc9a98746a88024d4ba3ec92b16756f1e871f951aedc6a1061",
+   "withChannelWidth": 1242
+  },
+  {
+   "bytes": 248230,
+   "crossings": 2777,
+   "file": "groups/REVL.json",
+   "group": "REVL",
+   "sha256": "cebbfd933970ce7c33e55fe49d8be5aba6f381dfcece6fe2f515f92ab68a9514",
+   "withChannelWidth": 0
+  },
+  {
+   "bytes": 100500,
+   "crossings": 1116,
+   "file": "groups/SAHD.json",
+   "group": "SAHD",
+   "sha256": "0ce21dfa20cafdffbdf68c7ed8b46f401e6070b145a2650f78ad70158dad4791",
+   "withChannelWidth": 0
+  },
+  {
+   "bytes": 103087,
+   "crossings": 1148,
+   "file": "groups/SAHT.json",
+   "group": "SAHT",
+   "sha256": "5df0c99fcf70eb4026a8d031e1a2124d41df4979113e1d1afbcb9dc5a57dfe20",
+   "withChannelWidth": 0
+  },
+  {
+   "bytes": 174209,
+   "crossings": 1893,
+   "file": "groups/SAJR.json",
+   "group": "SAJR",
+   "sha256": "c5a83a3241ec253de261904031de284cd2b934e345b6eac4616d585dc5914046",
+   "withChannelWidth": 791
+  },
+  {
+   "bytes": 342817,
+   "crossings": 3832,
+   "file": "groups/SALM.json",
+   "group": "SALM",
+   "sha256": "c2bfa2b54274f9501c5466d0d31d68291cd11b921d23d38c9f9e53ab0f08f5c3",
+   "withChannelWidth": 1327
+  },
+  {
+   "bytes": 122015,
+   "crossings": 1346,
+   "file": "groups/SALR.json",
+   "group": "SALR",
+   "sha256": "d0d9c26e378f0dcac9c194e96fe54b9ec596df57601776c93db896b825055a45",
+   "withChannelWidth": 354
+  },
+  {
+   "bytes": 799575,
+   "crossings": 8915,
+   "file": "groups/SANJ.json",
+   "group": "SANJ",
+   "sha256": "7256ed74b9eba3799e209bf321cf1de390cdffcffcbd55a40a4b0dc1b1602603",
+   "withChannelWidth": 2014
+  },
+  {
+   "bytes": 718892,
+   "crossings": 8000,
+   "file": "groups/SETN.json",
+   "group": "SETN",
+   "sha256": "a120fe224b3986f4ae99a991364070af515c787794936b651dcb226392337aaa",
+   "withChannelWidth": 2790
+  },
+  {
+   "bytes": 242769,
+   "crossings": 2687,
+   "file": "groups/SEYM.json",
+   "group": "SEYM",
+   "sha256": "7054ef5d6557ff61f6c0c583142292123813481eb1df8c025cd68934a03c4531",
+   "withChannelWidth": 720
+  },
+  {
+   "bytes": 62210,
+   "crossings": 684,
+   "file": "groups/SHEK.json",
+   "group": "SHEK",
+   "sha256": "97b44119c0b2c22727a25d7cd749b92d83ee4e6fac786dee5dedaa461a2c6e50",
+   "withChannelWidth": 0
+  },
+  {
+   "bytes": 4610,
+   "crossings": 32,
+   "file": "groups/SHER.json",
+   "group": "SHER",
+   "sha256": "3144cc5bcc870d3700a15e37f4bf9d00831bf92992e6ee3f3d722c7aa8b736b8",
+   "withChannelWidth": 9
+  },
+  {
+   "bytes": 337191,
+   "crossings": 3767,
+   "file": "groups/SHUL.json",
+   "group": "SHUL",
+   "sha256": "d4137a8ee2b53e16984082703602c9b091e922b60186a7d8359196b177b20112",
+   "withChannelWidth": 1509
+  },
+  {
+   "bytes": 850418,
+   "crossings": 9467,
+   "file": "groups/SIML.json",
+   "group": "SIML",
+   "sha256": "8d543444d2ded250f4207dd9aad4789cc4d3684eb7f8246f19f6a904a488a3d1",
+   "withChannelWidth": 0
+  },
+  {
+   "bytes": 64454,
+   "crossings": 701,
+   "file": "groups/SKGT.json",
+   "group": "SKGT",
+   "sha256": "79b70f99beed65a6e25f51c91e12bdc9a19913ff515628cc21ea266f50103298",
+   "withChannelWidth": 0
+  },
+  {
+   "bytes": 317404,
+   "crossings": 3544,
+   "file": "groups/SLOC.json",
+   "group": "SLOC",
+   "sha256": "325b4b09651618b53bc301b18489bfbed404e91b10c166ffdd68e9dc7d94c234",
+   "withChannelWidth": 0
+  },
+  {
+   "bytes": 552599,
+   "crossings": 6158,
+   "file": "groups/SMAR.json",
+   "group": "SMAR",
+   "sha256": "038b204d9d1e4f1fef4120a20f5e863612bc14e624da132de0611c8aec51f870",
+   "withChannelWidth": 0
+  },
+  {
+   "bytes": 157355,
+   "crossings": 1770,
+   "file": "groups/SMOK.json",
+   "group": "SMOK",
+   "sha256": "98f8d54d3ce0c37163e12b7b77792a2a5a4a032e28473592675276fa3f6c9b23",
+   "withChannelWidth": 0
+  },
+  {
+   "bytes": 4896,
+   "crossings": 36,
+   "file": "groups/SPAT.json",
+   "group": "SPAT",
+   "sha256": "dca909b979257c573e0c12053f1974c9e9de1e0f7b89342e0bb243527360735a",
+   "withChannelWidth": 0
+  },
+  {
+   "bytes": 435145,
+   "crossings": 4828,
+   "file": "groups/SQAM.json",
+   "group": "SQAM",
+   "sha256": "02e3c6e3e131fce7c5fddb1c6e8fb6103fb6c3422127237499ac5e72dd99acd1",
+   "withChannelWidth": 1441
+  },
+  {
+   "bytes": 533866,
+   "crossings": 5896,
+   "file": "groups/STHM.json",
+   "group": "STHM",
+   "sha256": "245b96255357170a30e5262ab7cd1b99bc86e8726e7309b62e962ff8ec40aca5",
+   "withChannelWidth": 2082
+  },
+  {
+   "bytes": 15550,
+   "crossings": 154,
+   "file": "groups/STIR.json",
+   "group": "STIR",
+   "sha256": "8ac5f9450d820a50d9e3930bd3d7b6580c6cf77666b232c3494684e06aa52e0b",
+   "withChannelWidth": 74
+  },
+  {
+   "bytes": 216103,
+   "crossings": 2400,
+   "file": "groups/STUL.json",
+   "group": "STUL",
+   "sha256": "2927be956387ce5f7af8d23884c6c52841771022f8a6b2f081de0bb6e216e996",
+   "withChannelWidth": 798
+  },
+  {
+   "bytes": 160249,
+   "crossings": 1766,
+   "file": "groups/STUR.json",
+   "group": "STUR",
+   "sha256": "dc0ee3fd5e4cb72614a6871188cc15f12ecece36758dc194edca1769476ae5aa",
+   "withChannelWidth": 505
+  },
+  {
+   "bytes": 41746,
+   "crossings": 446,
+   "file": "groups/SUST.json",
+   "group": "SUST",
+   "sha256": "f0491bd7965ee5c96e0cddf9ab31e9b7110575b43817a61a95378d28ce7a3ec6",
+   "withChannelWidth": 165
+  },
+  {
+   "bytes": 14396,
+   "crossings": 141,
+   "file": "groups/SWIR.json",
+   "group": "SWIR",
+   "sha256": "631311a0bed811251f35def6d66752ac35e2b96fd1ea818f6c39224d2a2d198e",
+   "withChannelWidth": 60
+  },
+  {
+   "bytes": 257879,
+   "crossings": 2880,
+   "file": "groups/TABR.json",
+   "group": "TABR",
+   "sha256": "207b228578fb65be5ce72be8ab9d571efe5c1a53fcdf5aee140bbf5fc477f1b8",
+   "withChannelWidth": 1084
+  },
+  {
+   "bytes": 4276,
+   "crossings": 28,
+   "file": "groups/TAHR.json",
+   "group": "TAHR",
+   "sha256": "6443eb47911261e471522fcb3b5bd8b001e22fe8e264667588f33c5b4dba1b0a",
+   "withChannelWidth": 11
+  },
+  {
+   "bytes": 266024,
+   "crossings": 2953,
+   "file": "groups/TAHS.json",
+   "group": "TAHS",
+   "sha256": "9eb44eb83de1437329ff6284b7868a29108abf86c0d942b8452cdb3ef0cc7695",
+   "withChannelWidth": 852
+  },
+  {
+   "bytes": 171864,
+   "crossings": 1891,
+   "file": "groups/TAKL.json",
+   "group": "TAKL",
+   "sha256": "71235882d6f1ac6313677a02ef3cb40fc441d064bcb45666518da0c56e6084f5",
+   "withChannelWidth": 647
+  },
+  {
+   "bytes": 68312,
+   "crossings": 742,
+   "file": "groups/TASR.json",
+   "group": "TASR",
+   "sha256": "995efa48f83ce7a9e90880541c40f6afba4e5cd6e2debee92273410735f183b8",
+   "withChannelWidth": 271
+  },
+  {
+   "bytes": 14343,
+   "crossings": 141,
+   "file": "groups/TATR.json",
+   "group": "TATR",
+   "sha256": "e799fa218ebc3db904e06dc4aecfe98c576808d3070ebf02fd237f0c281942c1",
+   "withChannelWidth": 40
+  },
+  {
+   "bytes": 3618,
+   "crossings": 21,
+   "file": "groups/TAYR.json",
+   "group": "TAYR",
+   "sha256": "74be4050584b3f54b9fca2afe86329b625f0de0d8f6a42626f2a9861daebd894",
+   "withChannelWidth": 11
+  },
+  {
+   "bytes": 4069,
+   "crossings": 26,
+   "file": "groups/TESR.json",
+   "group": "TESR",
+   "sha256": "bc5a697a827da53a0bf86ff87a30ac4b471436fedad8f6ba7c6a4b765fe29c3c",
+   "withChannelWidth": 12
+  },
+  {
+   "bytes": 583100,
+   "crossings": 6456,
+   "file": "groups/THOM.json",
+   "group": "THOM",
+   "sha256": "cb8bd1b092a00606fa9065e4a5e5d21721879e94c018e4eef062adb70d84ac23",
+   "withChannelWidth": 2292
+  },
+  {
+   "bytes": 62761,
+   "crossings": 697,
+   "file": "groups/TOAD.json",
+   "group": "TOAD",
+   "sha256": "d65ce20df22154b02c557bd778e5251e18445580b6d44d7c536466a3d96ee023",
+   "withChannelWidth": 0
+  },
+  {
+   "bytes": 429098,
+   "crossings": 4763,
+   "file": "groups/TOBA.json",
+   "group": "TOBA",
+   "sha256": "d8a3f29b76c18090f060e616ff918f0c961f1518422b92897ee470ac9e919041",
+   "withChannelWidth": 1476
+  },
+  {
+   "bytes": 31474,
+   "crossings": 331,
+   "file": "groups/TOOD.json",
+   "group": "TOOD",
+   "sha256": "654202286444d044d0c6a86fafad6f0859524d61c8b79369821b490ca27bb702",
+   "withChannelWidth": 0
+  },
+  {
+   "bytes": 67152,
+   "crossings": 732,
+   "file": "groups/TSAY.json",
+   "group": "TSAY",
+   "sha256": "d0de4f8bbbf0469a647e6b1a46be3694c41951106e11e45d1525f72a556b13fa",
+   "withChannelWidth": 288
+  },
+  {
+   "bytes": 105938,
+   "crossings": 1179,
+   "file": "groups/TSEA.json",
+   "group": "TSEA",
+   "sha256": "7618db1d34bdf777b329a686289da60516f55bded21aa9ff409cfeba3e6d2961",
+   "withChannelWidth": 0
+  },
+  {
+   "bytes": 430020,
+   "crossings": 4771,
+   "file": "groups/TSIT.json",
+   "group": "TSIT",
+   "sha256": "593b028d68061f01a5863a35fccfb1bfe5c367606d83b2e179c7b95ed8056328",
+   "withChannelWidth": 1282
+  },
+  {
+   "bytes": 59167,
+   "crossings": 654,
+   "file": "groups/TURN.json",
+   "group": "TURN",
+   "sha256": "56899eaf45b47c49dd7c784097e0819e4ed7322ccbffa84f25046e88c384153d",
+   "withChannelWidth": 0
+  },
+  {
+   "bytes": 15698,
+   "crossings": 159,
+   "file": "groups/TUTR.json",
+   "group": "TUTR",
+   "sha256": "f6826d4dc668a1814c44545ec2779b3bb649c8c1ca603173db4bc10a1362b7b9",
+   "withChannelWidth": 0
+  },
+  {
+   "bytes": 3559,
+   "crossings": 21,
+   "file": "groups/TUYR.json",
+   "group": "TUYR",
+   "sha256": "d289ebbfb21b131d8dd5cb54102e02908cca3ec9a1dfd9afaf0a19810d21ab8d",
+   "withChannelWidth": 0
+  },
+  {
+   "bytes": 245274,
+   "crossings": 2696,
+   "file": "groups/TWAC.json",
+   "group": "TWAC",
+   "sha256": "f852a9779ba0c2c7789fa90dcce6080b28dc213f59a13923f9ed52227271a66f",
+   "withChannelWidth": 966
+  },
+  {
+   "bytes": 324916,
+   "crossings": 3616,
+   "file": "groups/UARL.json",
+   "group": "UARL",
+   "sha256": "0b5a85e9d1d1cfe1db38b5518918f94ea4118c32124dc2e385c687aae18c4b90",
+   "withChannelWidth": 0
+  },
+  {
+   "bytes": 13495,
+   "crossings": 131,
+   "file": "groups/UBIR.json",
+   "group": "UBIR",
+   "sha256": "c48dab33a8b9820b8792432a21c756efd9c7473e03c829620f7e0326c0eb0aae",
+   "withChannelWidth": 60
+  },
+  {
+   "bytes": 449031,
+   "crossings": 5074,
+   "file": "groups/UBTN.json",
+   "group": "UBTN",
+   "sha256": "11d754c06f1ad9b8edc8521d3b8c86da4b60cd1158dc969f10fbd03da8fae54b",
+   "withChannelWidth": 0
+  },
+  {
+   "bytes": 167966,
+   "crossings": 1848,
+   "file": "groups/UCHR.json",
+   "group": "UCHR",
+   "sha256": "18a165bf9f41dd6c8df750b9a5e8c15cb1cc1e69483975ca246f291883967ebf",
+   "withChannelWidth": 667
+  },
+  {
+   "bytes": 116970,
+   "crossings": 1282,
+   "file": "groups/UDEN.json",
+   "group": "UDEN",
+   "sha256": "cf558083d18d79335c5fa17c999a9a056502576e8db5a37da9560fbec4ab2e0e",
+   "withChannelWidth": 556
+  },
+  {
+   "bytes": 46673,
+   "crossings": 499,
+   "file": "groups/UEUT.json",
+   "group": "UEUT",
+   "sha256": "e7e41e9264555c5305205d8c2a1d3bbabf212fc7dafc83d300b4c8b5cccefd98",
+   "withChannelWidth": 0
+  },
+  {
+   "bytes": 175904,
+   "crossings": 1966,
+   "file": "groups/UFRA.json",
+   "group": "UFRA",
+   "sha256": "bf655bc7777c7be4cbc73214907dbae65ea9537b1134964c0c941fcfeecb7728",
+   "withChannelWidth": 902
+  },
+  {
+   "bytes": 74331,
+   "crossings": 824,
+   "file": "groups/UFRT.json",
+   "group": "UFRT",
+   "sha256": "5570f1c7862d789c9271dbcdc0205e1e639cf4b87b2db44810a979e440aa44ff",
+   "withChannelWidth": 0
+  },
+  {
+   "bytes": 185191,
+   "crossings": 2091,
+   "file": "groups/UHAF.json",
+   "group": "UHAF",
+   "sha256": "a8ad8a2043703de3472da612b350c4ba1308f3f3b30f109ca98cdcaa8d0b0386",
+   "withChannelWidth": 0
+  },
+  {
+   "bytes": 37134,
+   "crossings": 402,
+   "file": "groups/UISR.json",
+   "group": "UISR",
+   "sha256": "6173341ff40ef06c4d87ed42f7f69621e0a6b8d138090176984eefa085252479",
+   "withChannelWidth": 0
+  },
+  {
+   "bytes": 10919,
+   "crossings": 104,
+   "file": "groups/UKEC.json",
+   "group": "UKEC",
+   "sha256": "bb4e1c503de04c93127afae725e907d6436726c3dde461eede4867973e07bbce",
+   "withChannelWidth": 0
+  },
+  {
+   "bytes": 50467,
+   "crossings": 554,
+   "file": "groups/ULRD.json",
+   "group": "ULRD",
+   "sha256": "ea3917e913bdf995663dfc3f25f6bd1520e0a5bef56d653bdb4001e0e3390722",
+   "withChannelWidth": 0
+  },
+  {
+   "bytes": 39967,
+   "crossings": 434,
+   "file": "groups/UMUS.json",
+   "group": "UMUS",
+   "sha256": "504c4fea7508b0781a15a29ca14707fdca517a461590e103e8d0536c0cd32f6a",
+   "withChannelWidth": 0
+  },
+  {
+   "bytes": 168510,
+   "crossings": 1854,
+   "file": "groups/UNRS.json",
+   "group": "UNRS",
+   "sha256": "ba0f2b9ed20000afd7e3398a0149fe5903fd1634354ed213e01639540c665399",
+   "withChannelWidth": 0
+  },
+  {
+   "bytes": 425856,
+   "crossings": 4729,
+   "file": "groups/UNTH.json",
+   "group": "UNTH",
+   "sha256": "fb4f56d65d95b4bfb6a8aeca37ef41cea94b4c1753bc00e259172d53b7623289",
+   "withChannelWidth": 1681
+  },
+  {
+   "bytes": 22781,
+   "crossings": 234,
+   "file": "groups/UNUR.json",
+   "group": "UNUR",
+   "sha256": "0a5de0df6e0609ae24a83451735c2228b675c7d0a160ef89895ff3f778185e68",
+   "withChannelWidth": 91
+  },
+  {
+   "bytes": 59697,
+   "crossings": 644,
+   "file": "groups/UOMI.json",
+   "group": "UOMI",
+   "sha256": "0d912bf04d6d5de2ea86b4845d212f75ac3c3d57f83b25fb74072d5035a28619",
+   "withChannelWidth": 0
+  },
+  {
+   "bytes": 298632,
+   "crossings": 3300,
+   "file": "groups/UPCE.json",
+   "group": "UPCE",
+   "sha256": "0cd58073493cb4a43726e4f0b72c622562a7bc47eda553e30cee2e9939672c03",
+   "withChannelWidth": 0
+  },
+  {
+   "bytes": 33077,
+   "crossings": 354,
+   "file": "groups/UPET.json",
+   "group": "UPET",
+   "sha256": "ecead166828eeb9e6b493f8f765e79cbedfefe03b7a38cc11a5489d9c5511316",
+   "withChannelWidth": 0
+  },
+  {
+   "bytes": 41506,
+   "crossings": 451,
+   "file": "groups/UPRO.json",
+   "group": "UPRO",
+   "sha256": "2a3f61e677a89c337dd5d7a406738f4b10140db1021fdb1d3cd021c2e1e8a1ef",
+   "withChannelWidth": 0
+  },
+  {
+   "bytes": 392126,
+   "crossings": 4339,
+   "file": "groups/USHU.json",
+   "group": "USHU",
+   "sha256": "b448aa4dd6b44d338bcafdb4f4179081ffc8719d8b03c17dd2953d5bc412a65f",
+   "withChannelWidth": 1510
+  },
+  {
+   "bytes": 299360,
+   "crossings": 3378,
+   "file": "groups/USIK.json",
+   "group": "USIK",
+   "sha256": "81a35858a0493cf8cd4d7104a3cef4843b855de8eb8665e51157c77ba6baa801",
+   "withChannelWidth": 0
+  },
+  {
+   "bytes": 14510,
+   "crossings": 143,
+   "file": "groups/USKE.json",
+   "group": "USKE",
+   "sha256": "aa546e07291383627ca66acb99de4010dc149f61738bf787f1b40c531295202b",
+   "withChannelWidth": 65
+  },
+  {
+   "bytes": 3808,
+   "crossings": 23,
+   "file": "groups/USTK.json",
+   "group": "USTK",
+   "sha256": "dd6ff075092afba2a34ce5ee2a9b59923ada4f9ce494289738eae34bc11a4746",
+   "withChannelWidth": 3
+  },
+  {
+   "bytes": 87841,
+   "crossings": 963,
+   "file": "groups/UTRE.json",
+   "group": "UTRE",
+   "sha256": "5f6d6094589bc30544b11a8520ffd403205f2d79e0eaa979cce763cde3b3d412",
+   "withChannelWidth": 298
+  },
+  {
+   "bytes": 130500,
+   "crossings": 1414,
+   "file": "groups/VICT.json",
+   "group": "VICT",
+   "sha256": "2fd883a80830d9f9d5b3d6fdfc1fb9f6b3b4933941e830e89c53b686685ead53",
+   "withChannelWidth": 542
+  },
+  {
+   "bytes": 334357,
+   "crossings": 3746,
+   "file": "groups/WILL.json",
+   "group": "WILL",
+   "sha256": "085ddbad61419a0a4da605bc60f6aabce5007be5995c3e7565660502bfd01de2",
+   "withChannelWidth": 1376
+  },
+  {
+   "bytes": 55666,
+   "crossings": 599,
+   "file": "groups/WORC.json",
+   "group": "WORC",
+   "sha256": "775784ee99e0e368e49a5f556b781a1caaa9e7811d6c8a00e7c169919f652835",
+   "withChannelWidth": 196
+  },
+  {
+   "bytes": 156566,
+   "crossings": 1762,
+   "file": "groups/ZYMO.json",
+   "group": "ZYMO",
+   "sha256": "d106a0f9d5cbc0d8f3b42048ad38f86defc2dd3df6ca5aea22a0a0536687daab",
+   "withChannelWidth": 693
+  }
+ ],
+ "licence": "Open Database License (ODbL) 1.0",
+ "licenceNote": "A derived database of bcfishpass crossings, published under ODbL 1.0 (share-alike): anything built from it and conveyed must carry the same licence. The crossings come from the Province's Freshwater Fish Habitat Accessibility Model (OGL-BC); channel_width comes from the bcfishpass crossings release (ODbL 1.0).",
+ "licenceUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+ "sources": [
+  {
+   "catalogUrl": "https://catalogue.data.gov.bc.ca/dataset/freshwater-fish-habitat-accessibility-model-pacific-salmon-and-steelhead",
+   "date": "2026-12-16T02:57:25.138Z",
+   "fields": "all but channel_width",
+   "licence": "Open Government Licence - British Columbia",
+   "name": "Freshwater Fish Habitat Accessibility MODEL - Pacific Salmon and Steelhead, layer crossings (Province of B.C., built with bcfishpass)",
+   "url": "https://nrs.objectstore.gov.bc.ca/bchamp/freshwater_fish_habitat_accessibility_MODEL.gpkg.zip"
+  },
+  {
+   "date": "2026-05-28T04:00:37.708Z",
+   "fields": "channel_width, by linear_feature_id",
+   "licence": "Open Database License (ODbL) 1.0",
+   "name": "bcfishpass crossings release (bcfishpass_crossings.gpkg), column channel_width",
+   "repo": "https://github.com/smnorris/bcfishpass",
+   "url": "https://nrs.objectstore.gov.bc.ca/bchamp/test/bcfishpass_crossings.gpkg.zip"
+  }
+ ],
+ "title": "Fish passage stream crossings (bcfishpass), by watershed group"
+}
