@@ -53,8 +53,10 @@ The two small layers' times are medians of 3 runs, the DRA box's of one, all fro
   7,747), so nothing is truncated today, but a layer that grows past 10,000 would be cut silently.
 - **Catalogue metadata**: `bcdata info LAYER` prints the catalogue record's licence. That is how the integrated-roads
   build found that the DRA, FTEN road sections and the pre-2006 petroleum roads are *Access Only*. It also shows that
-  First Nation Community Locations is *Access Only* on the catalogue, though `bc/indigenous` keeps a snapshot of it
-  (not in `pages/site.json`): worth a look.
+  First Nation Community Locations is *Access Only* on the catalogue (its download audience is Public and the WFS
+  serves it openly), though `bc/indigenous` keeps a snapshot of it. It is not in `pages/site.json`, but PGMaps copies
+  it into its build (`scripts/ensure-indigenous-data.mjs`) for `/dev/acknowledgement`, so it is served at
+  pgmaps.ahmadjalil.com/data/indigenous/first_nation_community_locations.geojson. Its licence needs checking.
 - **Dependencies**: bcdata brings geopandas/pandas/pyarrow (~150 MB in a venv). Fine for `uv run --with bcdata`, too
   heavy to vendor.
 - **GeoParquet**: `bcdata parquet` writes GeoParquet 2.0 (native Parquet GEOMETRY, zstd, Hilbert-sorted, lowercase
