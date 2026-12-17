@@ -11,7 +11,7 @@ in-block roads) and the Energy Regulator's road permits. Most of it is the same 
 merged with them locally, 72% of the RESULTS centreline length falls within 7 m of a DRA or FTEN road (below).
 PGMaps can show the DRA and FTEN from the DataBC WMS (viewing is allowed) and this layer over them.
 
-Published at `https://projects.ahmadjalil.com/bcdatamapper/data/integrated-roads/v1/`:
+Committed here, not published on the Pages site: PGMaps does not load it yet (add it to `pages/site.json` and the workflow's `paths` once a page reads it). Files:
 
 - `prince-george.geojson`: 12,835 LineStrings, lon/lat 6 decimals, sorted by rank, source id, coordinates.
   Properties: `source` (RESULTS, OGC_SEG, OGC_ROW), `rank` (the CE priority, 1–7), `source_id` (the source's own id:

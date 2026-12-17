@@ -1,5 +1,5 @@
 {
-  "folders": ["cciss", "census", "citypg", "drought", "fish-access", "fish-passage-crossings", "forest", "integrated-roads", "network-availability"],
+  "folders": ["cciss", "census", "citypg", "drought", "fish-access", "fish-passage-crossings", "forest", "network-availability"],
   "mappings": [
     ["datascrapers/bc/cciss/output", "cciss"],
     ["datascrapers/census/output", "census"],
@@ -12,7 +12,6 @@
       "forest/big-trees/bc_bigtree_registry.geojson"
     ],
     ["datascrapers/bc/forest-map-sources/output/species-at-risk", "forest/species-at-risk"],
-    ["datascrapers/bc/integrated-roads/output", "integrated-roads"],
     ["datascrapers/network-availability/output", "network-availability"]
   ]
 }
