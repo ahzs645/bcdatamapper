@@ -30,6 +30,8 @@
     "fish-access:validate": "python3 -I datascrapers/bc/fish-access/validate-fish-access.py",
     "fish-passage-crossings:build": "python3 -I datascrapers/bc/fish-passage-crossings/build-fish-passage-crossings.py",
     "fish-passage-crossings:validate": "uv run --no-project --with pyproj python -I datascrapers/bc/fish-passage-crossings/validate-fish-passage-crossings.py",
+    "fish-observations:build": "uv run --no-project --with pyarrow --with pyproj python -I datascrapers/bc/fish-observations/build-fish-observations.py",
+    "fish-observations:validate": "uv run --no-project --with pyarrow python -I datascrapers/bc/fish-observations/validate-fish-observations.py",
     "lidarbc:availability:sync": "./run-in-pgmaps.sh node datascrapers/bc/lidar/sync-lidarbc-availability.mjs",
     "bcts-lidar:build": "uv run --python 3.11 --with shapely==2.1.2 python -I datascrapers/bc/lidar/build-bcts-lidar-coverage.py",
     "envreport:indicators:sync": "./run-in-pgmaps.sh node datascrapers/bc/environmental-reporting/sync-envreport-indicators.mjs",

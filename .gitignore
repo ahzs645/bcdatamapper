@@ -76,3 +76,6 @@ datascrapers/bc/early-learning/cache/
 
 # pages/build-site.mjs output
 /_site/
+
+# Fish observations: built locally only; the bcfishobs output has no established licence.
+datascrapers/bc/fish-observations/output/
