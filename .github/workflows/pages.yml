@@ -17,8 +17,11 @@ on:
       - 'datascrapers/census/output/**'
       - 'datascrapers/citypg/output/**'
       - 'datascrapers/bc/drought/output/**'
+      - 'datascrapers/bc/fish-access/output/**'
+      - 'datascrapers/bc/fish-passage-crossings/output/**'
       - 'datascrapers/bc/forest-map-sources/output/bc_bigtree_registry.geojson'
       - 'datascrapers/bc/forest-map-sources/output/species-at-risk/**'
+      - 'datascrapers/bc/integrated-roads/output/**'
       - 'datascrapers/network-availability/output/**'
   # Pull requests build and size the site without publishing it.
   pull_request:
