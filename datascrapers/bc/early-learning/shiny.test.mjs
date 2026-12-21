@@ -1,6 +1,13 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { verifyIdentity, polygonFeatures, charts } from './shiny.mjs'
+import { regionName, verifyIdentity, polygonFeatures, charts } from './shiny.mjs'
+test('strips only a matching school district number from a verified breadcrumb', () => {
+ const region = {id:'GEOSD_57', boundary:'GEOSD', name:'Prince George'}
+ assert.equal(regionName('Prince George - SD57',region),'Prince George')
+ assert.equal(regionName('Prince George - SD58',region),'Prince George - SD58')
+ assert.equal(regionName('Prince George - 57',region),'Prince George')
+ assert.equal(regionName('Prince George - SD57',{...region,id:'LHA_57',boundary:'LHA'}),'Prince George - SD57')
+})
 test('rejects a stale area or wave despite selector changes', () => {
  const values = {breadcrumb:{html:"onclick=\"switch_case_prevent_default(event, 'CHSA_2210_9')\""}, titleWave:9}
  verifyIdentity(values,'CHSA_2210')
