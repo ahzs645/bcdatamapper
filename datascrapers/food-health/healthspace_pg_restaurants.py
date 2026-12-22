@@ -453,15 +453,14 @@ class HealthSpaceAPI:
                         elif 'inspection date' in label:
                             inspection['inspection_date'] = value
                         elif 'critical violations' in label:
+                            # "Non-Critical Violations" contains "critical violations" too, so
+                            # tell the two apart here or the second overwrites the first.
+                            is_non_critical = re.search(r'\bnon\W*critical', label)
+                            key = 'non_critical_violations_count' if is_non_critical else 'critical_violations_count'
                             try:
-                                inspection['critical_violations_count'] = int(value)
+                                inspection[key] = int(value)
                             except ValueError:
-                                inspection['critical_violations_count'] = value
-                        elif 'non-critical violations' in label:
-                            try:
-                                inspection['non_critical_violations_count'] = int(value)
-                            except ValueError:
-                                inspection['non_critical_violations_count'] = value
+                                inspection[key] = value
                         elif 'follow-up' in label:
                             inspection['follow_up_required'] = value
 

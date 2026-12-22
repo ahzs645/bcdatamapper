@@ -20,6 +20,10 @@ This runs the incremental scraper for Prince George and writes to `datascrapers/
 
 `--refresh-older-than 30` re-fetches any record last fetched more than 30 days ago. Without it the scraper skips every record it already holds and only adds new premises, so existing restaurants never gain new inspections. A re-fetch merges into the stored record: geocoding and inspections the source no longer lists are kept, and a failed fetch leaves the record untouched.
 
+Records fetched before 22 December 2026 hold HealthSpace's non-critical count in `critical_violations_count` and 0 in `non_critical_violations_count`, because the scraper mixed up the two labels. Re-fetching a record corrects the inspections HealthSpace still lists. PGMaps counts the violations marked "Critical" instead, so it reads either form.
+
+`npm run test:food-health` checks the report parser against a saved-shape page, without calling HealthSpace.
+
 ## Geocode Missing Restaurant Coordinates
 
 ```bash
