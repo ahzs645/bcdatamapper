@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-06-17",
+  "generatedAt": "2026-12-23",
   "notes": [
     "Curated relationship facts for acknowledgement wording experiments. These records support generated variants; they are not boundary datasets.",
     "Use spatial layers as context only. Prefer these verified relationship records when a known place or campus matches.",
@@ -140,6 +140,12 @@
       "title": "Native Land Digital Coast Salish territory listings",
       "url": "https://native-land.ca/",
       "sourceType": "educational_map"
+    },
+    {
+      "id": "bc-history-of-treaties",
+      "title": "Province of B.C.: History of treaties in B.C.",
+      "url": "https://www2.gov.bc.ca/gov/content/environment/natural-resource-stewardship/consulting-with-first-nations/first-nations-negotiations/about-first-nations-treaty-process/history-of-treaties-in-bc",
+      "sourceType": "government"
     }
   ],
   "peopleGroups": [
@@ -158,25 +164,26 @@
     {
       "id": "dane-zaa",
       "preferredName": "Dane-zaa",
-      "alternateNames": ["Dunne-za", "Beaver"],
+      "alternateNames": ["Dunne-za", "Beaver", "Dane-zaa (Beaver)", "Dunne Tsaa"],
       "displayName": "Dane-zaa Peoples"
     },
     {
       "id": "tsmsyen",
       "preferredName": "Ts’msyen",
-      "alternateNames": ["Tsimshian"],
+      "alternateNames": ["Tsimshian", "Laxyuubm Tsimshian"],
       "displayName": "Ts'msyen (Tsimshian)"
     },
     {
       "id": "nisgaa",
       "preferredName": "Nisg̱a’a",
-      "alternateNames": ["Nisg̱a'a"],
+      "alternateNames": ["Nisg̱a'a", "Nisga’a"],
       "displayName": "Nisg̱a'a"
     },
     {
       "id": "coast-salish",
       "preferredName": "Coast Salish",
-      "displayName": "Coast Salish Peoples"
+      "displayName": "Coast Salish Peoples",
+      "alternateNames": ["Coast and Straits Salish", "Coast Salish Nations"]
     },
     {
       "id": "syilx-okanagan",
@@ -187,7 +194,7 @@
     {
       "id": "lekwungen",
       "preferredName": "Lək̓ʷəŋən",
-      "alternateNames": ["Lekwungen"],
+      "alternateNames": ["Lekwungen", "Lekwungen-speaking people", "Lkwungen"],
       "displayName": "Lək̓ʷəŋən Peoples"
     },
     {
@@ -201,7 +208,7 @@
     { "id": "lhtako-dene", "preferredName": "Lhtako Dene Nation", "peopleGroupIds": ["dakelh-carrier"] },
     { "id": "nazko", "preferredName": "Nazko First Nation", "peopleGroupIds": ["dakelh-carrier"] },
     { "id": "lhooskuz-dene", "preferredName": "Lhoosk’uz Dené Nation", "peopleGroupIds": ["dakelh-carrier"] },
-    { "id": "esdilagh", "preferredName": "?Esdilagh First Nation", "alternateNames": ["Alexandria Band"], "peopleGroupIds": ["tsilhqotin"] },
+    { "id": "esdilagh", "preferredName": "ʔEsdilagh First Nation", "alternateNames": ["?Esdilagh First Nation", "Alexandria Band", "Alexandria Indian Band"], "peopleGroupIds": ["tsilhqotin"] },
     { "id": "doig-river", "preferredName": "Doig River First Nation", "peopleGroupIds": ["dane-zaa"] },
     { "id": "blueberry-river", "preferredName": "Blueberry River First Nations", "peopleGroupIds": ["dane-zaa"] },
     { "id": "halfway-river", "preferredName": "Halfway River First Nation", "peopleGroupIds": ["dane-zaa"] },
@@ -211,16 +218,21 @@
     { "id": "metlakatla", "preferredName": "Metlakatla First Nation", "peopleGroupIds": ["tsmsyen"] },
     { "id": "gitxaala", "preferredName": "Gitxaała Nation", "alternateNames": ["Kitkatla"], "peopleGroupIds": ["tsmsyen"] },
     { "id": "gitgaat", "preferredName": "Gitga’at First Nation", "alternateNames": ["Hartley Bay"], "peopleGroupIds": ["tsmsyen"] },
-    { "id": "kitasoo", "preferredName": "Kitasoo Band", "alternateNames": ["Klemtu"], "peopleGroupIds": ["tsmsyen"] },
-    { "id": "nisgaa-lisims", "preferredName": "Nisg̱a’a Lisims Government", "peopleGroupIds": ["nisgaa"] },
+    { "id": "kitasoo", "preferredName": "Kitasoo Xai’xais Nation", "alternateNames": ["Klemtu", "Kitasoo", "Kitasoo Band", "Kitasoo/Xai’xais Nation"], "peopleGroupIds": ["tsmsyen"] },
+    { "id": "nisgaa-lisims", "preferredName": "Nisg̱a’a Nation", "peopleGroupIds": ["nisgaa"], "alternateNames": ["Nisg̱a’a Lisims Government"] },
     { "id": "musqueam", "preferredName": "xʷməθkʷəy̓əm (Musqueam)", "alternateNames": ["Musqueam Indian Band", "Musqueam people"], "peopleGroupIds": ["coast-salish"] },
     { "id": "squamish", "preferredName": "Skwxwú7mesh (Squamish)", "alternateNames": ["Squamish Nation"], "peopleGroupIds": ["coast-salish"] },
     { "id": "tsleil-waututh", "preferredName": "səl̓ilwətaɁɬ (Tsleil-Waututh)", "alternateNames": ["Tsleil-Waututh Nation", "Selilwitulh"], "peopleGroupIds": ["coast-salish"] },
-    { "id": "stolo", "preferredName": "Stó:lō", "alternateNames": ["Stó:lō Nation"], "peopleGroupIds": ["coast-salish"] },
-    { "id": "syilx-okanagan-nation", "preferredName": "Syilx Okanagan Nation", "alternateNames": ["Syilx (Okanagan) Peoples"], "peopleGroupIds": ["syilx-okanagan"] },
-    { "id": "songhees", "preferredName": "Songhees Nation", "alternateNames": ["Lək̓ʷəŋən", "Lekwungen/Songhees"], "peopleGroupIds": ["lekwungen"] },
+    { "id": "stolo", "preferredName": "Stó:lō", "alternateNames": ["Stó:lō Nation", "Stó:lō Coast Salish", "Stó:lō People"], "peopleGroupIds": ["coast-salish"], "article": true },
+    { "id": "syilx-okanagan-nation", "preferredName": "Syilx Okanagan Nation", "alternateNames": ["Syilx (Okanagan) Peoples", "Syilx Okanagan", "Syilx people of the Okanagan Nation", "Syilx", "Okanagan Nation", "Okanagan Nation Alliance"], "peopleGroupIds": ["syilx-okanagan"] },
+    { "id": "songhees", "preferredName": "Songhees Nation", "alternateNames": ["Lekwungen/Songhees", "Songhees First Nation"], "peopleGroupIds": ["lekwungen"] },
     { "id": "esquimalt", "preferredName": "Xʷsepsəm (Esquimalt) Nation", "alternateNames": ["Esquimalt Nation"], "peopleGroupIds": ["lekwungen"] },
-    { "id": "wsanec-peoples", "preferredName": "W̱SÁNEĆ Peoples", "peopleGroupIds": ["wsanec"] }
+    { "id": "wsanec-peoples", "preferredName": "W̱SÁNEĆ Peoples", "peopleGroupIds": ["wsanec"], "alternateNames": ["W̱SÁNEĆ", "W̱SÁNEĆ Nations"] },
+    { "id": "fort-nelson", "preferredName": "Fort Nelson First Nation" },
+    { "id": "mcleod-lake", "preferredName": "McLeod Lake Indian Band" },
+    { "id": "prophet-river", "preferredName": "Prophet River First Nation", "peopleGroupIds": ["dane-zaa"] },
+    { "id": "saulteau", "preferredName": "Saulteau First Nations" },
+    { "id": "west-moberly", "preferredName": "West Moberly First Nations", "peopleGroupIds": ["dane-zaa"] }
   ],
   "referenceAreas": [
     {
@@ -631,11 +643,27 @@
       "relationshipType": "traditional_lands",
       "treatyId": "treaty-8",
       "treatyName": "Treaty 8",
-      "nationIds": ["doig-river", "blueberry-river", "halfway-river"],
+      "nationIds": [
+        "doig-river",
+        "blueberry-river",
+        "halfway-river",
+        "fort-nelson",
+        "mcleod-lake",
+        "prophet-river",
+        "saulteau",
+        "west-moberly"
+      ],
       "peopleGroupIds": ["dane-zaa"],
       "referenceAreaIds": ["bc-treaty-8-area"],
       "verificationStatus": "boundary_context",
-      "sourceRefs": ["bc-treaty-areas", "doig-river-treaty"]
+      "sourceRefs": ["bc-treaty-areas", "doig-river-treaty", "bc-history-of-treaties"],
+      "nationPeopleGroups": {
+        "doig-river": ["dane-zaa"],
+        "blueberry-river": ["dane-zaa"],
+        "halfway-river": ["dane-zaa"],
+        "prophet-river": ["dane-zaa"],
+        "west-moberly": ["dane-zaa"]
+      }
     },
     {
       "id": "boundary-tsmsyen",
