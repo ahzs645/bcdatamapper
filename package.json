@@ -50,6 +50,7 @@
     "bc:childcare:sync": "./run-in-pgmaps.sh node datascrapers/bc/childcare/sync-bc-childcare.mjs",
     "bc:enmods:sync": "node datascrapers/bc/enmods/sync-bc-enmods.mjs",
     "test:enmods": "node --test datascrapers/bc/enmods/enmods.test.mjs",
+    "test:nation-registry": "node --test datascrapers/manual/nation-registry.test.mjs",
     "drought:sync": "./run-in-pgmaps.sh node datascrapers/bc/drought/sync-bc-drought.mjs",
     "drought:canonical": "./run-in-pgmaps.sh node datascrapers/bc/drought/build-bc-drought-canonical.mjs",
     "hazard-insights:list": "node datascrapers/bc/hazard-insights/sync-hazard-insights.mjs --list",
