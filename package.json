@@ -49,6 +49,8 @@
     "indigenous:copy": "./run-in-pgmaps.sh node datascrapers/bc/indigenous/copy-indigenous-snapshot.mjs",
     "bc:childcare:sync": "./run-in-pgmaps.sh node datascrapers/bc/childcare/sync-bc-childcare.mjs",
     "bc:enmods:sync": "node datascrapers/bc/enmods/sync-bc-enmods.mjs",
+    "test:wars": "python3 -m unittest discover -s datascrapers/bc/wars -p 'test_*.py'",
+    "test:arcgis-layer": "node --test datascrapers/lib/arcgis-layer.test.mjs",
     "test:enmods": "node --test datascrapers/bc/enmods/enmods.test.mjs",
     "test:nation-registry": "node --test datascrapers/manual/nation-registry.test.mjs",
     "drought:sync": "./run-in-pgmaps.sh node datascrapers/bc/drought/sync-bc-drought.mjs",
