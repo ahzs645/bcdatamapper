@@ -79,11 +79,11 @@ def download(key):
     print(key, len(data), flush=True)
 
 
-def survey_points():
+def survey_points(*, province=False):
     return [
         p
         for p in json.loads((CACHE / "surveys.json").read_text())["features"]
-        if local(p)
+        if province or local(p)
     ]
 
 
@@ -115,15 +115,20 @@ if __name__ == "__main__":
     CACHE.mkdir(exist_ok=True)
     for layer in LAYERS:
         download(layer + ".json")
-    files = [str(p["properties"]["SURVEY_ID"]) + ".zip" for p in survey_points()]
+    files = [
+        str(p["properties"]["SURVEY_ID"]) + ".zip" for p in survey_points(province=True)
+    ]
     files += [
         "golf.pdf",
         "downtown.pdf",
         *reports(),
         *[str(i) + ".pdf" for i in stations()],
     ]
+    from history import batches, download_batch
+
     with ThreadPoolExecutor(max_workers=3) as pool:
         jobs = [pool.submit(download, key) for key in files]
+        jobs += [pool.submit(download_batch, ids) for ids in batches()]
         errors = [str(job.exception()) for job in jobs if job.exception()]
         if errors:
             raise SystemExit("\n".join(errors))

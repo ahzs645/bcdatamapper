@@ -1,6 +1,6 @@
 # Traffic database for PGMaps
 
-Build the database from this directory in bcdatamapper. Use Python 3.12 with SQLite JSON functions, curl and Poppler's pdftotext. The other input files come from the existing City of Prince George, ICBC and WARS outputs in this checkout.
+Build the database from this directory in bcdatamapper. Use Python 3.12 with SQLite JSON functions, curl, Poppler's pdftotext and pdftoppm, and Tesseract with English language data. The other input files come from the existing City of Prince George, ICBC and WARS outputs in this checkout.
 
 ```sh
 python -m pip install -r requirements.txt
@@ -26,7 +26,22 @@ The builder writes a plain `cache/traffic.sqlite` and a deterministic `output/tr
 
 Of the 98 local Ministry archives, 81 provided turning movements and two provided short counts. The 15 encrypted workbooks remain in the index with their source URLs and an entry in `import_notes`. The accompanying metadata gives no reason for encryption. Use the Ministry survey number from the archive metadata to request an accessible copy.
 
-There are 78 surveys with vehicle classes, including short count 111. Four workbooks list bicycles separately from the combined motor vehicles. Use `survey_index.has_bicycle_turns` to find them. The 104 bicycle movements in `bicycle_turns` use the same time, approach and movement columns as `turns`.
+There are 78 local surveys with vehicle classes, including short count 111. Four local workbooks list 104 bicycle movements separately from the combined motor vehicles. Use `survey_index.has_bicycle_turns` to find them. The `bicycle_turns` table uses the same time, approach and movement columns as `turns`. Survey IDs 90 and 91 also have distinct Saturday windows with a `-sat` suffix.
+
+Use `pedestrian_crossings` for walking. The approach identifies the leg being crossed. North means crossing the north leg in either direction. An all-zero spreadsheet template alone does not establish that someone counted pedestrians. The importer keeps zero periods inside an observed survey and positive pedestrian observations even when there were no motor movements. The 2008 City PDFs use the aligned N, S, E and W columns. Each page must match its printed pedestrian totals before ambiguous time slots are excluded.
+
+## B.C. coverage
+
+The downloader reads all 1,785 indexed survey archives. Join `survey_imports.survey` to `survey_index.feature_id` for the status, original number, location and local flag. The original URL is in `sources` under `survey-<id>`. The import status describes the extracted family. A workbook can also contain copies, charts, notes and other tables. Counts from different tables can overlap.
+
+- `historical_volumes` has the measurement point's annual and summer daily averages, weekday and weekend figures, seasonal ratio, and 30th and 50th highest hours as printed. Preserve zeros and nulls. The 1994–2003 report is generated in batches. Only individually identified pages are parsed. The geographic index supplies 82 additional 1993 readings. The last annual figure must match that index at every point.
+- `detector_readings` expands daily arrays in `count_days` into local times and aligned channel arrays. Filter by survey, file and sheet. The labels and counts share array indices. Repeated labels can represent different loops. A null means the source value was absent or unusable. Times follow the source's convention. The weekly volume grids use quarter-hour starts, while tube reports use hourly starts. Some direction sheets use the survey start date. Preserve the source order for repeated timestamps.
+- `classified_intervals` preserves movement, approach and class labels in long-form studies, including crosswalk bicycles and U-turns. `bridge_counts` keeps partially dated Lions Gate Bridge shifts apart. `ferry_counts` stores the monthly leg rows in file order. A leg may repeat for a different vessel. Percentages use percentage points. The remaining detail fields follow the source column order.
+- `survey_extracts` contains numeric rows needing interpretation. A sheet name and 1-based row and column numbers identify spreadsheet cells. In PDFs the page, vertical position and horizontal positions identify observations. The queue summaries have metric and lane fields. The Route 93 summary uses the year as the row key. Check the cited original before using these for analysis. Repeated summaries and overlapping reports have not been deduplicated in this table.
+- `crash_modes` holds the ICBC pedestrian, cyclist, motorcycle and car series independently of `safety`. A crash can occur in more than one series. Never sum the series together.
+- `downtown_pedestrians` uses the paired arrows transcribed in `downtown.csv` from the City's 2007 report, figures 6.7 and 6.8. Each number belongs to the axis parallel to the named street. The legend distinguishes February field counts from City counts collected at various times. Exact dates and individual crossing legs are unavailable.
+- `scan_tokens` preserves numeric OCR candidates from six image-only reports. Each token has a Tesseract confidence score and a bounding box on the rotated page at the stored pixel dimensions. This partial transcription includes other numbers such as dates. Check the original before interpreting any digit as traffic. No OCR values enter map totals. Different OCR versions can give different results.
+- `survey_imports` also identifies encrypted workbooks, the metadata-only archive (1218) and the empty workbook (636). These contribute no observations. Source IDs here are map feature IDs, which can differ from printed survey numbers.
 
 ## Checks
 

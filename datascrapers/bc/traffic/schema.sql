@@ -97,6 +97,7 @@ CREATE VIEW survey_index AS
          json_extract(properties,'$.START_DATE') AS survey_date, lon,lat,
          EXISTS (SELECT 1 FROM turns WHERE study=feature_id) AS has_turns,
          EXISTS (SELECT 1 FROM vehicle_classes WHERE study=feature_id) AS has_classes,
+         EXISTS (SELECT 1 FROM pedestrian_crossings WHERE study=feature_id) AS has_pedestrians,
          EXISTS (SELECT 1 FROM bicycle_turns WHERE study=feature_id) AS has_bicycle_turns,
          EXISTS (SELECT 1 FROM short_counts WHERE survey=feature_id) AS has_short_counts
   FROM point_index WHERE layer='surveys';
@@ -105,4 +106,81 @@ CREATE VIEW road_hours AS
 CREATE TABLE downtown_trucks (
   intersection TEXT, period TEXT, heavy_vehicles_per_hour INTEGER, percent REAL,
   PRIMARY KEY(intersection,period)
+) WITHOUT ROWID;
+
+CREATE TABLE historical_volumes (
+  feature_id TEXT, year INTEGER, annual INTEGER, summer INTEGER, weekday INTEGER,
+  weekend INTEGER, summer_ratio REAL, hour_30 INTEGER, hour_50 INTEGER,
+  PRIMARY KEY(feature_id,year)
+) WITHOUT ROWID;
+
+-- A pedestrian crosses this leg, irrespective of their direction of travel.
+CREATE TABLE pedestrian_crossings (
+  study TEXT, minute INTEGER, approach TEXT, pedestrians INTEGER NOT NULL CHECK(pedestrians>=0),
+  PRIMARY KEY(study,minute,approach),
+  FOREIGN KEY(study) REFERENCES studies(id)
+) WITHOUT ROWID;
+
+CREATE TABLE survey_imports (
+  survey TEXT PRIMARY KEY, local INTEGER, survey_number INTEGER, kind TEXT,
+  status TEXT, detail TEXT, archive_bytes INTEGER
+) WITHOUT ROWID;
+CREATE TABLE crash_modes (
+  mode TEXT, ref INTEGER, year INTEGER, location TEXT, crashes INTEGER,
+  lon REAL, lat REAL, match_type TEXT, PRIMARY KEY(mode,ref)
+) WITHOUT ROWID;
+
+-- Preserve lane order (and repeated column names) for detector records.
+-- One day's readings per source sheet. The view expands them on demand.
+CREATE TABLE count_series (
+  id INTEGER PRIMARY KEY, survey TEXT, file TEXT, sheet TEXT, labels TEXT, intervals INTEGER
+);
+CREATE INDEX series_survey ON count_series(survey);
+CREATE TABLE count_days (
+  series INTEGER REFERENCES count_series, day TEXT, readings TEXT,
+  PRIMARY KEY(series,day)
+) WITHOUT ROWID;
+CREATE VIEW detector_readings AS
+  SELECT s.survey, s.file, s.sheet, d.day, r.key AS sequence,
+    json_extract(r.value,'$[0]') AS minute, s.labels, json_extract(r.value,'$[1]') AS counts
+  FROM count_series s JOIN count_days d ON s.id=d.series, json_each(d.readings) r;
+CREATE TABLE ferry_counts (
+  survey TEXT, sequence INTEGER, month TEXT, leg TEXT, trips INTEGER, passengers INTEGER,
+  passenger_capacity_pct REAL, vehicle_units REAL, vehicle_capacity_pct REAL, detail TEXT,
+  PRIMARY KEY(survey,sequence)
+) WITHOUT ROWID;
+
+-- Source-coordinate extracts of non-standard count tables. Do not combine
+-- overlapping summaries or assume dates, directions or units for these rows.
+CREATE TABLE survey_extracts (
+ survey TEXT REFERENCES survey_imports, file TEXT, sheet TEXT, row_number INTEGER,
+ period TEXT, cells TEXT, PRIMARY KEY(survey,file,sheet,row_number)
+) WITHOUT ROWID;
+CREATE TABLE classified_intervals (
+  survey TEXT, file TEXT, sheet TEXT, observed_at TEXT, approach TEXT,
+  movement TEXT, category TEXT, volume INTEGER
+);
+-- The Lions Gate report includes partial dates and sometimes inconsistent
+-- printed totals. Preserve its separate north/south columns.
+CREATE TABLE bridge_counts (
+  survey TEXT, row_number INTEGER, year INTEGER, month TEXT, weekday TEXT,
+  day_label TEXT, period TEXT, duration TEXT, cyclist_nb INTEGER, cyclist_sb INTEGER,
+  pedestrian_nb INTEGER, pedestrian_sb INTEGER,
+  PRIMARY KEY(survey,row_number)
+) WITHOUT ROWID;
+
+-- Unverified OCR. Coordinates refer to the rendered page after rotation.
+CREATE TABLE scan_tokens (
+  survey TEXT REFERENCES survey_imports, file TEXT, page INTEGER, rotation INTEGER,
+  page_width INTEGER, page_height INTEGER, x INTEGER, y INTEGER, width INTEGER,
+  height INTEGER, confidence REAL, token TEXT
+);
+CREATE INDEX scan_page ON scan_tokens(survey,page);
+
+-- Paired arrows on the 2007 downtown maps. Axes follow the streets, not
+-- compass headings. The maps do not identify a survey day or a crossing leg.
+CREATE TABLE downtown_pedestrians (
+  source TEXT REFERENCES sources, street TEXT, cross_street TEXT, legend TEXT,
+  period TEXT, street_axis INTEGER, cross_street_axis INTEGER,
+  PRIMARY KEY(street,cross_street,period)
 ) WITHOUT ROWID;

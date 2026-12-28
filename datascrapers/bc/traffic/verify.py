@@ -22,7 +22,10 @@ class TrafficSnapshot(unittest.TestCase):
         self.assertEqual(self.scalar("SELECT count(*) FROM city_sites"), 169)
         self.assertEqual(self.scalar("SELECT count(*) FROM monitoring_stations"), 915)
         self.assertEqual(
-            self.scalar("SELECT count(*) FROM survey_index WHERE has_turns"), 81
+            self.scalar(
+                "SELECT count(*) FROM survey_index JOIN survey_imports ON survey=feature_id WHERE local=1 AND has_turns"
+            ),
+            81,
         )
         self.assertEqual(self.scalar("SELECT count(*) FROM historical_counts"), 3229)
 
@@ -49,11 +52,14 @@ class TrafficSnapshot(unittest.TestCase):
 
     def test_turns_and_classes(self):
         self.assertEqual(
-            self.scalar("SELECT count(*) FROM survey_index WHERE has_classes"), 78
+            self.scalar(
+                "SELECT count(*) FROM survey_index JOIN survey_imports ON survey=feature_id WHERE local=1 AND has_classes"
+            ),
+            78,
         )
         self.assertEqual(
             self.scalar(
-                "SELECT count(*) FROM import_notes WHERE note='Workbook is encrypted'"
+                "SELECT count(*) FROM survey_imports WHERE local=1 AND status='encrypted'"
             ),
             15,
         )
@@ -96,16 +102,143 @@ class TrafficSnapshot(unittest.TestCase):
 
     def test_bicycles(self):
         self.assertEqual(
-            self.scalar("SELECT count(*) FROM survey_index WHERE has_bicycle_turns"), 4
+            self.scalar(
+                "SELECT count(*) FROM survey_index JOIN survey_imports ON survey=feature_id WHERE local=1 AND has_bicycle_turns"
+            ),
+            4,
         )
         self.assertEqual(
-            self.db.execute("""SELECT study,count(*),sum(turn_left+through+turn_right)
-            FROM bicycle_turns GROUP BY study ORDER BY study""").fetchall(),
+            self.db.execute(
+                """SELECT study,count(*),sum(turn_left+through+turn_right)
+            FROM bicycle_turns JOIN survey_imports ON survey=study WHERE local=1 GROUP BY study ORDER BY study"""
+            ).fetchall(),
             [("933", 112, 24), ("945", 112, 23), ("947", 112, 45), ("952", 112, 12)],
         )
         self.assertEqual(
             self.scalar(
                 "SELECT count(*) FROM vehicle_classes WHERE category='Bicycles'"
+            ),
+            0,
+        )
+
+    def test_walk(self):
+        self.assertEqual(
+            self.scalar(
+                "SELECT sum(pedestrians) FROM pedestrian_crossings WHERE study='912'"
+            ),
+            99,
+        )
+        self.assertEqual(
+            self.scalar(
+                "SELECT sum(pedestrians) FROM pedestrian_crossings WHERE study LIKE 'pg-%'"
+            ),
+            2162,
+        )
+        self.assertEqual(
+            self.scalar(
+                "SELECT count(*) FROM (SELECT study,minute FROM pedestrian_crossings GROUP BY 1,2 HAVING count(*)<>4 OR minute%15<>0)"
+            ),
+            0,
+        )
+        self.assertEqual(
+            self.scalar(
+                "SELECT count(*) FROM (SELECT study,minute FROM bicycle_turns GROUP BY 1,2 HAVING count(*)<>4)"
+            ),
+            0,
+        )
+        self.assertEqual(
+            self.scalar(
+                "SELECT count(*) FROM studies WHERE id IN ('90-sat','91-sat') AND day='2003-03-15'"
+            ),
+            2,
+        )
+
+    def test_archive(self):
+        self.assertEqual(self.scalar("SELECT count(*) FROM survey_imports"), 1785)
+        self.assertEqual(
+            self.scalar(
+                "SELECT count(*) FROM survey_imports WHERE local=1 AND status='review'"
+            ),
+            0,
+        )
+        self.assertEqual(
+            self.scalar(
+                "SELECT count(*) FROM count_days WHERE NOT json_valid(readings)"
+            ),
+            0,
+        )
+        self.assertEqual(
+            self.scalar("SELECT sum(intervals) FROM count_series"),
+            self.scalar("SELECT sum(json_array_length(readings)) FROM count_days"),
+        )
+        self.assertEqual(
+            self.scalar("SELECT sum(crashes) FROM crash_modes WHERE mode='pedestrian'"),
+            115,
+        )
+        self.assertEqual(
+            self.scalar("SELECT sum(crashes) FROM crash_modes WHERE mode='cyclist'"), 50
+        )
+        self.assertEqual(
+            self.scalar(
+                "SELECT count(*) FROM survey_index JOIN survey_imports ON survey=feature_id WHERE status='encrypted' AND (has_turns OR has_classes OR has_pedestrians OR has_bicycle_turns)"
+            ),
+            0,
+        )
+
+    def test_scans_and_reports(self):
+        self.assertEqual(
+            self.scalar("SELECT count(DISTINCT survey) FROM scan_tokens"), 6
+        )
+        self.assertEqual(
+            self.scalar(
+                "SELECT count(*) FROM scan_tokens WHERE x<0 OR y<0 OR x+width>page_width OR y+height>page_height OR confidence<55"
+            ),
+            0,
+        )
+        self.assertEqual(
+            self.scalar("SELECT count(*) FROM survey_imports WHERE status='review'"), 2
+        )
+        self.assertEqual(
+            self.scalar(
+                "SELECT count(*) FROM detector_readings WHERE survey IN ('1429','1430','1431','1432')"
+            ),
+            4 * 2 * 24 * 3,
+        )
+        self.assertEqual(
+            self.db.execute(
+                "SELECT period,count(*) FROM downtown_pedestrians GROUP BY period ORDER BY period"
+            ).fetchall(),
+            [("midday", 15), ("pm", 23)],
+        )
+        self.assertEqual(
+            self.db.execute(
+                "SELECT street_axis,cross_street_axis FROM downtown_pedestrians WHERE street='George St' AND cross_street='4th Ave' AND period='midday'"
+            ).fetchone(),
+            (309, 216),
+        )
+
+    def test_history(self):
+        self.assertEqual(self.scalar("SELECT count(*) FROM historical_volumes"), 15649)
+        self.assertEqual(
+            self.scalar("SELECT count(distinct feature_id) FROM historical_volumes"),
+            3229,
+        )
+        self.assertEqual(
+            self.scalar(
+                """SELECT count(*) FROM historical_counts c LEFT JOIN historical_volumes v
+            ON c.feature_id=v.feature_id AND c.last_year=v.year WHERE c.annual IS NOT v.annual"""
+            ),
+            0,
+        )
+        self.assertEqual(
+            self.db.execute(
+                """SELECT year,annual,summer FROM historical_volumes WHERE feature_id='42-005N' AND year BETWEEN 1995 AND 1997 ORDER BY year"""
+            ).fetchall(),
+            [(1995, 4401, 4988), (1997, 4728, 5635)],
+        )
+        self.assertEqual(
+            self.scalar(
+                "SELECT count(*) FROM historical_volumes WHERE year=1993 AND summer IS NOT NULL"
             ),
             0,
         )

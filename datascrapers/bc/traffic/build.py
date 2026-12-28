@@ -9,8 +9,13 @@ import re
 import sqlite3
 import subprocess
 from collections import defaultdict
-from datetime import date
+from datetime import date, datetime
+from scans import PAGES, read_scan
+from series import read_series
+from extracts import extract_archive
+from history import historical
 from zipfile import ZipFile
+from pathlib import Path
 import xlrd
 from sources import (
     CACHE,
@@ -245,13 +250,20 @@ def tradas(db):
 
 
 def add_study(db, data, agency):
-    sid, title, day, lon, lat, url, rows, classes, bicycles, warnings = data
+    sid, title, day, lon, lat, url, rows, classes, bicycles, pedestrians, warnings = (
+        data
+    )
     db.execute(
         "INSERT INTO studies VALUES(?,?,?,?,?,?,?)",
         (sid, title, day, lon, lat, url, agency),
     )
     if warnings:
         db.execute("INSERT INTO import_notes VALUES(?,?)", (sid, " ".join(warnings)))
+    for m, ped in sorted(pedestrians.items()):
+        db.executemany(
+            "INSERT INTO pedestrian_crossings VALUES(?,?,?,?)",
+            [(sid, m, d, ped[i]) for i, d in enumerate(ORDER)],
+        )
     for m, cells in sorted(rows.items()):
         for i, d in enumerate(ORDER):
             db.execute(
@@ -330,6 +342,33 @@ def downtown(db):
         ["pdftotext", "-layout", "-f", "128", "-l", "128", CACHE / "downtown.pdf", "-"],
         text=True,
     )
+    # Transcribed double-headed arrows from Figures 6.7 and 6.8. The
+    # legend separates on-site February counts and mixed-date City counts.
+    with (ROOT / "downtown.csv").open() as f:
+        sites = list(csv.DictReader(f))
+    for period, page in [("pm", 109), ("midday", 110)]:
+        key = f"downtown-{period}"
+        source(
+            db,
+            key,
+            DOWNTOWN + f"#page={page}",
+            f"2007 downtown pedestrian map, {period}.",
+        )
+        for site in sites:
+            if not site[f"{period}_street"]:
+                continue
+            db.execute(
+                "INSERT INTO downtown_pedestrians VALUES(?,?,?,?,?,?,?)",
+                (
+                    key,
+                    site["street"],
+                    site["cross_street"],
+                    site["legend"],
+                    period,
+                    int(site[f"{period}_street"]),
+                    int(site[f"{period}_cross_street"]),
+                ),
+            )
     locations = ("Victoria St & 4th Ave", "1st Ave & Quebec St", "1st Ave & Queensway")
     counts = [
         list(map(int, re.findall(r"\d+", line.split("Truck Volume")[1])))
@@ -359,31 +398,108 @@ def surveys(db):
         "2008 City survey sheets, PDF pages 103–113. Approximate junction locations.",
     )
     for p in sorted(
-        survey_points(), key=lambda feature: feature["properties"]["SURVEY_ID"]
+        survey_points(province=True), key=lambda f: f["properties"]["SURVEY_ID"]
     ):
-        sid = p["properties"]["SURVEY_ID"]
-        source(db, "survey-" + str(sid), DOWNLOAD + str(sid), p["properties"]["NAME"])
+        prop = p["properties"]
+        sid = prop["SURVEY_ID"]
+        kind = prop["SURVEY_TYPE_DESCRIPTION"]
+        source(db, "survey-" + str(sid), DOWNLOAD + str(sid), prop["NAME"])
+        status = "review"
+        detail = ""
         if sid in (927, 111):
             short_counts(db, p, sid)
-            continue
-        try:
-            add_study(db, workbook(p), "BC")
-        except xlrd.XLRDError as err:
-            if "encrypted" not in str(err):
-                raise
-            db.execute("INSERT INTO import_notes VALUES(?,?)", (str(sid), str(err)))
+            status = "short count"
+        else:
+            try:
+                if kind not in ("Signalized Controller Data Dump", "Inland Ferry"):
+                    try:
+                        study = workbook(p)
+                    except ValueError as err:
+                        if local(p):
+                            raise
+                        detail = str(err)
+                    else:
+                        add_study(db, study, "BC")
+                        if sid in (90, 91):
+                            add_study(db, workbook(p, saturday=True), "BC")
+                        status = "turns" if study[-5] else "pedestrian observations"
+                if status == "review":
+                    day = (
+                        datetime.strptime(prop["START_DATE"], "%b %d %Y")
+                        .date()
+                        .isoformat()
+                    )
+                    count = read_series(db, sid, day)
+                    if count:
+                        status = "ferry" if kind == "Inland Ferry" else "channels"
+                        detail = str(count) + " source rows"
+                    elif not detail:
+                        detail = "No supported dated interval or ferry table"
+            except xlrd.XLRDError as err:
+                detail = str(err).split(": Expected")[0][:110]
+                if "encrypted" in detail:
+                    status = "encrypted"
+                elif local(p):
+                    raise
+        db.execute(
+            "INSERT INTO survey_imports VALUES(?,?,?,?,?,?,?)",
+            (
+                str(sid),
+                int(local(p)),
+                prop["SURVEY_NUMBER"],
+                kind,
+                status,
+                detail,
+                (CACHE / f"{sid}.zip").stat().st_size,
+            ),
+        )
+        if status == "review":
+            if sid in PAGES:
+                n = read_scan(db, sid)
+                if not n:
+                    raise ValueError(f"No OCR results for survey {sid}")
+                status = "unverified OCR"
+                detail = (
+                    f"{n} numeric tokens on scanned pages. Verify against the original."
+                )
+            elif n := extract_archive(db, sid):
+                status = "source rows"
+                detail = (
+                    f"{n} source rows. Verify the sheet and units before comparing."
+                )
+            else:
+                detail = {
+                    1218: "Archive contains metadata only",
+                    636: "Workbook contains three empty worksheets",
+                }.get(sid, detail)
+            db.execute(
+                "UPDATE survey_imports SET status=?,detail=? WHERE survey=?",
+                (status, detail, str(sid)),
+            )
+        if status in ("encrypted", "review", "unverified OCR"):
+            db.execute("INSERT INTO import_notes VALUES(?,?)", (str(sid), detail))
+        if sid % 100 == 0:
+            print("survey", sid, flush=True)
     for row in municipal():
         add_study(db, row, "City")
     db.executemany(
         "INSERT INTO import_notes VALUES(?,?)",
         [
             (
+                "471,474",
+                "Queue reports overlap. Compare their columns separately and never sum them.",
+            ),
+            (
+                "553",
+                "Lions Gate Bridge shifts include incomplete dates and conflicting totals. North and south are kept separately.",
+            ),
+            (
                 "pg-106",
                 "Omitted duplicate 13:00 labels, copied subtotal at 15:30 and empty 15:45.",
             ),
             (
                 "90,91,92",
-                "Only weekday AM and PM counts used. Saturday dates differ or are unclear.",
+                "Separate Saturday studies for 90 and 91. The Saturday label in 92 has a weekday date and remains excluded.",
             ),
             (
                 "BC",
@@ -435,6 +551,31 @@ def road_matcher(roads):
 
 
 def safety(db, roads):
+    for entry in json.loads((ICBC / "manifest.json").read_text())["datasets"]:
+        if entry["id"] == "all_crashes":
+            continue
+        mode = entry["id"].removesuffix("_crashes")
+        source(
+            db,
+            "ICBC-" + mode,
+            entry["sourceUrl"],
+            entry["title"] + ". Overlaps other crash records.",
+        )
+        with (ICBC / Path(entry["csv"]).name).open() as f:
+            for i, r in enumerate(csv.DictReader(f)):
+                db.execute(
+                    "INSERT INTO crash_modes VALUES(?,?,?,?,?,?,?,?)",
+                    (
+                        mode,
+                        i,
+                        r["year"],
+                        r["location"],
+                        r["crashCount"],
+                        r["longitude"] or None,
+                        r["latitude"] or None,
+                        r["geocodeMatchType"],
+                    ),
+                )
     nearest = road_matcher(roads)
     source(
         db,
@@ -502,6 +643,7 @@ def build():
     roads = layers(db)
     summaries(db)
     tradas(db)
+    historical(db)
     surveys(db)
     downtown(db)
     safety(db, roads)

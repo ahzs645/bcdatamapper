@@ -1,0 +1,24 @@
+street,cross_street,legend,pm_street,pm_cross_street,midday_street,midday_cross_street
+Victoria St,1st Ave,City,5,3,5,2
+Queensway,1st Ave,City,0,7,1,3
+Brunswick St,2nd Ave,February,19,29,22,47
+Quebec St,2nd Ave,February,4,12,,
+Dominion St,2nd Ave,February,37,0,72,64
+Queensway,2nd Ave,February,16,13,6,3
+Prince Rupert St,3rd Ave,City,13,65,32,101
+Vancouver St,3rd Ave,February,32,71,,
+Brunswick St,3rd Ave,February,14,30,,
+Quebec St,3rd Ave,February,0,16,,
+Dominion St,3rd Ave,February,50,22,,
+George St,3rd Ave,February,6,20,,
+Queensway,3rd Ave,February,2,14,,
+Brunswick St,4th Ave,February,7,3,35,77
+Quebec St,4th Ave,City,99,128,175,161
+George St,4th Ave,City,273,109,309,216
+Victoria St,5th Ave,City,100,25,178,40
+George St,5th Ave,City,99,180,153,241
+Winnipeg St,7th Ave,City,8,13,13,14
+Queensway,Patricia Blvd,February,48,20,,
+Victoria St,9th Ave,City,64,23,94,48
+Victoria St,10th Ave,City,103,23,137,51
+Winnipeg St,13th Ave,City,2,25,4,66
