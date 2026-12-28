@@ -2,7 +2,7 @@
   "summary": {
     "row_count": 3592,
     "with_coordinates": 3592,
-    "partial_matches": 1031,
+    "partial_matches": 1030,
     "datasets": {
       "restaurants": {
         "row_count": 457,
@@ -12,7 +12,7 @@
       "water_notices": {
         "row_count": 151,
         "with_coordinates": 151,
-        "partial_matches": 49
+        "partial_matches": 48
       },
       "water_drinking": {
         "row_count": 1125,
@@ -14634,23 +14634,18 @@
       "source_notice_type": "Boil Water Notice",
       "source_start_date": "20-Jun-2023",
       "source_details_url": "https://www.healthspace.ca/Clients/NHA/NHA_Website.nsf/Water-Drinking-FacilityHistory?OpenView&RestrictToCategory=BCB90BC0ADF87B7B882569CB001868C3",
-      "latitude": 54.1015293,
-      "longitude": -125.3076946,
+      "latitude": 53.0351271,
+      "longitude": -119.2316646,
       "google_geocode_status": "OK",
       "google_geocode_query": "18344 Highway 16 East, Valemount, V0E 2Z0, BC, Canada",
-      "google_geocoded_address": "BC-16, British Columbia, Canada",
-      "google_place_id": "Eh9CQy0xNiwgQnJpdGlzaCBDb2x1bWJpYSwgQ2FuYWRhIi4qLAoUChIJR6_iE4ojdlQRG7oKp0LKs5oSFAoSCak0iZ-ACoNTEbUoxrdG4UlT",
-      "google_location_type": "GEOMETRIC_CENTER",
-      "google_partial_match": true,
+      "google_geocoded_address": "18344 Hwy 16, Mount Robson, BC",
+      "google_place_id": null,
+      "google_location_type": "ROOFTOP",
+      "google_partial_match": false,
       "google_geocode_error": null,
       "google_geocoded_at": "2026-05-10T14:13:35.170181",
-      "google_geocode_quality": "review",
-      "google_geocode_quality_issues": [
-        "far_from_expected_city",
-        "geocoded_address_missing_expected_city",
-        "partial_match"
-      ],
-      "google_expected_city_distance_km": 424.0
+      "google_geocode_quality": "ok",
+      "google_geocode_quality_issues": []
     },
     {
       "dataset": "water_notices",
@@ -24157,21 +24152,20 @@
       "source_notice_type": null,
       "source_start_date": null,
       "source_details_url": "https://www.healthspace.ca/Clients/NHA/NHA_Website.nsf/Water-Drinking-FacilityHistory?OpenView&RestrictToCategory=8DA100A2CA2E980C882569C900140F87",
-      "latitude": 54.0647744,
-      "longitude": -128.6032091,
+      "latitude": 58.4366236,
+      "longitude": -129.9959247,
       "google_geocode_status": "OK",
       "google_geocode_query": "2 Avenue, Dease Lake, BC, Canada",
-      "google_geocoded_address": "2 Dease Lake Hwy, Kitimat, BC V8C 2K6, Canada",
-      "google_place_id": "ChIJLWZXrLSEc1QRTu_fYlHP-Rc",
-      "google_location_type": "ROOFTOP",
-      "google_partial_match": false,
+      "google_geocoded_address": "2nd Ave, Dease Lake, BC",
+      "google_place_id": null,
+      "google_location_type": "GEOMETRIC_CENTER",
+      "google_partial_match": true,
       "google_geocode_error": null,
       "google_geocoded_at": "2026-05-10T14:13:41.823510",
       "google_geocode_quality": "review",
       "google_geocode_quality_issues": [
-        "far_from_expected_city"
-      ],
-      "google_expected_city_distance_km": 493.8
+        "manual_review"
+      ]
     },
     {
       "dataset": "water_drinking",
@@ -24330,21 +24324,20 @@
       "source_notice_type": null,
       "source_start_date": null,
       "source_details_url": "https://www.healthspace.ca/Clients/NHA/NHA_Website.nsf/Water-Drinking-FacilityHistory?OpenView&RestrictToCategory=BD456B9B7144CF028825895E000064FC",
-      "latitude": 56.7408261,
-      "longitude": -129.7886808,
+      "latitude": 58.4347217,
+      "longitude": -129.986118,
       "google_geocode_status": "OK",
       "google_geocode_query": "Highway 37, Dease Lake, BC, Canada",
-      "google_geocoded_address": "BC-37, British Columbia, Canada",
-      "google_place_id": "ChIJsZeKdDE_9lMRnBc4rrk6lS4",
-      "google_location_type": "GEOMETRIC_CENTER",
-      "google_partial_match": false,
+      "google_geocoded_address": "Block D, Highway 37, Dease Lake, BC V0C 1L0",
+      "google_place_id": null,
+      "google_location_type": "ROOFTOP",
+      "google_partial_match": true,
       "google_geocode_error": null,
       "google_geocoded_at": "2026-05-10T14:16:49.585352",
       "google_geocode_quality": "review",
       "google_geocode_quality_issues": [
-        "geocoded_address_missing_expected_city"
-      ],
-      "google_expected_city_distance_km": 189.1
+        "manual_review"
+      ]
     },
     {
       "dataset": "water_drinking",
@@ -24359,22 +24352,18 @@
       "source_notice_type": null,
       "source_start_date": null,
       "source_details_url": "https://www.healthspace.ca/Clients/NHA/NHA_Website.nsf/Water-Drinking-FacilityHistory?OpenView&RestrictToCategory=DFCB94DBC685FD3988257219007D70BF",
-      "latitude": 56.7408261,
-      "longitude": -129.7886808,
+      "latitude": 58.4515508,
+      "longitude": -129.9885426,
       "google_geocode_status": "OK",
       "google_geocode_query": "Site 19, Lot 3134 Highway 37, Dease Lake, BC, Canada",
-      "google_geocoded_address": "BC-37, British Columbia, Canada",
-      "google_place_id": "ChIJsZeKdDE_9lMRnBc4rrk6lS4",
+      "google_geocoded_address": "District Lot 3134, Cassiar District, Highway 37, Dease Lake, BC",
+      "google_place_id": null,
       "google_location_type": "GEOMETRIC_CENTER",
-      "google_partial_match": true,
+      "google_partial_match": false,
       "google_geocode_error": null,
       "google_geocoded_at": "2026-05-10T14:17:32.350835",
-      "google_geocode_quality": "review",
-      "google_geocode_quality_issues": [
-        "geocoded_address_missing_expected_city",
-        "partial_match"
-      ],
-      "google_expected_city_distance_km": 189.1
+      "google_geocode_quality": "ok",
+      "google_geocode_quality_issues": []
     },
     {
       "dataset": "water_drinking",
@@ -24615,21 +24604,20 @@
       "source_notice_type": null,
       "source_start_date": null,
       "source_details_url": "https://www.healthspace.ca/Clients/NHA/NHA_Website.nsf/Water-Drinking-FacilityHistory?OpenView&RestrictToCategory=07790527241EDD49882569C800803148",
-      "latitude": 56.7408261,
-      "longitude": -129.7886808,
+      "latitude": 58.4338875,
+      "longitude": -129.9874801,
       "google_geocode_status": "OK",
       "google_geocode_query": "Highway 37, Dease Lake, BC, Canada",
-      "google_geocoded_address": "BC-37, British Columbia, Canada",
-      "google_place_id": "ChIJsZeKdDE_9lMRnBc4rrk6lS4",
+      "google_geocoded_address": "5 Commercial Drive, Dease Lake, BC V0C 1L0",
+      "google_place_id": null,
       "google_location_type": "GEOMETRIC_CENTER",
-      "google_partial_match": false,
+      "google_partial_match": true,
       "google_geocode_error": null,
       "google_geocoded_at": "2026-05-10T14:16:49.585352",
       "google_geocode_quality": "review",
       "google_geocode_quality_issues": [
-        "geocoded_address_missing_expected_city"
-      ],
-      "google_expected_city_distance_km": 189.1
+        "manual_review"
+      ]
     },
     {
       "dataset": "water_drinking",
@@ -31955,24 +31943,20 @@
       "source_notice_type": null,
       "source_start_date": null,
       "source_details_url": "https://www.healthspace.ca/Clients/NHA/NHA_Website.nsf/Water-Drinking-FacilityHistory?OpenView&RestrictToCategory=8A1FC80682211BC5882584900067797F",
-      "latitude": 49.1413395,
-      "longitude": -121.9026592,
+      "latitude": 54.0580831,
+      "longitude": -128.5800778,
       "google_geocode_status": "OK",
       "google_geocode_query": "Km 1.2 South Hirsch Main, Kitimat, BC, Canada",
-      "google_geocoded_address": "East Chilliwack - Southside, Chilliwack, BC, Canada",
-      "google_place_id": "ChIJYwRng1NAhFQR2n_vE9mPeoE",
-      "google_location_type": "APPROXIMATE",
+      "google_geocoded_address": "Coastal GasLink Kitimat Meter Station, South Hirsch Mainline, Kitimat, BC",
+      "google_place_id": null,
+      "google_location_type": "GEOMETRIC_CENTER",
       "google_partial_match": true,
       "google_geocode_error": null,
       "google_geocoded_at": "2026-05-10T14:16:55.072583",
       "google_geocode_quality": "review",
       "google_geocode_quality_issues": [
-        "approximate_location",
-        "far_from_expected_city",
-        "geocoded_address_missing_expected_city",
-        "partial_match"
-      ],
-      "google_expected_city_distance_km": 717.4
+        "manual_review"
+      ]
     },
     {
       "dataset": "water_drinking",
@@ -31987,24 +31971,20 @@
       "source_notice_type": null,
       "source_start_date": null,
       "source_details_url": "https://www.healthspace.ca/Clients/NHA/NHA_Website.nsf/Water-Drinking-FacilityHistory?OpenView&RestrictToCategory=999B473FEC1DE21188258648007DEF79",
-      "latitude": 49.1413395,
-      "longitude": -121.9026592,
+      "latitude": 54.0580831,
+      "longitude": -128.5800778,
       "google_geocode_status": "OK",
       "google_geocode_query": "Km 1.2 South Hirsch Main, Kitimat, BC, Canada",
-      "google_geocoded_address": "East Chilliwack - Southside, Chilliwack, BC, Canada",
-      "google_place_id": "ChIJYwRng1NAhFQR2n_vE9mPeoE",
-      "google_location_type": "APPROXIMATE",
+      "google_geocoded_address": "Coastal GasLink Kitimat Meter Station, South Hirsch Mainline, Kitimat, BC",
+      "google_place_id": null,
+      "google_location_type": "GEOMETRIC_CENTER",
       "google_partial_match": true,
       "google_geocode_error": null,
       "google_geocoded_at": "2026-05-10T14:16:55.072583",
       "google_geocode_quality": "review",
       "google_geocode_quality_issues": [
-        "approximate_location",
-        "far_from_expected_city",
-        "geocoded_address_missing_expected_city",
-        "partial_match"
-      ],
-      "google_expected_city_distance_km": 717.4
+        "manual_review"
+      ]
     },
     {
       "dataset": "water_drinking",
@@ -32019,24 +31999,20 @@
       "source_notice_type": null,
       "source_start_date": null,
       "source_details_url": "https://www.healthspace.ca/Clients/NHA/NHA_Website.nsf/Water-Drinking-FacilityHistory?OpenView&RestrictToCategory=0A2F76428248AA4488258648007EE9B6",
-      "latitude": 49.1413395,
-      "longitude": -121.9026592,
+      "latitude": 54.0580831,
+      "longitude": -128.5800778,
       "google_geocode_status": "OK",
       "google_geocode_query": "Km 1.2 South Hirsch Main, Kitimat, BC, Canada",
-      "google_geocoded_address": "East Chilliwack - Southside, Chilliwack, BC, Canada",
-      "google_place_id": "ChIJYwRng1NAhFQR2n_vE9mPeoE",
-      "google_location_type": "APPROXIMATE",
+      "google_geocoded_address": "Coastal GasLink Kitimat Meter Station, South Hirsch Mainline, Kitimat, BC",
+      "google_place_id": null,
+      "google_location_type": "GEOMETRIC_CENTER",
       "google_partial_match": true,
       "google_geocode_error": null,
       "google_geocoded_at": "2026-05-10T14:16:55.072583",
       "google_geocode_quality": "review",
       "google_geocode_quality_issues": [
-        "approximate_location",
-        "far_from_expected_city",
-        "geocoded_address_missing_expected_city",
-        "partial_match"
-      ],
-      "google_expected_city_distance_km": 717.4
+        "manual_review"
+      ]
     },
     {
       "dataset": "water_drinking",
@@ -32051,21 +32027,20 @@
       "source_notice_type": null,
       "source_start_date": null,
       "source_details_url": "https://www.healthspace.ca/Clients/NHA/NHA_Website.nsf/Water-Drinking-FacilityHistory?OpenView&RestrictToCategory=5613A60F5B30A8B8882584B700814F34",
-      "latitude": 53.9777054,
-      "longitude": -128.6450924,
+      "latitude": 54.0580831,
+      "longitude": -128.5800778,
       "google_geocode_status": "OK",
       "google_geocode_query": "Km 1.2 South Hirsch Main, Kitimat, BC, Canada",
-      "google_geocoded_address": "Wathl Creek Rd, Kitimat-Stikine, BC V8C 9B2, Canada",
-      "google_place_id": "ChIJYwRng1NAhFQR2n_vE9mPeoE",
+      "google_geocoded_address": "Coastal GasLink Kitimat Meter Station, South Hirsch Mainline, Kitimat, BC",
+      "google_place_id": null,
       "google_location_type": "GEOMETRIC_CENTER",
       "google_partial_match": true,
       "google_geocode_error": null,
       "google_geocoded_at": "2026-05-10T14:16:55.072583",
       "google_geocode_quality": "review",
       "google_geocode_quality_issues": [
-        "partial_match"
-      ],
-      "google_expected_city_distance_km": 8.3
+        "manual_review"
+      ]
     },
     {
       "dataset": "water_drinking",
@@ -45847,23 +45822,18 @@
       "source_notice_type": "Boil Water Notice",
       "source_start_date": null,
       "source_details_url": "https://www.healthspace.ca/Clients/NHA/NHA_Website.nsf/Water-Drinking-FacilityHistory?OpenView&RestrictToCategory=BCB90BC0ADF87B7B882569CB001868C3",
-      "latitude": 54.1015293,
-      "longitude": -125.3076946,
+      "latitude": 53.0351271,
+      "longitude": -119.2316646,
       "google_geocode_status": "OK",
       "google_geocode_query": "18344 Highway 16 East, Valemount, V0E 2Z0, BC, Canada",
-      "google_geocoded_address": "BC-16, British Columbia, Canada",
-      "google_place_id": "Eh9CQy0xNiwgQnJpdGlzaCBDb2x1bWJpYSwgQ2FuYWRhIi4qLAoUChIJR6_iE4ojdlQRG7oKp0LKs5oSFAoSCak0iZ-ACoNTEbUoxrdG4UlT",
-      "google_location_type": "GEOMETRIC_CENTER",
-      "google_partial_match": true,
+      "google_geocoded_address": "18344 Hwy 16, Mount Robson, BC",
+      "google_place_id": null,
+      "google_location_type": "ROOFTOP",
+      "google_partial_match": false,
       "google_geocode_error": null,
       "google_geocoded_at": "2026-05-10T14:13:35.170181",
-      "google_geocode_quality": "review",
-      "google_geocode_quality_issues": [
-        "far_from_expected_city",
-        "geocoded_address_missing_expected_city",
-        "partial_match"
-      ],
-      "google_expected_city_distance_km": 424.0
+      "google_geocode_quality": "ok",
+      "google_geocode_quality_issues": []
     },
     {
       "dataset": "water_drinking",
@@ -46105,23 +46075,18 @@
       "source_notice_type": null,
       "source_start_date": null,
       "source_details_url": "https://www.healthspace.ca/Clients/NHA/NHA_Website.nsf/Water-Drinking-FacilityHistory?OpenView&RestrictToCategory=C01FAE165F9CA9318825755800655962",
-      "latitude": 54.1015293,
-      "longitude": -125.3076946,
+      "latitude": 53.0532533,
+      "longitude": -119.5977991,
       "google_geocode_status": "OK",
       "google_geocode_query": "12155 Highway 16 East, Valemount, V0E 2Z0, BC, Canada",
-      "google_geocoded_address": "BC-16, British Columbia, Canada",
-      "google_place_id": "ChIJR6_iE4ojdlQRG7oKp0LKs5o",
-      "google_location_type": "GEOMETRIC_CENTER",
-      "google_partial_match": true,
+      "google_geocoded_address": "12155 McBride Hwy 16 E, Dunster, BC",
+      "google_place_id": null,
+      "google_location_type": "ROOFTOP",
+      "google_partial_match": false,
       "google_geocode_error": null,
       "google_geocoded_at": "2026-05-10T14:12:40.484917",
-      "google_geocode_quality": "review",
-      "google_geocode_quality_issues": [
-        "far_from_expected_city",
-        "geocoded_address_missing_expected_city",
-        "partial_match"
-      ],
-      "google_expected_city_distance_km": 424.0
+      "google_geocode_quality": "ok",
+      "google_geocode_quality_issues": []
     },
     {
       "dataset": "water_drinking",
@@ -52965,21 +52930,20 @@
       "source_notice_type": null,
       "source_start_date": null,
       "source_details_url": "https://www.healthspace.ca/Clients/NHA/NHA_Website.nsf/Water-Samples-FacilityHistory?OpenView&RestrictToCategory=MVVE-4SM6TD&Count=30",
-      "latitude": 54.0647744,
-      "longitude": -128.6032091,
+      "latitude": 58.4366236,
+      "longitude": -129.9959247,
       "google_geocode_status": "OK",
       "google_geocode_query": "2 Avenue, Dease Lake, BC, Canada",
-      "google_geocoded_address": "2 Dease Lake Hwy, Kitimat, BC V8C 2K6, Canada",
-      "google_place_id": "ChIJLWZXrLSEc1QRTu_fYlHP-Rc",
-      "google_location_type": "ROOFTOP",
-      "google_partial_match": false,
+      "google_geocoded_address": "2nd Ave, Dease Lake, BC",
+      "google_place_id": null,
+      "google_location_type": "GEOMETRIC_CENTER",
+      "google_partial_match": true,
       "google_geocode_error": null,
       "google_geocoded_at": "2026-05-10T14:13:41.823510",
       "google_geocode_quality": "review",
       "google_geocode_quality_issues": [
-        "far_from_expected_city"
-      ],
-      "google_expected_city_distance_km": 493.8
+        "manual_review"
+      ]
     },
     {
       "dataset": "water_bacteriological",
@@ -53138,21 +53102,20 @@
       "source_notice_type": null,
       "source_start_date": null,
       "source_details_url": "https://www.healthspace.ca/Clients/NHA/NHA_Website.nsf/Water-Samples-FacilityHistory?OpenView&RestrictToCategory=RSEN-CPA24Q&Count=30",
-      "latitude": 56.7408261,
-      "longitude": -129.7886808,
+      "latitude": 58.4347217,
+      "longitude": -129.986118,
       "google_geocode_status": "OK",
       "google_geocode_query": "Highway 37, Dease Lake, BC, Canada",
-      "google_geocoded_address": "BC-37, British Columbia, Canada",
-      "google_place_id": "ChIJsZeKdDE_9lMRnBc4rrk6lS4",
-      "google_location_type": "GEOMETRIC_CENTER",
-      "google_partial_match": false,
+      "google_geocoded_address": "Block D, Highway 37, Dease Lake, BC V0C 1L0",
+      "google_place_id": null,
+      "google_location_type": "ROOFTOP",
+      "google_partial_match": true,
       "google_geocode_error": null,
       "google_geocoded_at": "2026-05-10T14:16:49.585352",
       "google_geocode_quality": "review",
       "google_geocode_quality_issues": [
-        "geocoded_address_missing_expected_city"
-      ],
-      "google_expected_city_distance_km": 189.1
+        "manual_review"
+      ]
     },
     {
       "dataset": "water_bacteriological",
@@ -53167,22 +53130,18 @@
       "source_notice_type": null,
       "source_start_date": null,
       "source_details_url": "https://www.healthspace.ca/Clients/NHA/NHA_Website.nsf/Water-Samples-FacilityHistory?OpenView&RestrictToCategory=HSMH-6V5USD&Count=30",
-      "latitude": 56.7408261,
-      "longitude": -129.7886808,
+      "latitude": 58.4515508,
+      "longitude": -129.9885426,
       "google_geocode_status": "OK",
       "google_geocode_query": "Site 19, Lot 3134 Highway 37, Dease Lake, BC, Canada",
-      "google_geocoded_address": "BC-37, British Columbia, Canada",
-      "google_place_id": "ChIJsZeKdDE_9lMRnBc4rrk6lS4",
+      "google_geocoded_address": "District Lot 3134, Cassiar District, Highway 37, Dease Lake, BC",
+      "google_place_id": null,
       "google_location_type": "GEOMETRIC_CENTER",
-      "google_partial_match": true,
+      "google_partial_match": false,
       "google_geocode_error": null,
       "google_geocoded_at": "2026-05-10T14:17:32.350835",
-      "google_geocode_quality": "review",
-      "google_geocode_quality_issues": [
-        "geocoded_address_missing_expected_city",
-        "partial_match"
-      ],
-      "google_expected_city_distance_km": 189.1
+      "google_geocode_quality": "ok",
+      "google_geocode_quality_issues": []
     },
     {
       "dataset": "water_bacteriological",
@@ -53423,21 +53382,20 @@
       "source_notice_type": null,
       "source_start_date": null,
       "source_details_url": "https://www.healthspace.ca/Clients/NHA/NHA_Website.nsf/Water-Samples-FacilityHistory?OpenView&RestrictToCategory=MVVE-4SM2K9&Count=30",
-      "latitude": 56.7408261,
-      "longitude": -129.7886808,
+      "latitude": 58.4338875,
+      "longitude": -129.9874801,
       "google_geocode_status": "OK",
       "google_geocode_query": "Highway 37, Dease Lake, BC, Canada",
-      "google_geocoded_address": "BC-37, British Columbia, Canada",
-      "google_place_id": "ChIJsZeKdDE_9lMRnBc4rrk6lS4",
+      "google_geocoded_address": "5 Commercial Drive, Dease Lake, BC V0C 1L0",
+      "google_place_id": null,
       "google_location_type": "GEOMETRIC_CENTER",
-      "google_partial_match": false,
+      "google_partial_match": true,
       "google_geocode_error": null,
       "google_geocoded_at": "2026-05-10T14:16:49.585352",
       "google_geocode_quality": "review",
       "google_geocode_quality_issues": [
-        "geocoded_address_missing_expected_city"
-      ],
-      "google_expected_city_distance_km": 189.1
+        "manual_review"
+      ]
     },
     {
       "dataset": "water_bacteriological",
@@ -60763,24 +60721,20 @@
       "source_notice_type": null,
       "source_start_date": null,
       "source_details_url": "https://www.healthspace.ca/Clients/NHA/NHA_Website.nsf/Water-Samples-FacilityHistory?OpenView&RestrictToCategory=CHUT-BGUQ4E&Count=30",
-      "latitude": 49.1413395,
-      "longitude": -121.9026592,
+      "latitude": 54.0580831,
+      "longitude": -128.5800778,
       "google_geocode_status": "OK",
       "google_geocode_query": "Km 1.2 South Hirsch Main, Kitimat, BC, Canada",
-      "google_geocoded_address": "East Chilliwack - Southside, Chilliwack, BC, Canada",
-      "google_place_id": "ChIJYwRng1NAhFQR2n_vE9mPeoE",
-      "google_location_type": "APPROXIMATE",
+      "google_geocoded_address": "Coastal GasLink Kitimat Meter Station, South Hirsch Mainline, Kitimat, BC",
+      "google_place_id": null,
+      "google_location_type": "GEOMETRIC_CENTER",
       "google_partial_match": true,
       "google_geocode_error": null,
       "google_geocoded_at": "2026-05-10T14:16:55.072583",
       "google_geocode_quality": "review",
       "google_geocode_quality_issues": [
-        "approximate_location",
-        "far_from_expected_city",
-        "geocoded_address_missing_expected_city",
-        "partial_match"
-      ],
-      "google_expected_city_distance_km": 717.4
+        "manual_review"
+      ]
     },
     {
       "dataset": "water_bacteriological",
@@ -60795,24 +60749,20 @@
       "source_notice_type": null,
       "source_start_date": null,
       "source_details_url": "https://www.healthspace.ca/Clients/NHA/NHA_Website.nsf/Water-Samples-FacilityHistory?OpenView&RestrictToCategory=CHUT-BWLUVR&Count=30",
-      "latitude": 49.1413395,
-      "longitude": -121.9026592,
+      "latitude": 54.0580831,
+      "longitude": -128.5800778,
       "google_geocode_status": "OK",
       "google_geocode_query": "Km 1.2 South Hirsch Main, Kitimat, BC, Canada",
-      "google_geocoded_address": "East Chilliwack - Southside, Chilliwack, BC, Canada",
-      "google_place_id": "ChIJYwRng1NAhFQR2n_vE9mPeoE",
-      "google_location_type": "APPROXIMATE",
+      "google_geocoded_address": "Coastal GasLink Kitimat Meter Station, South Hirsch Mainline, Kitimat, BC",
+      "google_place_id": null,
+      "google_location_type": "GEOMETRIC_CENTER",
       "google_partial_match": true,
       "google_geocode_error": null,
       "google_geocoded_at": "2026-05-10T14:16:55.072583",
       "google_geocode_quality": "review",
       "google_geocode_quality_issues": [
-        "approximate_location",
-        "far_from_expected_city",
-        "geocoded_address_missing_expected_city",
-        "partial_match"
-      ],
-      "google_expected_city_distance_km": 717.4
+        "manual_review"
+      ]
     },
     {
       "dataset": "water_bacteriological",
@@ -60827,24 +60777,20 @@
       "source_notice_type": null,
       "source_start_date": null,
       "source_details_url": "https://www.healthspace.ca/Clients/NHA/NHA_Website.nsf/Water-Samples-FacilityHistory?OpenView&RestrictToCategory=CHUT-BWLV4E&Count=30",
-      "latitude": 49.1413395,
-      "longitude": -121.9026592,
+      "latitude": 54.0580831,
+      "longitude": -128.5800778,
       "google_geocode_status": "OK",
       "google_geocode_query": "Km 1.2 South Hirsch Main, Kitimat, BC, Canada",
-      "google_geocoded_address": "East Chilliwack - Southside, Chilliwack, BC, Canada",
-      "google_place_id": "ChIJYwRng1NAhFQR2n_vE9mPeoE",
-      "google_location_type": "APPROXIMATE",
+      "google_geocoded_address": "Coastal GasLink Kitimat Meter Station, South Hirsch Mainline, Kitimat, BC",
+      "google_place_id": null,
+      "google_location_type": "GEOMETRIC_CENTER",
       "google_partial_match": true,
       "google_geocode_error": null,
       "google_geocoded_at": "2026-05-10T14:16:55.072583",
       "google_geocode_quality": "review",
       "google_geocode_quality_issues": [
-        "approximate_location",
-        "far_from_expected_city",
-        "geocoded_address_missing_expected_city",
-        "partial_match"
-      ],
-      "google_expected_city_distance_km": 717.4
+        "manual_review"
+      ]
     },
     {
       "dataset": "water_bacteriological",
@@ -60859,21 +60805,20 @@
       "source_notice_type": null,
       "source_start_date": null,
       "source_details_url": "https://www.healthspace.ca/Clients/NHA/NHA_Website.nsf/Water-Samples-FacilityHistory?OpenView&RestrictToCategory=CHUT-BJ3VLS&Count=30",
-      "latitude": 53.9777054,
-      "longitude": -128.6450924,
+      "latitude": 54.0580831,
+      "longitude": -128.5800778,
       "google_geocode_status": "OK",
       "google_geocode_query": "Km 1.2 South Hirsch Main, Kitimat, BC, Canada",
-      "google_geocoded_address": "Wathl Creek Rd, Kitimat-Stikine, BC V8C 9B2, Canada",
-      "google_place_id": "ChIJYwRng1NAhFQR2n_vE9mPeoE",
+      "google_geocoded_address": "Coastal GasLink Kitimat Meter Station, South Hirsch Mainline, Kitimat, BC",
+      "google_place_id": null,
       "google_location_type": "GEOMETRIC_CENTER",
       "google_partial_match": true,
       "google_geocode_error": null,
       "google_geocoded_at": "2026-05-10T14:16:55.072583",
       "google_geocode_quality": "review",
       "google_geocode_quality_issues": [
-        "partial_match"
-      ],
-      "google_expected_city_distance_km": 8.3
+        "manual_review"
+      ]
     },
     {
       "dataset": "water_bacteriological",
@@ -77454,23 +77399,18 @@
       "source_notice_type": null,
       "source_start_date": null,
       "source_details_url": "https://www.healthspace.ca/Clients/NHA/NHA_Website.nsf/Water-Samples-FacilityHistory?OpenView&RestrictToCategory=MVVE-4SPJQ2&Count=30",
-      "latitude": 54.1015293,
-      "longitude": -125.3076946,
+      "latitude": 53.0351271,
+      "longitude": -119.2316646,
       "google_geocode_status": "OK",
       "google_geocode_query": "18344 Highway 16 East, Valemount, V0E 2Z0, BC, Canada",
-      "google_geocoded_address": "BC-16, British Columbia, Canada",
-      "google_place_id": "Eh9CQy0xNiwgQnJpdGlzaCBDb2x1bWJpYSwgQ2FuYWRhIi4qLAoUChIJR6_iE4ojdlQRG7oKp0LKs5oSFAoSCak0iZ-ACoNTEbUoxrdG4UlT",
-      "google_location_type": "GEOMETRIC_CENTER",
-      "google_partial_match": true,
+      "google_geocoded_address": "18344 Hwy 16, Mount Robson, BC",
+      "google_place_id": null,
+      "google_location_type": "ROOFTOP",
+      "google_partial_match": false,
       "google_geocode_error": null,
       "google_geocoded_at": "2026-05-10T14:13:35.170181",
-      "google_geocode_quality": "review",
-      "google_geocode_quality_issues": [
-        "far_from_expected_city",
-        "geocoded_address_missing_expected_city",
-        "partial_match"
-      ],
-      "google_expected_city_distance_km": 424.0
+      "google_geocode_quality": "ok",
+      "google_geocode_quality_issues": []
     },
     {
       "dataset": "water_bacteriological",
@@ -77712,23 +77652,18 @@
       "source_notice_type": null,
       "source_start_date": null,
       "source_details_url": "https://www.healthspace.ca/Clients/NHA/NHA_Website.nsf/Water-Samples-FacilityHistory?OpenView&RestrictToCategory=IBUS-7P4PMW&Count=30",
-      "latitude": 54.1015293,
-      "longitude": -125.3076946,
+      "latitude": 53.0532533,
+      "longitude": -119.5977991,
       "google_geocode_status": "OK",
       "google_geocode_query": "12155 Highway 16 East, Valemount, V0E 2Z0, BC, Canada",
-      "google_geocoded_address": "BC-16, British Columbia, Canada",
-      "google_place_id": "ChIJR6_iE4ojdlQRG7oKp0LKs5o",
-      "google_location_type": "GEOMETRIC_CENTER",
-      "google_partial_match": true,
+      "google_geocoded_address": "12155 McBride Hwy 16 E, Dunster, BC",
+      "google_place_id": null,
+      "google_location_type": "ROOFTOP",
+      "google_partial_match": false,
       "google_geocode_error": null,
       "google_geocoded_at": "2026-05-10T14:12:40.484917",
-      "google_geocode_quality": "review",
-      "google_geocode_quality_issues": [
-        "far_from_expected_city",
-        "geocoded_address_missing_expected_city",
-        "partial_match"
-      ],
-      "google_expected_city_distance_km": 424.0
+      "google_geocode_quality": "ok",
+      "google_geocode_quality_issues": []
     },
     {
       "dataset": "water_bacteriological",
@@ -82118,21 +82053,20 @@
       "source_notice_type": null,
       "source_start_date": null,
       "source_details_url": "https://www.healthspace.ca/Clients/NHA/NHA_Website.nsf/Water-Samples-Chemical-FacilityHistory?OpenView&RestrictToCategory=2nd Avenue Pumphouse&Count=99",
-      "latitude": 54.0647744,
-      "longitude": -128.6032091,
+      "latitude": 58.4366236,
+      "longitude": -129.9959247,
       "google_geocode_status": "OK",
       "google_geocode_query": "2 Avenue, Dease Lake, BC, Canada",
-      "google_geocoded_address": "2 Dease Lake Hwy, Kitimat, BC V8C 2K6, Canada",
-      "google_place_id": "ChIJLWZXrLSEc1QRTu_fYlHP-Rc",
-      "google_location_type": "ROOFTOP",
-      "google_partial_match": false,
+      "google_geocoded_address": "2nd Ave, Dease Lake, BC",
+      "google_place_id": null,
+      "google_location_type": "GEOMETRIC_CENTER",
+      "google_partial_match": true,
       "google_geocode_error": null,
       "google_geocoded_at": "2026-05-10T14:13:41.823510",
       "google_geocode_quality": "review",
       "google_geocode_quality_issues": [
-        "far_from_expected_city"
-      ],
-      "google_expected_city_distance_km": 493.8
+        "manual_review"
+      ]
     },
     {
       "dataset": "water_chemical",
@@ -82262,21 +82196,20 @@
       "source_notice_type": null,
       "source_start_date": null,
       "source_details_url": "https://www.healthspace.ca/Clients/NHA/NHA_Website.nsf/Water-Samples-Chemical-FacilityHistory?OpenView&RestrictToCategory=Dease Lake Government Office (DW8)&Count=99",
-      "latitude": 56.7408261,
-      "longitude": -129.7886808,
+      "latitude": 58.4347217,
+      "longitude": -129.986118,
       "google_geocode_status": "OK",
       "google_geocode_query": "Highway 37, Dease Lake, BC, Canada",
-      "google_geocoded_address": "BC-37, British Columbia, Canada",
-      "google_place_id": "ChIJsZeKdDE_9lMRnBc4rrk6lS4",
-      "google_location_type": "GEOMETRIC_CENTER",
-      "google_partial_match": false,
+      "google_geocoded_address": "Block D, Highway 37, Dease Lake, BC V0C 1L0",
+      "google_place_id": null,
+      "google_location_type": "ROOFTOP",
+      "google_partial_match": true,
       "google_geocode_error": null,
       "google_geocoded_at": "2026-05-10T14:16:49.585352",
       "google_geocode_quality": "review",
       "google_geocode_quality_issues": [
-        "geocoded_address_missing_expected_city"
-      ],
-      "google_expected_city_distance_km": 189.1
+        "manual_review"
+      ]
     },
     {
       "dataset": "water_chemical",
@@ -82291,22 +82224,18 @@
       "source_notice_type": null,
       "source_start_date": null,
       "source_details_url": "https://www.healthspace.ca/Clients/NHA/NHA_Website.nsf/Water-Samples-Chemical-FacilityHistory?OpenView&RestrictToCategory=Dease Lake Highways Complex & Trailer Park Water System&Count=99",
-      "latitude": 56.7408261,
-      "longitude": -129.7886808,
+      "latitude": 58.4515508,
+      "longitude": -129.9885426,
       "google_geocode_status": "OK",
       "google_geocode_query": "Site 19, Lot 3134 Highway 37, Dease Lake, BC, Canada",
-      "google_geocoded_address": "BC-37, British Columbia, Canada",
-      "google_place_id": "ChIJsZeKdDE_9lMRnBc4rrk6lS4",
+      "google_geocoded_address": "District Lot 3134, Cassiar District, Highway 37, Dease Lake, BC",
+      "google_place_id": null,
       "google_location_type": "GEOMETRIC_CENTER",
-      "google_partial_match": true,
+      "google_partial_match": false,
       "google_geocode_error": null,
       "google_geocoded_at": "2026-05-10T14:17:32.350835",
-      "google_geocode_quality": "review",
-      "google_geocode_quality_issues": [
-        "geocoded_address_missing_expected_city",
-        "partial_match"
-      ],
-      "google_expected_city_distance_km": 189.1
+      "google_geocode_quality": "ok",
+      "google_geocode_quality_issues": []
     },
     {
       "dataset": "water_chemical",
@@ -82547,21 +82476,20 @@
       "source_notice_type": null,
       "source_start_date": null,
       "source_details_url": "https://www.healthspace.ca/Clients/NHA/NHA_Website.nsf/Water-Samples-Chemical-FacilityHistory?OpenView&RestrictToCategory=School District No. 87 Board Office (PGOB #1 DW1) Water System&Count=99",
-      "latitude": 56.7408261,
-      "longitude": -129.7886808,
+      "latitude": 58.4338875,
+      "longitude": -129.9874801,
       "google_geocode_status": "OK",
       "google_geocode_query": "Highway 37, Dease Lake, BC, Canada",
-      "google_geocoded_address": "BC-37, British Columbia, Canada",
-      "google_place_id": "ChIJsZeKdDE_9lMRnBc4rrk6lS4",
+      "google_geocoded_address": "5 Commercial Drive, Dease Lake, BC V0C 1L0",
+      "google_place_id": null,
       "google_location_type": "GEOMETRIC_CENTER",
-      "google_partial_match": false,
+      "google_partial_match": true,
       "google_geocode_error": null,
       "google_geocoded_at": "2026-05-10T14:16:49.585352",
       "google_geocode_quality": "review",
       "google_geocode_quality_issues": [
-        "geocoded_address_missing_expected_city"
-      ],
-      "google_expected_city_distance_km": 189.1
+        "manual_review"
+      ]
     },
     {
       "dataset": "water_chemical",
@@ -98493,23 +98421,18 @@
       "source_notice_type": null,
       "source_start_date": null,
       "source_details_url": "https://www.healthspace.ca/Clients/NHA/NHA_Website.nsf/Water-Samples-Chemical-FacilityHistory?OpenView&RestrictToCategory=Mount Robson Motor Village&Count=99",
-      "latitude": 54.1015293,
-      "longitude": -125.3076946,
+      "latitude": 53.0351271,
+      "longitude": -119.2316646,
       "google_geocode_status": "OK",
       "google_geocode_query": "18344 Highway 16 East, Valemount, V0E 2Z0, BC, Canada",
-      "google_geocoded_address": "BC-16, British Columbia, Canada",
-      "google_place_id": "Eh9CQy0xNiwgQnJpdGlzaCBDb2x1bWJpYSwgQ2FuYWRhIi4qLAoUChIJR6_iE4ojdlQRG7oKp0LKs5oSFAoSCak0iZ-ACoNTEbUoxrdG4UlT",
-      "google_location_type": "GEOMETRIC_CENTER",
-      "google_partial_match": true,
+      "google_geocoded_address": "18344 Hwy 16, Mount Robson, BC",
+      "google_place_id": null,
+      "google_location_type": "ROOFTOP",
+      "google_partial_match": false,
       "google_geocode_error": null,
       "google_geocoded_at": "2026-05-10T14:13:35.170181",
-      "google_geocode_quality": "review",
-      "google_geocode_quality_issues": [
-        "far_from_expected_city",
-        "geocoded_address_missing_expected_city",
-        "partial_match"
-      ],
-      "google_expected_city_distance_km": 424.0
+      "google_geocode_quality": "ok",
+      "google_geocode_quality_issues": []
     },
     {
       "dataset": "water_chemical",
@@ -98751,23 +98674,18 @@
       "source_notice_type": null,
       "source_start_date": null,
       "source_details_url": "https://www.healthspace.ca/Clients/NHA/NHA_Website.nsf/Water-Samples-Chemical-FacilityHistory?OpenView&RestrictToCategory=Terracana Ranch Resort Water System&Count=99",
-      "latitude": 54.1015293,
-      "longitude": -125.3076946,
+      "latitude": 53.0532533,
+      "longitude": -119.5977991,
       "google_geocode_status": "OK",
       "google_geocode_query": "12155 Highway 16 East, Valemount, V0E 2Z0, BC, Canada",
-      "google_geocoded_address": "BC-16, British Columbia, Canada",
-      "google_place_id": "ChIJR6_iE4ojdlQRG7oKp0LKs5o",
-      "google_location_type": "GEOMETRIC_CENTER",
-      "google_partial_match": true,
+      "google_geocoded_address": "12155 McBride Hwy 16 E, Dunster, BC",
+      "google_place_id": null,
+      "google_location_type": "ROOFTOP",
+      "google_partial_match": false,
       "google_geocode_error": null,
       "google_geocoded_at": "2026-05-10T14:12:40.484917",
-      "google_geocode_quality": "review",
-      "google_geocode_quality_issues": [
-        "far_from_expected_city",
-        "geocoded_address_missing_expected_city",
-        "partial_match"
-      ],
-      "google_expected_city_distance_km": 424.0
+      "google_geocode_quality": "ok",
+      "google_geocode_quality_issues": []
     },
     {
       "dataset": "water_chemical",

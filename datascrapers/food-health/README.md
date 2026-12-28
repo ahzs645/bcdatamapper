@@ -32,6 +32,16 @@ npm run food-health:geocode
 
 This uses OpenStreetMap Nominatim, skips restaurants that already have coordinates, and saves progress back to `datascrapers/food-health/output/restaurants.json`.
 
+## Correct a Location by Hand
+
+A geocoder given "Highway 37, Dease Lake" may answer with the middle of the whole highway. Add the right place to `output/geocoding/geocode_location_overrides.json`, with its source and `"quality": "review"` when it is only near the facility, then run:
+
+```bash
+python3 datascrapers/food-health/apply_geocode_overrides.py
+```
+
+This writes it to every file that places the facility, including the lookup and the merged notices PGMaps reads, and changes nothing when run again. Run it after any scrape or geocoding.
+
 ## Refresh Interior Health Water Advisories
 
 ```bash

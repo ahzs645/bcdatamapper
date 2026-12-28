@@ -3592,7 +3592,7 @@
     "steps_taken_to_remedy": "June 19, 2023 - Operator has been contacted via phone. The operator was made aware of the adverse sample results and was interviewed to determine potential causes of contamination. The operator asked to resample the next day. An email was provided to summarize the required actions and 1 set of sample requisition forms has been provided. Operator notified Dianna Vuu that they instead shock chlorinated the water system overnight. June 20, 2023 - A risk assessment was been conducted by Dianna Vuu in consultation with TL Allison Crowe. As a new accurate sample will not be available until one week after the shock chlorination, a BWN will be issued as a precaution. Operator has been provided another email outlining the new required corrective actions for the issued BWN. Operator has been provided another set of sample requisition forms. June 21, 2023 - Operator confirmed that the water users have been notified of the BWN. Signage has been posted. June 28, 2023 - Operator has confirmed that a sample was submitted on June 27, 2023 (one week ater the date of shock chlorination. June 30, 2023 - The first satisfactory sample set has been received. November 14, 2025 - Chat with operator (Melcor) on requirements to lifting the BWN.",
     "corrective_actions_remaining": "The boil water notice may be lifted once the above actions are completed and Northern Health has received 2 consecutive satisfactory samples that were collected at least 24 hours apart.",
     "start_date": "20-Jun-2023",
-    "google_partial_match": true,
+    "google_partial_match": false,
     "inspections": [
       {
         "document_type": "Routine Inspection",
@@ -3611,25 +3611,28 @@
     ],
     "google_geocode_query": "18344 Highway 16 East, Valemount, V0E 2Z0, BC, Canada",
     "facility_location": "18344 Highway 16 East, Valemount, V0E 2Z0",
-    "google_place_id": "Eh9CQy0xNiwgQnJpdGlzaCBDb2x1bWJpYSwgQ2FuYWRhIi4qLAoUChIJR6_iE4ojdlQRG7oKp0LKs5oSFAoSCak0iZ-ACoNTEbUoxrdG4UlT",
+    "google_place_id": null,
     "google_geocoded_at": "2026-05-10T14:13:35.170181",
     "details_fetched_at": "2026-05-08T20:45:40.907478",
     "facility_name": "Mount Robson Motor Village",
     "notice_details": {},
-    "google_geocode_quality_issues": [
-      "far_from_expected_city",
-      "geocoded_address_missing_expected_city",
-      "partial_match"
-    ],
-    "longitude": -125.3076946,
-    "google_geocode_quality": "review",
+    "google_geocode_quality_issues": [],
+    "longitude": -119.2316646,
+    "google_geocode_quality": "ok",
     "facility_type": "2-14 Connections",
-    "google_expected_city_distance_km": 424.0,
     "google_geocode_status": "OK",
-    "google_location_type": "GEOMETRIC_CENTER",
-    "latitude": 54.1015293,
+    "google_location_type": "ROOFTOP",
+    "latitude": 53.0351271,
     "current_hazard_rating": "High",
-    "google_geocoded_address": "BC-16, British Columbia, Canada"
+    "google_geocoded_address": "18344 Hwy 16, Mount Robson, BC",
+    "google_geocode_override": {
+      "applied": true,
+      "notes": "BC Address Geocoder match on the house number, beside the Mount Robson store and cafe; replaces the middle of Highway 16.",
+      "sources": [
+        "https://geocoder.api.gov.bc.ca/addresses.json?maxResults=1&addressString=18344+Highway+16%2C+Valemount%2C+BC",
+        "https://www.openstreetmap.org/way/127274563"
+      ]
+    }
   },
   {
     "notice_type": "Boil Water Notice",
