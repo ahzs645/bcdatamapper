@@ -10,6 +10,7 @@ import sqlite3
 import subprocess
 from collections import defaultdict
 from datetime import date, datetime
+from supplied import read_supplied, restored
 from scans import PAGES, read_scan
 from series import read_series
 from extracts import extract_archive
@@ -391,6 +392,7 @@ def downtown(db):
 
 
 def surveys(db):
+    supplied = read_supplied()
     source(
         db,
         "municipal",
@@ -406,7 +408,12 @@ def surveys(db):
         source(db, "survey-" + str(sid), DOWNLOAD + str(sid), prop["NAME"])
         status = "review"
         detail = ""
-        if sid in (927, 111):
+        if sid in supplied:
+            study = restored(p, supplied[sid])
+            add_study(db, study, "BC")
+            status = "turns"
+            detail = study[-1][0]
+        elif sid in (927, 111):
             short_counts(db, p, sid)
             status = "short count"
         else:

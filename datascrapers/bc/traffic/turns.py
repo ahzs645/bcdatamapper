@@ -169,7 +169,7 @@ class ModernSheet:
         return self.rows[i]
 
 
-def workbook(point, *, saturday=False):
+def workbook(point, *, saturday=False, supplied=None):
     p = point["properties"]
     sid = p["SURVEY_ID"]
     with ZipFile(CACHE / f"{sid}.zip") as z:
@@ -180,7 +180,7 @@ def workbook(point, *, saturday=False):
         ]
         if len(files) != 1:
             raise ValueError("no single survey workbook")
-        data = z.read(files[0])
+        data = z.read(files[0]) if supplied is None else supplied
     if data.startswith(b"%PDF"):
         raise ValueError("PDF report")
     if data.startswith(b"PK"):

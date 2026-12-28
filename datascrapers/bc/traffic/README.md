@@ -24,11 +24,17 @@ The builder writes a plain `cache/traffic.sqlite` and a deterministic `output/tr
 
 ## Survey coverage
 
-Of the 98 local Ministry archives, 81 provided turning movements and two provided short counts. The 15 encrypted workbooks remain in the index with their source URLs and an entry in `import_notes`. The accompanying metadata gives no reason for encryption. Use the Ministry survey number from the archive metadata to request an accessible copy.
+All 98 local Ministry archives are represented by counts. Of these, 96 have turning movements and two have short counts. Fifteen publicly linked workbooks are encrypted. Their counts come from separately supplied readable copies, identified in `survey_imports.detail` and `import_notes`.
 
-There are 78 local surveys with vehicle classes, including short count 111. Four local workbooks list 104 bicycle movements separately from the combined motor vehicles. Use `survey_index.has_bicycle_turns` to find them. The `bicycle_turns` table uses the same time, approach and movement columns as `turns`. Survey IDs 90 and 91 also have distinct Saturday windows with a `-sat` suffix.
+There are 93 local surveys with vehicle classes, including short count 111. Four local workbooks list 104 bicycle movements separately from the combined motor vehicles. Use `survey_index.has_bicycle_turns` to find them. The `bicycle_turns` table uses the same time, approach and movement columns as `turns`. Survey IDs 90 and 91 also have distinct Saturday windows with a `-sat` suffix.
 
 Use `pedestrian_crossings` for walking. The approach identifies the leg being crossed. North means crossing the north leg in either direction. An all-zero spreadsheet template alone does not establish that someone counted pedestrians. The importer keeps zero periods inside an observed survey and positive pedestrian observations even when there were no motor movements. The 2008 City PDFs use the aligned N, S, E and W columns. Each page must match its printed pedestrian totals before ambiguous time slots are excluded.
+
+### Reproducing the fifteen supplied surveys
+
+The normal build uses `supplied_counts.csv`. It has one row per quarter-hour, vehicle turns in north, south, east and west approach order, and counts by crossing leg. The middle class is RVs in 2003 and light trucks, buses and RVs in 2004. Keep that grouping intact. To regenerate this extract after downloading the public archives, run `python supplied.py /path/to/pg-15-decrypted-workbooks.zip` before `python build.py`. Keep the input ZIP outside version control.
+
+The reader checks the original filenames, dates, each turn by vehicle class, pedestrian intervals and printed totals. It keeps only measurements, dates and survey identifiers. Surveys 50 and 69 have a blank north total in the PED footer. The 32 intervals and the TOTAL sheet agree on all four legs. Surveys 73 and 78 have blank pedestrian inputs and zero-valued formulas, so they contribute vehicles only. The 15 files supply 174,121 vehicle movements, 976 crossings and 120 observed hours.
 
 ## B.C. coverage
 
@@ -41,7 +47,7 @@ The downloader reads all 1,785 indexed survey archives. Join `survey_imports.sur
 - `crash_modes` holds the ICBC pedestrian, cyclist, motorcycle and car series independently of `safety`. A crash can occur in more than one series. Never sum the series together.
 - `downtown_pedestrians` uses the paired arrows transcribed in `downtown.csv` from the City's 2007 report, figures 6.7 and 6.8. Each number belongs to the axis parallel to the named street. The legend distinguishes February field counts from City counts collected at various times. Exact dates and individual crossing legs are unavailable.
 - `scan_tokens` preserves numeric OCR candidates from six image-only reports. Each token has a Tesseract confidence score and a bounding box on the rotated page at the stored pixel dimensions. This partial transcription includes other numbers such as dates. Check the original before interpreting any digit as traffic. No OCR values enter map totals. Different OCR versions can give different results.
-- `survey_imports` also identifies encrypted workbooks, the metadata-only archive (1218) and the empty workbook (636). These contribute no observations. Source IDs here are map feature IDs, which can differ from printed survey numbers.
+- `survey_imports` also identifies 26 remaining encrypted workbooks outside Prince George, the metadata-only archive (1218) and the empty workbook (636). These contribute no observations. Source IDs here are map feature IDs, which can differ from printed survey numbers.
 
 ## Checks
 

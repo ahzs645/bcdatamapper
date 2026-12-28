@@ -25,7 +25,7 @@ class TrafficSnapshot(unittest.TestCase):
             self.scalar(
                 "SELECT count(*) FROM survey_index JOIN survey_imports ON survey=feature_id WHERE local=1 AND has_turns"
             ),
-            81,
+            96,
         )
         self.assertEqual(self.scalar("SELECT count(*) FROM historical_counts"), 3229)
 
@@ -55,13 +55,13 @@ class TrafficSnapshot(unittest.TestCase):
             self.scalar(
                 "SELECT count(*) FROM survey_index JOIN survey_imports ON survey=feature_id WHERE local=1 AND has_classes"
             ),
-            78,
+            93,
         )
         self.assertEqual(
             self.scalar(
                 "SELECT count(*) FROM survey_imports WHERE local=1 AND status='encrypted'"
             ),
-            15,
+            0,
         )
         self.assertEqual(
             self.scalar("""SELECT vehicles FROM vehicle_classes
@@ -119,6 +119,50 @@ class TrafficSnapshot(unittest.TestCase):
                 "SELECT count(*) FROM vehicle_classes WHERE category='Bicycles'"
             ),
             0,
+        )
+
+    def test_supplied_surveys(self):
+        records = self.db.execute("""
+            WITH volumes AS (
+              SELECT study,count(distinct minute) AS periods,sum(turn_left+through+turn_right) AS vehicles
+              FROM turns GROUP BY study
+            ), crossings AS (
+              SELECT study,sum(pedestrians) AS pedestrians FROM pedestrian_crossings GROUP BY study
+            )
+            SELECT CAST(survey AS INTEGER),periods,vehicles,pedestrians
+            FROM survey_imports JOIN volumes ON survey=volumes.study
+            LEFT JOIN crossings USING(study)
+            WHERE detail LIKE 'Counts from a supplied readable copy%' AND local=1
+            ORDER BY CAST(survey AS INTEGER)""").fetchall()
+        self.assertEqual(
+            records,
+            [
+                (48, 32, 7885, 11),
+                (49, 32, 5312, 2),
+                (50, 32, 9629, 14),
+                (53, 32, 19774, 43),
+                (62, 32, 7171, 24),
+                (65, 32, 9510, 245),
+                (66, 32, 21756, 143),
+                (67, 32, 15563, 124),
+                (68, 32, 20731, 198),
+                (69, 32, 16499, 151),
+                (70, 32, 11415, 1),
+                (72, 32, 9383, 15),
+                (73, 32, 8831, None),
+                (75, 32, 4637, 5),
+                (78, 32, 6025, None),
+            ],
+        )
+        self.assertEqual(
+            self.scalar(
+                "SELECT count(*) FROM survey_imports WHERE local AND status IN ('turns','short count')"
+            ),
+            98,
+        )
+        self.assertEqual(
+            self.scalar("SELECT count(*) FROM survey_imports WHERE status='encrypted'"),
+            26,
         )
 
     def test_walk(self):
