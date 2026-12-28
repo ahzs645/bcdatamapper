@@ -4,6 +4,7 @@ import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { gzipSync } from 'node:zlib'
 import { simplifyPolygonTopology, TOPOLOGY_PROFILES } from '../../lib/mapshaper-topology.mjs'
+import { parseCsv } from '../../lib/csv.mjs'
 
 const SOURCE_URL = 'https://www.env.gov.bc.ca/soe/indicators/air/aqbylaw_viz/data/bylaws.csv'
 const INDICATOR_URL = 'https://www.env.gov.bc.ca/soe/indicators/air/air-quality-bylaws.html'
@@ -48,38 +49,6 @@ const BYLAWS = [
   { key: 'open_burning', column: 'Open Burning', label: 'Open burning' },
   { key: 'solid_fuel', column: 'Solid Fuel Burning Appliances', label: 'Solid fuel appliance' },
 ]
-
-function parseCsv(text) {
-  const records = []
-  let record = []
-  let field = ''
-  let quoted = false
-  for (let index = 0; index < text.length; index += 1) {
-    const character = text[index]
-    if (quoted) {
-      if (character === '"' && text[index + 1] === '"') {
-        field += '"'
-        index += 1
-      } else if (character === '"') quoted = false
-      else field += character
-    } else if (character === '"') quoted = true
-    else if (character === ',') {
-      record.push(field)
-      field = ''
-    } else if (character === '\n') {
-      record.push(field.replace(/\r$/, ''))
-      if (record.some(Boolean)) records.push(record)
-      record = []
-      field = ''
-    } else field += character
-  }
-  if (field || record.length) {
-    record.push(field.replace(/\r$/, ''))
-    if (record.some(Boolean)) records.push(record)
-  }
-  const [headers, ...rows] = records
-  return rows.map((values) => Object.fromEntries(headers.map((header, index) => [header, values[index] ?? ''])))
-}
 
 function coverageBand(percent) {
   if (percent === 0) return '0%'

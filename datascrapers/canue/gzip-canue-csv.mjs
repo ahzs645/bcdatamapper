@@ -3,6 +3,7 @@ import { mkdir, readFile, readdir, stat, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 import { createGzip } from 'node:zlib'
 import { pipeline } from 'node:stream/promises'
+import { prettyBytes } from '../lib/run.mjs'
 
 const DEFAULT_INPUT = 'public/data/canue/bc/annual'
 const DEFAULT_OUTPUT = 'public/data/canue/bc/annual-gzip'
@@ -29,12 +30,6 @@ function parseArgs(argv) {
     }
   }
   return parsed
-}
-
-function prettyBytes(bytes) {
-  if (bytes >= 1024 * 1024) return `${(bytes / 1024 / 1024).toFixed(2)} MB`
-  if (bytes >= 1024) return `${(bytes / 1024).toFixed(1)} KB`
-  return `${bytes} B`
 }
 
 async function gzipFile(fileName) {

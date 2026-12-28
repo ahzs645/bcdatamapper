@@ -12,6 +12,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { chromium } from 'playwright';
+import { sleep } from '../../../lib/run.mjs';
 
 const APP_URL = 'https://alexihu.shinyapps.io/ClimateVulnerability/';
 const TABS = [
@@ -27,8 +28,6 @@ const INDICATORS = {
   pop_indicator: 'Population-Weighted Climate Vulnerability',
   dis_indicator: 'Vulnerability Perception Discrepancy',
 };
-
-const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 async function main() {
   const out = process.argv[2];

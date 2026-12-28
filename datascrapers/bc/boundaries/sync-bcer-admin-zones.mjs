@@ -7,6 +7,7 @@ import {
   simplifyPolygonTopology,
   TOPOLOGY_PROFILES,
 } from '../../lib/mapshaper-topology.mjs'
+import { countPositions } from '../../lib/geometry.mjs'
 
 const ITEM_URL = 'https://data-bc-er.opendata.arcgis.com/datasets/032cac78a0264d23b7461ba2f8e1a8d7_1'
 const SOURCE_URL = 'https://geoweb-ags.bc-er.ca/arcgis/rest/services/ADMIN/ADMINISTRATIVE_ZONES_PY/MapServer/1/query'
@@ -29,20 +30,6 @@ function parseTolerance() {
     throw new Error(`Invalid BCER admin-zone simplification tolerance in metres: ${raw}`)
   }
   return parsed
-}
-
-function countPositions(geometry) {
-  if (!geometry) return 0
-  if (geometry.type === 'Polygon') {
-    return geometry.coordinates.reduce((sum, ring) => sum + ring.length, 0)
-  }
-  if (geometry.type === 'MultiPolygon') {
-    return geometry.coordinates.reduce(
-      (sum, polygon) => sum + polygon.reduce((inner, ring) => inner + ring.length, 0),
-      0,
-    )
-  }
-  return 0
 }
 
 function zoneCode(name) {

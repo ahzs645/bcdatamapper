@@ -1,11 +1,11 @@
 #!/usr/bin/env node
 /* global console, process */
 
-import { createHash } from 'node:crypto'
 import fs from 'node:fs/promises'
 import path from 'node:path'
 import { gunzipSync } from 'node:zlib'
 import { fileURLToPath } from 'node:url'
+import { sha256 } from '../../lib/checksum.mjs'
 
 const SCRIPT_DIR = path.dirname(fileURLToPath(import.meta.url))
 const OUTPUT_DIR = path.join(SCRIPT_DIR, 'output')
@@ -13,10 +13,6 @@ const MANIFEST_PATH = path.join(OUTPUT_DIR, 'manifest.json')
 
 function assert(condition, message) {
   if (!condition) throw new Error(message)
-}
-
-function sha256(buffer) {
-  return createHash('sha256').update(buffer).digest('hex')
 }
 
 function validateFeature(feature, datasetId, ids) {

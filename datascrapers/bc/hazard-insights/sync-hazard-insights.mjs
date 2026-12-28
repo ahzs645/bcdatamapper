@@ -1,10 +1,10 @@
 #!/usr/bin/env node
 
-import { createHash } from 'node:crypto'
 import { gzipSync } from 'node:zlib'
 import { mkdir, readFile, readdir, rename, rm, stat, writeFile } from 'node:fs/promises'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { sha256 } from '../../lib/checksum.mjs'
 
 const SCRIPT_DIR = dirname(fileURLToPath(import.meta.url))
 const INVENTORY_PATH = join(SCRIPT_DIR, 'sources.json')
@@ -129,10 +129,6 @@ async function writeJsonAtomic(path, payload) {
   const partialPath = `${path}.part`
   await writeFile(partialPath, `${JSON.stringify(payload, null, 2)}\n`)
   await rename(partialPath, path)
-}
-
-function sha256(buffer) {
-  return createHash('sha256').update(buffer).digest('hex')
 }
 
 function selectSources(inventory, args) {

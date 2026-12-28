@@ -1,10 +1,10 @@
-import { createHash } from 'node:crypto'
 import { existsSync, mkdirSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { gzipSync } from 'node:zlib'
 import { union } from '@turf/turf'
 import { chromium } from 'playwright'
+import { sha256 } from '../../lib/checksum.mjs'
 
 const SCRIPT_DIR = dirname(fileURLToPath(import.meta.url))
 const CACHE_ROOT = join(SCRIPT_DIR, 'cache')
@@ -14,10 +14,6 @@ const REGION_OUTPUT_PATH = join(CACHE_ROOT, 'dashboard_mcfd_regions.geojson')
 const INDEX_OUTPUT_PATH = join(CACHE_ROOT, 'dashboard_mcfd_boundary_index.json')
 const DASHBOARD_URL = 'https://dashboard.earlylearning.ubc.ca/'
 const DASHBOARD_STATE_URL = `${DASHBOARD_URL}?_inputs_&boundarySelector=%22LSA%22&regionSelector=%22LSA_2528%22&caseSelector=%22LSA_2528_9%22&scalesScaleSelector=%22overall%22&introjs-dontShowAgain=true`
-
-function sha256(payload) {
-  return createHash('sha256').update(payload).digest('hex')
-}
 
 function gzipDeterministic(payload) {
   return gzipSync(payload, { level: 9, mtime: 0 })

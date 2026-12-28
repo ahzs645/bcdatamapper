@@ -9,12 +9,12 @@
 // Tiles are cached under datascrapers/climate/climatedata-ca/cache/ (ignored); the first run
 // downloads about 110 MB. Output is committed: small JSON tables, no geometry.
 
-import { createHash } from 'node:crypto'
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { gunzipSync, gzipSync } from 'node:zlib'
 import { clipToBox, ringArea } from './geometry.mjs'
+import { sha256 } from '../../../lib/checksum.mjs'
 
 const HERE = dirname(fileURLToPath(import.meta.url))
 const REPO = join(HERE, '../../../..')
@@ -38,7 +38,6 @@ const BOUNDARIES = [
   },
 ]
 
-const sha256 = (bytes) => createHash('sha256').update(bytes).digest('hex')
 const gunzipMaybe = (bytes) => (bytes[0] === 0x1f && bytes[1] === 0x8b ? gunzipSync(bytes) : bytes)
 
 async function cachedBytes(url, path, expectSha) {

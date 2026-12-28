@@ -77,3 +77,13 @@ A scraper that reads an ArcGIS layer uses `readArcgisLayer()` from `arcgis-layer
   refused and the old file stays; after checking the source, run the scraper again with `--allow-drop`.
 
 `npm run test:arcgis-layer` runs the tests without the network.
+
+# Helpers for scrapers
+
+Import these rather than writing them again (`npm run test:helpers`):
+
+- `csv.mjs`: `parseCsv` (objects by header), `csvRows` (rows of fields), `splitCsvLine` (one line of a file too large
+  to hold whole).
+- `checksum.mjs`: `sha256` of bytes or text, `sha256File` of a file read in pieces.
+- `run.mjs`: `sleep`, `runPool` (a limit on how many run at once), `prettyBytes`.
+- `geometry.mjs`: `countPositions` of a polygon or multipolygon.

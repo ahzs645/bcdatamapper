@@ -1,10 +1,9 @@
 #!/usr/bin/env node
 
-import { createHash } from 'node:crypto'
-import { createReadStream } from 'node:fs'
 import { readdir, readFile, stat } from 'node:fs/promises'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { sha256File } from '../../lib/checksum.mjs'
 
 const SCRIPT_DIR = dirname(fileURLToPath(import.meta.url))
 let cacheDir = join(SCRIPT_DIR, 'cache')
@@ -18,12 +17,6 @@ for (let index = 2; index < process.argv.length; index += 1) {
     console.log('Usage: node validate-hazard-insights-cache.mjs [--cache-dir path] [--source slug]')
     process.exit(0)
   } else throw new Error(`Unknown argument: ${value}`)
-}
-
-async function sha256(path) {
-  const hash = createHash('sha256')
-  for await (const chunk of createReadStream(path)) hash.update(chunk)
-  return hash.digest('hex')
 }
 
 const directories = requested.length
@@ -53,7 +46,7 @@ for (const slug of directories) {
     const path = join(sourceDir, shard.file)
     const info = await stat(path)
     if (info.size !== shard.bytes) throw new Error(`${slug}: size mismatch for ${shard.file}`)
-    const digest = await sha256(path)
+    const digest = await sha256File(path)
     if (digest !== shard.sha256) throw new Error(`${slug}: SHA-256 mismatch for ${shard.file}`)
     featureCount += shard.featureCount
     compressedBytes += shard.bytes

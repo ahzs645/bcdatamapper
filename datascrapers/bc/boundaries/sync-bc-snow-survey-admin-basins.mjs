@@ -8,6 +8,7 @@ import {
   simplifyPolygonTopology,
   TOPOLOGY_PROFILES,
 } from '../../lib/mapshaper-topology.mjs'
+import { countPositions } from '../../lib/geometry.mjs'
 
 const LAYER = 'WHSE_WATER_MANAGEMENT.SSL_SNOW_SURVEY_BASIN_AREA_SP'
 const SOURCE_URL = `https://openmaps.gov.bc.ca/geo/pub/${LAYER}/ows`
@@ -42,19 +43,6 @@ function slugify(value) {
     .replace(/&/g, ' and ')
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-+|-+$/g, '')
-}
-
-function countPositions(geometry) {
-  if (geometry?.type === 'Polygon') {
-    return geometry.coordinates.reduce((sum, ring) => sum + ring.length, 0)
-  }
-  if (geometry?.type === 'MultiPolygon') {
-    return geometry.coordinates.reduce(
-      (sum, polygon) => sum + polygon.reduce((inner, ring) => inner + ring.length, 0),
-      0,
-    )
-  }
-  return 0
 }
 
 function normalizeFeature(feature) {

@@ -1,11 +1,12 @@
 #!/usr/bin/env node
-/* global Buffer, URLSearchParams, console, fetch, process, setTimeout */
+/* global Buffer, URLSearchParams, console, fetch, process */
 
-import { createHash } from 'node:crypto'
 import fs from 'node:fs/promises'
 import path from 'node:path'
 import { gzipSync, gunzipSync } from 'node:zlib'
 import { fileURLToPath } from 'node:url'
+import { sha256 } from '../../lib/checksum.mjs'
+import { sleep } from '../../lib/run.mjs'
 
 const STATCAN_CSD_2025 =
   'https://geo.statcan.gc.ca/geo_wa/rest/services/2025/lcsd000a25s_e/MapServer/0'
@@ -55,14 +56,6 @@ const skipCsd = process.argv.includes('--skip-csd')
 const skipCd = process.argv.includes('--skip-cd')
 const skipIndigenous = process.argv.includes('--skip-indigenous')
 const skipProvincial = process.argv.includes('--skip-provincial')
-
-function sleep(milliseconds) {
-  return new Promise((resolve) => setTimeout(resolve, milliseconds))
-}
-
-function sha256(buffer) {
-  return createHash('sha256').update(buffer).digest('hex')
-}
 
 function decodeHtml(value) {
   return value

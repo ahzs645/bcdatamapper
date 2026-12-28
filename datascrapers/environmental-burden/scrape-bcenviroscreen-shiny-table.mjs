@@ -4,12 +4,11 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
+import { sleep } from '../lib/run.mjs';
 
 const APP_URL = 'https://planetaryhealth.shinyapps.io/BC_Enviro_Screen/';
 const SCRIPT_DIR = path.dirname(fileURLToPath(import.meta.url));
 const OUT_DIR = path.join(SCRIPT_DIR, 'output/bc-enviro-screen/official-shiny-table');
-
-const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 function csvEscape(value) {
   if (value === null || value === undefined) return '';

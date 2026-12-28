@@ -2,6 +2,7 @@ import { mkdir, readFile, stat, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { PNG } from 'pngjs'
+import { prettyBytes, runPool, sleep } from '../../lib/run.mjs'
 
 const SCRIPT_DIR = path.dirname(fileURLToPath(import.meta.url))
 const OUTPUT_DIR = path.join(SCRIPT_DIR, 'output')
@@ -78,10 +79,6 @@ async function exists(filePath) {
 
 async function readJson(filePath) {
   return JSON.parse(await readFile(filePath, 'utf8'))
-}
-
-function sleep(ms) {
-  return new Promise((resolve) => setTimeout(resolve, ms))
 }
 
 function lonToTileX(lon, zoom) {
@@ -191,18 +188,6 @@ async function fetchTileBytes(url, args) {
   throw lastError
 }
 
-async function runPool(items, concurrency, worker) {
-  let index = 0
-  const workers = Array.from({ length: concurrency }, async () => {
-    while (index < items.length) {
-      const currentIndex = index
-      index += 1
-      await worker(items[currentIndex], currentIndex)
-    }
-  })
-  await Promise.all(workers)
-}
-
 async function downloadLayer(layer, tiles, byZoom, sourceManifest, args) {
   await mkdir(path.join(TILE_DIR, layer.layerId), { recursive: true })
 
@@ -298,12 +283,6 @@ function selectLayers(sourceManifest, layerIds) {
     if (!layer) throw new Error(`Unknown Rogers layer "${id}". Run network:rogers:probe and check output/manifest.json.`)
     return layer
   })
-}
-
-function prettyBytes(bytes) {
-  if (bytes >= 1024 * 1024) return `${(bytes / 1024 / 1024).toFixed(2)} MB`
-  if (bytes >= 1024) return `${(bytes / 1024).toFixed(1)} KB`
-  return `${bytes} B`
 }
 
 async function main() {

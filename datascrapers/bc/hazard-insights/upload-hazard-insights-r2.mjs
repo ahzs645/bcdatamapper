@@ -1,11 +1,10 @@
 #!/usr/bin/env node
 
 import { spawnSync } from 'node:child_process'
-import { createHash } from 'node:crypto'
-import { createReadStream } from 'node:fs'
 import { access, readFile, stat } from 'node:fs/promises'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { sha256File } from '../../lib/checksum.mjs'
 
 const SCRIPT_DIR = dirname(fileURLToPath(import.meta.url))
 const INVENTORY_PATH = join(SCRIPT_DIR, 'sources.json')
@@ -71,12 +70,6 @@ function runAws(argumentsList, dryRun) {
   if (result.status !== 0) throw new Error(`aws exited with status ${result.status}`)
 }
 
-async function sha256(path) {
-  const hash = createHash('sha256')
-  for await (const chunk of createReadStream(path)) hash.update(chunk)
-  return hash.digest('hex')
-}
-
 const args = parseArgs(process.argv.slice(2))
 if (args.help) {
   printHelp()
@@ -113,7 +106,7 @@ for (const source of sources) {
   for (const shard of manifest.shards) {
     const path = join(sourceDir, shard.file)
     const info = await stat(path)
-    if (info.size !== shard.bytes || await sha256(path) !== shard.sha256) {
+    if (info.size !== shard.bytes || await sha256File(path) !== shard.sha256) {
       throw new Error(`${source.slug}: local shard failed validation: ${shard.file}`)
     }
   }

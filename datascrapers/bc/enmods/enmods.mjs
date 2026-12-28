@@ -1,3 +1,5 @@
+import { csvRows } from '../../lib/csv.mjs'
+
 /**
  * Pure build steps for the EnMoDS sampling-location snapshot.
  *
@@ -11,45 +13,7 @@
 
 /** RFC 4180 CSV: quoted fields may hold commas, quotes ("") and newlines. */
 export function parseCsv(text) {
-  const rows = []
-  let row = []
-  let field = ''
-  let quoted = false
-  let i = text.charCodeAt(0) === 0xfeff ? 1 : 0
-  for (; i < text.length; i++) {
-    const ch = text[i]
-    if (quoted) {
-      if (ch === '"') {
-        if (text[i + 1] === '"') {
-          field += '"'
-          i++
-        } else {
-          quoted = false
-        }
-      } else {
-        field += ch
-      }
-    } else if (ch === '"') {
-      quoted = true
-    } else if (ch === ',') {
-      row.push(field)
-      field = ''
-    } else if (ch === '\n' || ch === '\r') {
-      if (ch === '\r' && text[i + 1] === '\n') i++
-      row.push(field)
-      rows.push(row)
-      row = []
-      field = ''
-    } else {
-      field += ch
-    }
-  }
-  if (quoted) throw new Error('CSV ends inside a quoted field')
-  if (field !== '' || row.length) {
-    row.push(field)
-    rows.push(row)
-  }
-  const [header, ...body] = rows.filter((r) => !(r.length === 1 && r[0] === ''))
+  const [header, ...body] = csvRows(text, { strict: true })
   if (!header) return []
   return body.map((values, index) => {
     if (values.length !== header.length) {
