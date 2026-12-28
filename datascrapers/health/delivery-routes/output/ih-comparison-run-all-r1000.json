@@ -1,0 +1,1202 @@
+{
+  "summary": {
+    "route_1": {
+      "compared": 28,
+      "missing": 0,
+      "median_abs_difference_pct": 1.1,
+      "within_2_pct": 16,
+      "within_10_pct": 26
+    },
+    "route_2": {
+      "compared": 28,
+      "missing": 0,
+      "median_abs_difference_pct": 6.6,
+      "within_2_pct": 9,
+      "within_10_pct": 16
+    },
+    "route_3": {
+      "compared": 28,
+      "missing": 0,
+      "median_abs_difference_pct": 16.3,
+      "within_2_pct": 6,
+      "within_10_pct": 8
+    },
+    "critical_points": {
+      "ih_points": 56,
+      "matched": 56,
+      "within_5_km": 5,
+      "within_25_km": 9,
+      "median_km": 51.6
+    },
+    "critical_points_by_road": {
+      "compared": 56,
+      "ih_point_on_our_route": 30,
+      "same_road": 16,
+      "along_route_gap_median_km": 59.0,
+      "along_route_within_10_km": 5,
+      "ours_extra_at_ih_vs_our_max_median": 0.61,
+      "ih_point_at_least_90pct_as_bad": 9,
+      "extra_km_ih_vs_ours_median_abs": 27.5
+    }
+  },
+  "routes": [
+    {
+      "od_route": "Kelowna Warehouse (KWH) - Kootenay Boundary Regional Hospital",
+      "rank": 2,
+      "ih_km": 396.4,
+      "ours_km": 400.8,
+      "difference_pct": 1.1
+    },
+    {
+      "od_route": "Kelowna Warehouse (KWH) - Kootenay Lake Hospital",
+      "rank": 2,
+      "ih_km": 372.3,
+      "ours_km": 389.7,
+      "difference_pct": 4.7
+    },
+    {
+      "od_route": "Royal Inland Hospital - Kootenay Boundary Regional Hospital",
+      "rank": 2,
+      "ih_km": 491.9,
+      "ours_km": 474.5,
+      "difference_pct": -3.5
+    },
+    {
+      "od_route": "Royal Inland Hospital - Elk Valley Hospital",
+      "rank": 2,
+      "ih_km": 889.6,
+      "ours_km": 731.1,
+      "difference_pct": -17.8
+    },
+    {
+      "od_route": "Kelowna Warehouse (KWH) - East Kootenay Regional Hospital",
+      "rank": 2,
+      "ih_km": 579.8,
+      "ours_km": 582.0,
+      "difference_pct": 0.4
+    },
+    {
+      "od_route": "Kelowna Warehouse (KWH) - Penticton Regional Hospital",
+      "rank": 2,
+      "ih_km": 227.3,
+      "ours_km": 104.6,
+      "difference_pct": -54.0
+    },
+    {
+      "od_route": "Kelowna General Hospital - Penticton Regional Hospital",
+      "rank": 2,
+      "ih_km": 227.6,
+      "ours_km": 104.4,
+      "difference_pct": -54.1
+    },
+    {
+      "od_route": "Kelowna Warehouse (KWH) - Kelowna General Hospital",
+      "rank": 2,
+      "ih_km": 11.7,
+      "ours_km": 13.5,
+      "difference_pct": 15.5
+    },
+    {
+      "od_route": "Kelowna Warehouse (KWH) - Ashcroft Community Health Centre",
+      "rank": 2,
+      "ih_km": 249.4,
+      "ours_km": 247.9,
+      "difference_pct": -0.6
+    },
+    {
+      "od_route": "Kelowna Warehouse (KWH) - Logan Lake Health Centre",
+      "rank": 2,
+      "ih_km": 214.1,
+      "ours_km": 213.6,
+      "difference_pct": -0.2
+    },
+    {
+      "od_route": "Royal Inland Hospital - Creston Valley Hospital & Health Centre",
+      "rank": 2,
+      "ih_km": 556.0,
+      "ours_km": 703.6,
+      "difference_pct": 26.5
+    },
+    {
+      "od_route": "Kelowna Warehouse (KWH) - Shuswap Lake General Hospital",
+      "rank": 2,
+      "ih_km": 106.4,
+      "ours_km": 127.0,
+      "difference_pct": 19.3
+    },
+    {
+      "od_route": "Kelowna Warehouse (KWH) - Vernon Urgent and Primary Care Centre (UPCC)",
+      "rank": 2,
+      "ih_km": 47.6,
+      "ours_km": 91.0,
+      "difference_pct": 91.3
+    },
+    {
+      "od_route": "Kelowna Warehouse (KWH) - Vernon Jubilee Hospital",
+      "rank": 2,
+      "ih_km": 47.0,
+      "ours_km": 91.5,
+      "difference_pct": 94.7
+    },
+    {
+      "od_route": "Kelowna Warehouse (KWH) - Lytton Primary Care Clinic",
+      "rank": 2,
+      "ih_km": 374.0,
+      "ours_km": 372.9,
+      "difference_pct": -0.3
+    },
+    {
+      "od_route": "Royal Inland Hospital - Kootenay Lake Hospital",
+      "rank": 2,
+      "ih_km": 464.5,
+      "ours_km": 463.4,
+      "difference_pct": -0.2
+    },
+    {
+      "od_route": "Kelowna Warehouse (KWH) - Royal Inland Hospital",
+      "rank": 2,
+      "ih_km": 199.9,
+      "ours_km": 170.0,
+      "difference_pct": -15.0
+    },
+    {
+      "od_route": "Kelowna Warehouse (KWH) - Barriere Health Centre",
+      "rank": 2,
+      "ih_km": 261.0,
+      "ours_km": 213.0,
+      "difference_pct": -18.4
+    },
+    {
+      "od_route": "Royal Inland Hospital - Vernon Jubilee Hospital",
+      "rank": 2,
+      "ih_km": 157.9,
+      "ours_km": 128.5,
+      "difference_pct": -18.6
+    },
+    {
+      "od_route": "Kelowna Warehouse (KWH) - 100 Mile District General Hospital",
+      "rank": 2,
+      "ih_km": 361.7,
+      "ours_km": 337.5,
+      "difference_pct": -6.7
+    },
+    {
+      "od_route": "Kelowna Warehouse (KWH) - Cariboo Memorial Hospital",
+      "rank": 2,
+      "ih_km": 454.2,
+      "ours_km": 435.8,
+      "difference_pct": -4.1
+    },
+    {
+      "od_route": "Royal Inland Hospital - Lillooet Hospital & Health Centre",
+      "rank": 2,
+      "ih_km": 236.2,
+      "ours_km": 231.5,
+      "difference_pct": -2.0
+    },
+    {
+      "od_route": "Kelowna Warehouse (KWH) - Chase Health Centre",
+      "rank": 2,
+      "ih_km": 149.3,
+      "ours_km": 149.9,
+      "difference_pct": 0.4
+    },
+    {
+      "od_route": "Kelowna Warehouse (KWH) - Clinton Health & Wellness Centre",
+      "rank": 2,
+      "ih_km": 361.1,
+      "ours_km": 317.6,
+      "difference_pct": -12.0
+    },
+    {
+      "od_route": "Royal Inland Hospital - Shuswap Lake General Hospital",
+      "rank": 2,
+      "ih_km": 115.2,
+      "ours_km": 122.6,
+      "difference_pct": 6.4
+    },
+    {
+      "od_route": "Royal Inland Hospital - 100 Mile District General Hospital",
+      "rank": 2,
+      "ih_km": 194.5,
+      "ours_km": 194.4,
+      "difference_pct": -0.1
+    },
+    {
+      "od_route": "Royal Inland Hospital - East Kootenay Regional Hospital",
+      "rank": 2,
+      "ih_km": 621.8,
+      "ours_km": 666.6,
+      "difference_pct": 7.2
+    },
+    {
+      "od_route": "Royal Inland Hospital - Cariboo Memorial Hospital",
+      "rank": 2,
+      "ih_km": 296.8,
+      "ours_km": 285.8,
+      "difference_pct": -3.7
+    },
+    {
+      "od_route": "Kelowna Warehouse (KWH) - Ashcroft Community Health Centre",
+      "rank": 1,
+      "ih_km": 240.1,
+      "ours_km": 236.2,
+      "difference_pct": -1.6
+    },
+    {
+      "od_route": "Kelowna Warehouse (KWH) - Logan Lake Health Centre",
+      "rank": 1,
+      "ih_km": 184.7,
+      "ours_km": 184.4,
+      "difference_pct": -0.2
+    },
+    {
+      "od_route": "Kelowna Warehouse (KWH) - Lytton Primary Care Clinic",
+      "rank": 1,
+      "ih_km": 239.7,
+      "ours_km": 241.0,
+      "difference_pct": 0.5
+    },
+    {
+      "od_route": "Kelowna Warehouse (KWH) - 100 Mile District General Hospital",
+      "rank": 1,
+      "ih_km": 347.5,
+      "ours_km": 321.0,
+      "difference_pct": -7.6
+    },
+    {
+      "od_route": "Kelowna Warehouse (KWH) - Penticton Regional Hospital",
+      "rank": 1,
+      "ih_km": 74.0,
+      "ours_km": 74.1,
+      "difference_pct": 0.1
+    },
+    {
+      "od_route": "Kelowna Warehouse (KWH) - Royal Inland Hospital",
+      "rank": 1,
+      "ih_km": 157.9,
+      "ours_km": 156.8,
+      "difference_pct": -0.7
+    },
+    {
+      "od_route": "Kelowna Warehouse (KWH) - Shuswap Lake General Hospital",
+      "rank": 1,
+      "ih_km": 101.5,
+      "ours_km": 101.5,
+      "difference_pct": -0.0
+    },
+    {
+      "od_route": "Kelowna Warehouse (KWH) - Vernon Urgent and Primary Care Centre (UPCC)",
+      "rank": 1,
+      "ih_km": 42.6,
+      "ours_km": 42.9,
+      "difference_pct": 0.6
+    },
+    {
+      "od_route": "Kelowna Warehouse (KWH) - Vernon Jubilee Hospital",
+      "rank": 1,
+      "ih_km": 42.0,
+      "ours_km": 42.4,
+      "difference_pct": 0.9
+    },
+    {
+      "od_route": "Kelowna Warehouse (KWH) - Barriere Health Centre",
+      "rank": 1,
+      "ih_km": 219.0,
+      "ours_km": 192.6,
+      "difference_pct": -12.1
+    },
+    {
+      "od_route": "Kelowna General Hospital - Penticton Regional Hospital",
+      "rank": 1,
+      "ih_km": 65.2,
+      "ours_km": 65.3,
+      "difference_pct": 0.2
+    },
+    {
+      "od_route": "Royal Inland Hospital - Cariboo Memorial Hospital",
+      "rank": 1,
+      "ih_km": 287.0,
+      "ours_km": 265.5,
+      "difference_pct": -7.5
+    },
+    {
+      "od_route": "Royal Inland Hospital - Creston Valley Hospital & Health Centre",
+      "rank": 1,
+      "ih_km": 518.8,
+      "ours_km": 561.1,
+      "difference_pct": 8.1
+    },
+    {
+      "od_route": "Royal Inland Hospital - East Kootenay Regional Hospital",
+      "rank": 1,
+      "ih_km": 597.1,
+      "ours_km": 599.2,
+      "difference_pct": 0.4
+    },
+    {
+      "od_route": "Royal Inland Hospital - Elk Valley Hospital",
+      "rank": 1,
+      "ih_km": 673.7,
+      "ours_km": 657.2,
+      "difference_pct": -2.4
+    },
+    {
+      "od_route": "Royal Inland Hospital - Kootenay Boundary Regional Hospital",
+      "rank": 1,
+      "ih_km": 436.5,
+      "ours_km": 442.0,
+      "difference_pct": 1.3
+    },
+    {
+      "od_route": "Royal Inland Hospital - Kootenay Lake Hospital",
+      "rank": 1,
+      "ih_km": 447.3,
+      "ours_km": 485.0,
+      "difference_pct": 8.4
+    },
+    {
+      "od_route": "Royal Inland Hospital - Lillooet Hospital & Health Centre",
+      "rank": 1,
+      "ih_km": 170.5,
+      "ours_km": 170.5,
+      "difference_pct": -0.0
+    },
+    {
+      "od_route": "Royal Inland Hospital - 100 Mile District General Hospital",
+      "rank": 1,
+      "ih_km": 194.0,
+      "ours_km": 172.8,
+      "difference_pct": -10.9
+    },
+    {
+      "od_route": "Royal Inland Hospital - Shuswap Lake General Hospital",
+      "rank": 1,
+      "ih_km": 103.6,
+      "ours_km": 103.4,
+      "difference_pct": -0.2
+    },
+    {
+      "od_route": "Kelowna Warehouse (KWH) - Chase Health Centre",
+      "rank": 1,
+      "ih_km": 133.2,
+      "ours_km": 129.4,
+      "difference_pct": -2.9
+    },
+    {
+      "od_route": "Royal Inland Hospital - Vernon Jubilee Hospital",
+      "rank": 1,
+      "ih_km": 115.9,
+      "ours_km": 114.7,
+      "difference_pct": -1.0
+    },
+    {
+      "od_route": "Kelowna Warehouse (KWH) - Clinton Health & Wellness Centre",
+      "rank": 1,
+      "ih_km": 279.4,
+      "ours_km": 278.6,
+      "difference_pct": -0.3
+    },
+    {
+      "od_route": "Kelowna Warehouse (KWH) - Cariboo Memorial Hospital",
+      "rank": 1,
+      "ih_km": 440.5,
+      "ours_km": 413.7,
+      "difference_pct": -6.1
+    },
+    {
+      "od_route": "Kelowna Warehouse (KWH) - East Kootenay Regional Hospital",
+      "rank": 1,
+      "ih_km": 504.9,
+      "ours_km": 510.1,
+      "difference_pct": 1.0
+    },
+    {
+      "od_route": "Kelowna Warehouse (KWH) - Kootenay Boundary Regional Hospital",
+      "rank": 1,
+      "ih_km": 278.6,
+      "ours_km": 285.5,
+      "difference_pct": 2.5
+    },
+    {
+      "od_route": "Kelowna Warehouse (KWH) - Kelowna General Hospital",
+      "rank": 1,
+      "ih_km": 10.7,
+      "ours_km": 11.3,
+      "difference_pct": 5.8
+    },
+    {
+      "od_route": "Kelowna Warehouse (KWH) - Kootenay Lake Hospital",
+      "rank": 1,
+      "ih_km": 320.9,
+      "ours_km": 328.5,
+      "difference_pct": 2.4
+    },
+    {
+      "od_route": "Royal Inland Hospital - Elk Valley Hospital",
+      "rank": 3,
+      "ih_km": 1129.5,
+      "ours_km": 853.4,
+      "difference_pct": -24.4
+    },
+    {
+      "od_route": "Kelowna Warehouse (KWH) - East Kootenay Regional Hospital",
+      "rank": 3,
+      "ih_km": 1095.7,
+      "ours_km": 596.9,
+      "difference_pct": -45.5
+    },
+    {
+      "od_route": "Royal Inland Hospital - Kootenay Lake Hospital",
+      "rank": 3,
+      "ih_km": 478.9,
+      "ours_km": 677.6,
+      "difference_pct": 41.5
+    },
+    {
+      "od_route": "Royal Inland Hospital - East Kootenay Regional Hospital",
+      "rank": 3,
+      "ih_km": 942.2,
+      "ours_km": 560.3,
+      "difference_pct": -40.5
+    },
+    {
+      "od_route": "Kelowna Warehouse (KWH) - Kootenay Lake Hospital",
+      "rank": 3,
+      "ih_km": 447.2,
+      "ours_km": 521.1,
+      "difference_pct": 16.5
+    },
+    {
+      "od_route": "Royal Inland Hospital - Creston Valley Hospital & Health Centre",
+      "rank": 3,
+      "ih_km": 569.9,
+      "ours_km": 521.2,
+      "difference_pct": -8.6
+    },
+    {
+      "od_route": "Kelowna Warehouse (KWH) - Kootenay Boundary Regional Hospital",
+      "rank": 3,
+      "ih_km": 516.6,
+      "ours_km": 516.1,
+      "difference_pct": -0.1
+    },
+    {
+      "od_route": "Royal Inland Hospital - Kootenay Boundary Regional Hospital",
+      "rank": 3,
+      "ih_km": 543.4,
+      "ours_km": 533.2,
+      "difference_pct": -1.9
+    },
+    {
+      "od_route": "Kelowna Warehouse (KWH) - Shuswap Lake General Hospital",
+      "rank": 3,
+      "ih_km": 127.4,
+      "ours_km": 152.7,
+      "difference_pct": 19.9
+    },
+    {
+      "od_route": "Kelowna Warehouse (KWH) - Kelowna General Hospital",
+      "rank": 3,
+      "ih_km": 11.7,
+      "ours_km": 17.0,
+      "difference_pct": 45.4
+    },
+    {
+      "od_route": "Kelowna Warehouse (KWH) - Vernon Urgent and Primary Care Centre (UPCC)",
+      "rank": 3,
+      "ih_km": 93.2,
+      "ours_km": 94.8,
+      "difference_pct": 1.7
+    },
+    {
+      "od_route": "Kelowna Warehouse (KWH) - Vernon Jubilee Hospital",
+      "rank": 3,
+      "ih_km": 93.7,
+      "ours_km": 95.1,
+      "difference_pct": 1.5
+    },
+    {
+      "od_route": "Kelowna Warehouse (KWH) - Cariboo Memorial Hospital",
+      "rank": 3,
+      "ih_km": 464.9,
+      "ours_km": 456.1,
+      "difference_pct": -1.9
+    },
+    {
+      "od_route": "Royal Inland Hospital - Lillooet Hospital & Health Centre",
+      "rank": 3,
+      "ih_km": 287.9,
+      "ours_km": 465.2,
+      "difference_pct": 61.6
+    },
+    {
+      "od_route": "Royal Inland Hospital - 100 Mile District General Hospital",
+      "rank": 3,
+      "ih_km": 264.1,
+      "ours_km": 212.5,
+      "difference_pct": -19.5
+    },
+    {
+      "od_route": "Royal Inland Hospital - Cariboo Memorial Hospital",
+      "rank": 3,
+      "ih_km": 312.2,
+      "ours_km": 352.9,
+      "difference_pct": 13.0
+    },
+    {
+      "od_route": "Kelowna Warehouse (KWH) - Barriere Health Centre",
+      "rank": 3,
+      "ih_km": 271.0,
+      "ours_km": 244.7,
+      "difference_pct": -9.7
+    },
+    {
+      "od_route": "Royal Inland Hospital - Vernon Jubilee Hospital",
+      "rank": 3,
+      "ih_km": 169.4,
+      "ours_km": 145.7,
+      "difference_pct": -14.0
+    },
+    {
+      "od_route": "Kelowna Warehouse (KWH) - Royal Inland Hospital",
+      "rank": 3,
+      "ih_km": 211.5,
+      "ours_km": 185.3,
+      "difference_pct": -12.4
+    },
+    {
+      "od_route": "Kelowna Warehouse (KWH) - Chase Health Centre",
+      "rank": 3,
+      "ih_km": 154.1,
+      "ours_km": 181.5,
+      "difference_pct": 17.8
+    },
+    {
+      "od_route": "Kelowna Warehouse (KWH) - 100 Mile District General Hospital",
+      "rank": 3,
+      "ih_km": 371.9,
+      "ours_km": 373.2,
+      "difference_pct": 0.4
+    },
+    {
+      "od_route": "Royal Inland Hospital - Shuswap Lake General Hospital",
+      "rank": 3,
+      "ih_km": 124.0,
+      "ours_km": 161.9,
+      "difference_pct": 30.5
+    },
+    {
+      "od_route": "Kelowna Warehouse (KWH) - Ashcroft Community Health Centre",
+      "rank": 3,
+      "ih_km": 270.8,
+      "ours_km": 300.0,
+      "difference_pct": 10.8
+    },
+    {
+      "od_route": "Kelowna Warehouse (KWH) - Logan Lake Health Centre",
+      "rank": 3,
+      "ih_km": 215.3,
+      "ours_km": 265.7,
+      "difference_pct": 23.4
+    },
+    {
+      "od_route": "Kelowna Warehouse (KWH) - Lytton Primary Care Clinic",
+      "rank": 3,
+      "ih_km": 510.6,
+      "ours_km": 585.9,
+      "difference_pct": 14.8
+    },
+    {
+      "od_route": "Kelowna Warehouse (KWH) - Clinton Health & Wellness Centre",
+      "rank": 3,
+      "ih_km": 388.5,
+      "ours_km": 326.0,
+      "difference_pct": -16.1
+    },
+    {
+      "od_route": "Kelowna Warehouse (KWH) - Penticton Regional Hospital",
+      "rank": 3,
+      "ih_km": 354.4,
+      "ours_km": 179.7,
+      "difference_pct": -49.3
+    },
+    {
+      "od_route": "Kelowna General Hospital - Penticton Regional Hospital",
+      "rank": 3,
+      "ih_km": 362.5,
+      "ours_km": 188.0,
+      "difference_pct": -48.1
+    }
+  ],
+  "critical_points": [
+    {
+      "od_route": "Royal Inland Hospital - Elk Valley Hospital",
+      "rank": 2,
+      "ih_extra_km": 239.8,
+      "ours_road": "CN 3",
+      "ours_extra_km": 122.3,
+      "ih_off_our_route_km": 194.47
+    },
+    {
+      "od_route": "Kelowna Warehouse (KWH) - East Kootenay Regional Hospital",
+      "rank": 2,
+      "ih_extra_km": 515.9,
+      "ours_road": "TCH 1",
+      "ours_extra_km": 14.9,
+      "ih_off_our_route_km": 0.03,
+      "along_route_gap_km": 87.0,
+      "ih_road_on_ours": "TCH 1",
+      "ours_extra_at_ih_km": 14.9,
+      "same_road": true
+    },
+    {
+      "od_route": "Royal Inland Hospital - Kootenay Lake Hospital",
+      "rank": 2,
+      "ih_extra_km": 14.3,
+      "ours_road": "BC 31A",
+      "ours_extra_km": 214.2,
+      "ih_off_our_route_km": 78.06
+    },
+    {
+      "od_route": "Royal Inland Hospital - East Kootenay Regional Hospital",
+      "rank": 2,
+      "ih_extra_km": 320.4,
+      "ours_road": "CN 3",
+      "ours_extra_km": -106.4,
+      "ih_off_our_route_km": 2.85
+    },
+    {
+      "od_route": "Kelowna Warehouse (KWH) - Kootenay Lake Hospital",
+      "rank": 2,
+      "ih_extra_km": 74.9,
+      "ours_road": "BC 31A",
+      "ours_extra_km": 131.4,
+      "ih_off_our_route_km": 0.0,
+      "along_route_gap_km": 87.8,
+      "ih_road_on_ours": "BC 6",
+      "ours_extra_at_ih_km": 108.3,
+      "same_road": false
+    },
+    {
+      "od_route": "Royal Inland Hospital - Creston Valley Hospital & Health Centre",
+      "rank": 2,
+      "ih_extra_km": 13.9,
+      "ours_road": "TCH 1",
+      "ours_extra_km": -182.4,
+      "ih_off_our_route_km": 9.88
+    },
+    {
+      "od_route": "Kelowna Warehouse (KWH) - Kootenay Boundary Regional Hospital",
+      "rank": 2,
+      "ih_extra_km": 120.1,
+      "ours_road": "Brouse Loop Road",
+      "ours_extra_km": 115.2,
+      "ih_off_our_route_km": 0.0,
+      "along_route_gap_km": 0.7,
+      "ih_road_on_ours": "BC 6",
+      "ours_extra_at_ih_km": 115.2,
+      "same_road": false
+    },
+    {
+      "od_route": "Royal Inland Hospital - Kootenay Boundary Regional Hospital",
+      "rank": 2,
+      "ih_extra_km": 51.5,
+      "ours_road": "Brouse Loop Road",
+      "ours_extra_km": 58.7,
+      "ih_off_our_route_km": 14.42
+    },
+    {
+      "od_route": "Kelowna Warehouse (KWH) - Shuswap Lake General Hospital",
+      "rank": 2,
+      "ih_extra_km": 20.9,
+      "ours_road": "BC 97",
+      "ours_extra_km": 25.8,
+      "ih_off_our_route_km": 8.62
+    },
+    {
+      "od_route": "Kelowna Warehouse (KWH) - Kelowna General Hospital",
+      "rank": 2,
+      "ih_extra_km": 0.0,
+      "ours_road": "Valley Road",
+      "ours_extra_km": 3.5,
+      "ih_off_our_route_km": 0.22,
+      "along_route_gap_km": 4.7,
+      "ih_road_on_ours": "Sexsmith Road",
+      "ours_extra_at_ih_km": 3.3,
+      "same_road": false
+    },
+    {
+      "od_route": "Kelowna Warehouse (KWH) - Vernon Urgent and Primary Care Centre (UPCC)",
+      "rank": 2,
+      "ih_extra_km": 45.6,
+      "ours_road": "BC 97",
+      "ours_extra_km": 3.8,
+      "ih_off_our_route_km": 6.74
+    },
+    {
+      "od_route": "Kelowna Warehouse (KWH) - Vernon Jubilee Hospital",
+      "rank": 2,
+      "ih_extra_km": 46.7,
+      "ours_road": "BC 97",
+      "ours_extra_km": 3.6,
+      "ih_off_our_route_km": 6.31
+    },
+    {
+      "od_route": "Kelowna Warehouse (KWH) - Cariboo Memorial Hospital",
+      "rank": 2,
+      "ih_extra_km": 10.7,
+      "ours_road": "BC 97",
+      "ours_extra_km": 20.3,
+      "ih_off_our_route_km": 85.16
+    },
+    {
+      "od_route": "Royal Inland Hospital - Lillooet Hospital & Health Centre",
+      "rank": 2,
+      "ih_extra_km": 51.7,
+      "ours_road": "BC 99",
+      "ours_extra_km": 233.7,
+      "ih_off_our_route_km": 0.02,
+      "along_route_gap_km": 60.7,
+      "ih_road_on_ours": "BC 12",
+      "ours_extra_at_ih_km": 4.2,
+      "same_road": false
+    },
+    {
+      "od_route": "Royal Inland Hospital - 100 Mile District General Hospital",
+      "rank": 2,
+      "ih_extra_km": 69.5,
+      "ours_road": "Alder Avenue",
+      "ours_extra_km": 18.1,
+      "ih_off_our_route_km": 0.0,
+      "along_route_gap_km": 1.1,
+      "ih_road_on_ours": "Alder Avenue",
+      "ours_extra_at_ih_km": 18.1,
+      "same_road": true
+    },
+    {
+      "od_route": "Royal Inland Hospital - Cariboo Memorial Hospital",
+      "rank": 2,
+      "ih_extra_km": 15.4,
+      "ours_road": "Horsefly-Likely Road",
+      "ours_extra_km": 67.1,
+      "ih_off_our_route_km": 4.92
+    },
+    {
+      "od_route": "Kelowna Warehouse (KWH) - Barriere Health Centre",
+      "rank": 2,
+      "ih_extra_km": 9.9,
+      "ours_road": "BC 97",
+      "ours_extra_km": 31.7,
+      "ih_off_our_route_km": 7.95
+    },
+    {
+      "od_route": "Royal Inland Hospital - Vernon Jubilee Hospital",
+      "rank": 2,
+      "ih_extra_km": 11.5,
+      "ours_road": "BC 97",
+      "ours_extra_km": 17.2,
+      "ih_off_our_route_km": 7.95
+    },
+    {
+      "od_route": "Kelowna Warehouse (KWH) - Royal Inland Hospital",
+      "rank": 2,
+      "ih_extra_km": 11.5,
+      "ours_road": "BC 97",
+      "ours_extra_km": 15.3,
+      "ih_off_our_route_km": 7.95
+    },
+    {
+      "od_route": "Kelowna Warehouse (KWH) - Chase Health Centre",
+      "rank": 2,
+      "ih_extra_km": 4.8,
+      "ours_road": "BC 97",
+      "ours_extra_km": 31.7,
+      "ih_off_our_route_km": 8.52
+    },
+    {
+      "od_route": "Kelowna Warehouse (KWH) - 100 Mile District General Hospital",
+      "rank": 2,
+      "ih_extra_km": 10.1,
+      "ours_road": "BC 97",
+      "ours_extra_km": 35.7,
+      "ih_off_our_route_km": 35.76
+    },
+    {
+      "od_route": "Royal Inland Hospital - Shuswap Lake General Hospital",
+      "rank": 2,
+      "ih_extra_km": 8.9,
+      "ours_road": "Salmon River Road",
+      "ours_extra_km": 39.4,
+      "ih_off_our_route_km": 14.46
+    },
+    {
+      "od_route": "Kelowna Warehouse (KWH) - Ashcroft Community Health Centre",
+      "rank": 2,
+      "ih_extra_km": 21.3,
+      "ours_road": "BC 97",
+      "ours_extra_km": 52.1,
+      "ih_off_our_route_km": 0.0,
+      "along_route_gap_km": 73.1,
+      "ih_road_on_ours": "BC 97",
+      "ours_extra_at_ih_km": 6.7,
+      "same_road": true
+    },
+    {
+      "od_route": "Kelowna Warehouse (KWH) - Logan Lake Health Centre",
+      "rank": 2,
+      "ih_extra_km": 1.2,
+      "ours_road": "BC 97",
+      "ours_extra_km": 52.1,
+      "ih_off_our_route_km": 0.0,
+      "along_route_gap_km": 57.4,
+      "ih_road_on_ours": "BC 97",
+      "ours_extra_at_ih_km": 10.9,
+      "same_road": true
+    },
+    {
+      "od_route": "Kelowna Warehouse (KWH) - Lytton Primary Care Clinic",
+      "rank": 2,
+      "ih_extra_km": 136.5,
+      "ours_road": "BC 99",
+      "ours_extra_km": 213.0,
+      "ih_off_our_route_km": 0.0,
+      "along_route_gap_km": 45.2,
+      "ih_road_on_ours": "BC 97",
+      "ours_extra_at_ih_km": 65.2,
+      "same_road": false
+    },
+    {
+      "od_route": "Kelowna Warehouse (KWH) - Clinton Health & Wellness Centre",
+      "rank": 2,
+      "ih_extra_km": 27.4,
+      "ours_road": "BC 97",
+      "ours_extra_km": 8.4,
+      "ih_off_our_route_km": 46.5
+    },
+    {
+      "od_route": "Kelowna Warehouse (KWH) - Penticton Regional Hospital",
+      "rank": 2,
+      "ih_extra_km": 127.1,
+      "ours_road": "201",
+      "ours_extra_km": 75.1,
+      "ih_off_our_route_km": 12.66
+    },
+    {
+      "od_route": "Kelowna General Hospital - Penticton Regional Hospital",
+      "rank": 2,
+      "ih_extra_km": 134.9,
+      "ours_road": "201",
+      "ours_extra_km": 83.6,
+      "ih_off_our_route_km": 12.66
+    },
+    {
+      "od_route": "Kelowna Warehouse (KWH) - Kootenay Boundary Regional Hospital",
+      "rank": 1,
+      "ih_extra_km": 117.8,
+      "ours_road": "CN 3",
+      "ours_extra_km": 115.3,
+      "ih_off_our_route_km": 0.01,
+      "along_route_gap_km": 13.3,
+      "ih_road_on_ours": "CN 3",
+      "ours_extra_at_ih_km": 115.3,
+      "same_road": true
+    },
+    {
+      "od_route": "Kelowna Warehouse (KWH) - Kootenay Lake Hospital",
+      "rank": 1,
+      "ih_extra_km": 51.4,
+      "ours_road": "Baker Street",
+      "ours_extra_km": 61.2,
+      "ih_off_our_route_km": 0.01,
+      "along_route_gap_km": 119.0,
+      "ih_road_on_ours": "CN 3",
+      "ours_extra_at_ih_km": 47.7,
+      "same_road": false
+    },
+    {
+      "od_route": "Royal Inland Hospital - Kootenay Boundary Regional Hospital",
+      "rank": 1,
+      "ih_extra_km": 55.4,
+      "ours_road": "CN 3",
+      "ours_extra_km": 32.5,
+      "ih_off_our_route_km": 0.0,
+      "along_route_gap_km": 83.4,
+      "ih_road_on_ours": "BC 3B",
+      "ours_extra_at_ih_km": null,
+      "same_road": false
+    },
+    {
+      "od_route": "Royal Inland Hospital - Elk Valley Hospital",
+      "rank": 1,
+      "ih_extra_km": 216.0,
+      "ours_road": "TCH 1",
+      "ours_extra_km": 73.9,
+      "ih_off_our_route_km": 14.02
+    },
+    {
+      "od_route": "Kelowna Warehouse (KWH) - East Kootenay Regional Hospital",
+      "rank": 1,
+      "ih_extra_km": 74.9,
+      "ours_road": "CN 3",
+      "ours_extra_km": 71.9,
+      "ih_off_our_route_km": 2.85
+    },
+    {
+      "od_route": "Kelowna Warehouse (KWH) - Penticton Regional Hospital",
+      "rank": 1,
+      "ih_extra_km": 153.3,
+      "ours_road": "BC 97",
+      "ours_extra_km": 30.5,
+      "ih_off_our_route_km": 0.0,
+      "along_route_gap_km": 15.1,
+      "ih_road_on_ours": "BC 97",
+      "ours_extra_at_ih_km": 30.5,
+      "same_road": true
+    },
+    {
+      "od_route": "Kelowna General Hospital - Penticton Regional Hospital",
+      "rank": 1,
+      "ih_extra_km": 162.4,
+      "ours_road": "BC 97",
+      "ours_extra_km": 39.1,
+      "ih_off_our_route_km": 0.0,
+      "along_route_gap_km": 14.5,
+      "ih_road_on_ours": "BC 97",
+      "ours_extra_at_ih_km": 39.1,
+      "same_road": true
+    },
+    {
+      "od_route": "Kelowna Warehouse (KWH) - Kelowna General Hospital",
+      "rank": 1,
+      "ih_extra_km": 1.0,
+      "ours_road": "BC 97",
+      "ours_extra_km": 2.2,
+      "ih_off_our_route_km": 0.02,
+      "along_route_gap_km": 1.5,
+      "ih_road_on_ours": "BC 97",
+      "ours_extra_at_ih_km": 1.4,
+      "same_road": true
+    },
+    {
+      "od_route": "Kelowna Warehouse (KWH) - Ashcroft Community Health Centre",
+      "rank": 1,
+      "ih_extra_km": 9.3,
+      "ours_road": "BC 97",
+      "ours_extra_km": 11.7,
+      "ih_off_our_route_km": 0.01,
+      "along_route_gap_km": 112.4,
+      "ih_road_on_ours": "BC 5A;BC 97C",
+      "ours_extra_at_ih_km": 11.7,
+      "same_road": false
+    },
+    {
+      "od_route": "Kelowna Warehouse (KWH) - Logan Lake Health Centre",
+      "rank": 1,
+      "ih_extra_km": 29.4,
+      "ours_road": "BC 97",
+      "ours_extra_km": 29.2,
+      "ih_off_our_route_km": 0.01,
+      "along_route_gap_km": 112.4,
+      "ih_road_on_ours": "BC 5A;BC 97C",
+      "ours_extra_at_ih_km": 14.5,
+      "same_road": false
+    },
+    {
+      "od_route": "Royal Inland Hospital - Creston Valley Hospital & Health Centre",
+      "rank": 1,
+      "ih_extra_km": 37.2,
+      "ours_road": "CN 3",
+      "ours_extra_km": 142.5,
+      "ih_off_our_route_km": 83.64
+    },
+    {
+      "od_route": "Kelowna Warehouse (KWH) - Shuswap Lake General Hospital",
+      "rank": 1,
+      "ih_extra_km": 4.9,
+      "ours_road": "BC 97",
+      "ours_extra_km": 25.4,
+      "ih_off_our_route_km": 0.01,
+      "along_route_gap_km": 27.7,
+      "ih_road_on_ours": "BC 97",
+      "ours_extra_at_ih_km": 0.1,
+      "same_road": true
+    },
+    {
+      "od_route": "Kelowna Warehouse (KWH) - Vernon Urgent and Primary Care Centre (UPCC)",
+      "rank": 1,
+      "ih_extra_km": 4.9,
+      "ours_road": "BC 97",
+      "ours_extra_km": 48.1,
+      "ih_off_our_route_km": 0.01,
+      "along_route_gap_km": 27.7,
+      "ih_road_on_ours": "BC 97",
+      "ours_extra_at_ih_km": 0.1,
+      "same_road": true
+    },
+    {
+      "od_route": "Kelowna Warehouse (KWH) - Vernon Jubilee Hospital",
+      "rank": 1,
+      "ih_extra_km": 5.0,
+      "ours_road": "BC 97",
+      "ours_extra_km": 49.1,
+      "ih_off_our_route_km": 1.33
+    },
+    {
+      "od_route": "Kelowna Warehouse (KWH) - Lytton Primary Care Clinic",
+      "rank": 1,
+      "ih_extra_km": 134.3,
+      "ours_road": "TCH 1",
+      "ours_extra_km": 131.8,
+      "ih_off_our_route_km": 0.0,
+      "along_route_gap_km": 26.8,
+      "ih_road_on_ours": "TCH 1",
+      "ours_extra_at_ih_km": 96.6,
+      "same_road": true
+    },
+    {
+      "od_route": "Royal Inland Hospital - Kootenay Lake Hospital",
+      "rank": 1,
+      "ih_extra_km": 17.2,
+      "ours_road": "Government Road",
+      "ours_extra_km": -21.6,
+      "ih_off_our_route_km": 83.55
+    },
+    {
+      "od_route": "Kelowna Warehouse (KWH) - Royal Inland Hospital",
+      "rank": 1,
+      "ih_extra_km": 42.0,
+      "ours_road": "TCH 1;BC 97",
+      "ours_extra_km": 13.2,
+      "ih_off_our_route_km": 0.0,
+      "along_route_gap_km": 65.1,
+      "ih_road_on_ours": "BC 97",
+      "ours_extra_at_ih_km": 6.7,
+      "same_road": true
+    },
+    {
+      "od_route": "Kelowna Warehouse (KWH) - Barriere Health Centre",
+      "rank": 1,
+      "ih_extra_km": 42.0,
+      "ours_road": "BC 97",
+      "ours_extra_km": 20.4,
+      "ih_off_our_route_km": 0.0,
+      "along_route_gap_km": 73.1,
+      "ih_road_on_ours": "BC 97",
+      "ours_extra_at_ih_km": 16.7,
+      "same_road": true
+    },
+    {
+      "od_route": "Royal Inland Hospital - Vernon Jubilee Hospital",
+      "rank": 1,
+      "ih_extra_km": 42.0,
+      "ours_road": "Valleyview Drive",
+      "ours_extra_km": 13.9,
+      "ih_off_our_route_km": 0.0,
+      "along_route_gap_km": 66.9,
+      "ih_road_on_ours": "BC 97",
+      "ours_extra_at_ih_km": 6.6,
+      "same_road": false
+    },
+    {
+      "od_route": "Kelowna Warehouse (KWH) - 100 Mile District General Hospital",
+      "rank": 1,
+      "ih_extra_km": 14.2,
+      "ours_road": "BC 97",
+      "ours_extra_km": 16.5,
+      "ih_off_our_route_km": 12.95
+    },
+    {
+      "od_route": "Kelowna Warehouse (KWH) - Cariboo Memorial Hospital",
+      "rank": 1,
+      "ih_extra_km": 13.7,
+      "ours_road": "BC 97",
+      "ours_extra_km": 22.0,
+      "ih_off_our_route_km": 12.95
+    },
+    {
+      "od_route": "Royal Inland Hospital - Lillooet Hospital & Health Centre",
+      "rank": 1,
+      "ih_extra_km": 65.7,
+      "ours_road": "BC 97",
+      "ours_extra_km": 61.0,
+      "ih_off_our_route_km": 0.0,
+      "along_route_gap_km": 81.5,
+      "ih_road_on_ours": "BC 99",
+      "ours_extra_at_ih_km": null,
+      "same_road": false
+    },
+    {
+      "od_route": "Kelowna Warehouse (KWH) - Chase Health Centre",
+      "rank": 1,
+      "ih_extra_km": 16.1,
+      "ours_road": "BC 97",
+      "ours_extra_km": 20.4,
+      "ih_off_our_route_km": 0.01,
+      "along_route_gap_km": 101.9,
+      "ih_road_on_ours": "Chase-Falkland Road",
+      "ours_extra_at_ih_km": 6.6,
+      "same_road": false
+    },
+    {
+      "od_route": "Kelowna Warehouse (KWH) - Clinton Health & Wellness Centre",
+      "rank": 1,
+      "ih_extra_km": 81.7,
+      "ours_road": "BC 97",
+      "ours_extra_km": 38.9,
+      "ih_off_our_route_km": 0.0,
+      "along_route_gap_km": 2.9,
+      "ih_road_on_ours": "BC 97",
+      "ours_extra_at_ih_km": 38.9,
+      "same_road": true
+    },
+    {
+      "od_route": "Royal Inland Hospital - Shuswap Lake General Hospital",
+      "rank": 1,
+      "ih_extra_km": 11.5,
+      "ours_road": "Bolton Road",
+      "ours_extra_km": 19.1,
+      "ih_off_our_route_km": 0.02,
+      "along_route_gap_km": 35.8,
+      "ih_road_on_ours": "TCH 1",
+      "ours_extra_at_ih_km": 11.2,
+      "same_road": false
+    },
+    {
+      "od_route": "Royal Inland Hospital - 100 Mile District General Hospital",
+      "rank": 1,
+      "ih_extra_km": 0.5,
+      "ours_road": "Richmond Avenue",
+      "ours_extra_km": 21.6,
+      "ih_off_our_route_km": 0.0,
+      "along_route_gap_km": 167.1,
+      "ih_road_on_ours": "Horse Lake Road",
+      "ours_extra_at_ih_km": 6.3,
+      "same_road": false
+    },
+    {
+      "od_route": "Royal Inland Hospital - East Kootenay Regional Hospital",
+      "rank": 1,
+      "ih_extra_km": 24.7,
+      "ours_road": "TCH 1",
+      "ours_extra_km": 67.5,
+      "ih_off_our_route_km": 0.01,
+      "along_route_gap_km": 140.6,
+      "ih_road_on_ours": "TCH 1",
+      "ours_extra_at_ih_km": 3.6,
+      "same_road": true
+    },
+    {
+      "od_route": "Royal Inland Hospital - Cariboo Memorial Hospital",
+      "rank": 1,
+      "ih_extra_km": 9.8,
+      "ours_road": "BC 97",
+      "ours_extra_km": 20.3,
+      "ih_off_our_route_km": 0.01,
+      "along_route_gap_km": 48.4,
+      "ih_road_on_ours": "BC 97",
+      "ours_extra_at_ih_km": 5.8,
+      "same_road": true
+    }
+  ]
+}

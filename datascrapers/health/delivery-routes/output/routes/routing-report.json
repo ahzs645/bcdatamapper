@@ -1,0 +1,100 @@
+{
+  "method": "shortest length, a ferry costed as 80 km/h over its crossing time plus a wait at each boarding of half its sailing interval and its check-in (ferry_waits.json; 1.0 h where no schedule was read); lengths reported are real; closures tried on every stretch between junctions (the critical stretch: those within 100 m of the worst detour) along routes 1 and 2; ferries never closed; a detour past 3 x the route (at least +1000 km) is no practical alternative",
+  "importance_points": "one every 2000 m along the route; extra_km is the detour's extra real length, null where no practical alternative exists; hazard_closures is the road's DriveBC count",
+  "closure_history": "DriveBC closures counted by closures.py",
+  "ferry_waits_h": {
+    "1": 1.27,
+    "10": 1.0,
+    "12": 1.0,
+    "16": 1.0,
+    "17": 2.21,
+    "18": 1.0,
+    "19": 0.6,
+    "2": 1.87,
+    "20": 1.0,
+    "21": 0.5,
+    "22": 0.5,
+    "23": 0.55,
+    "24": 1.0,
+    "25": 0.77,
+    "26": 0.5,
+    "28": 1.0,
+    "28A": 1.0,
+    "3": 1.64,
+    "30": 1.75,
+    "4": 1.0,
+    "5": 1.0,
+    "6": 0.71,
+    "697": 1.0,
+    "7": 1.08,
+    "740": 1.0,
+    "8": 1.0,
+    "9": 1.0,
+    "Adams Lake Cable Ferry": 0.08,
+    "Alaska Marine Highway - Prince Rupert \u2194 Ketchikan": 1.0,
+    "Arrow Park Ferry": 0.08,
+    "BC 6": 0.25,
+    "Barnston Island Ferry": 0.08,
+    "Big Bar Ferry": 0.08,
+    "Bleriot Ferry": 1.0,
+    "Digby Island Ferry": 1.0,
+    "Fox Lake Access Peace River Barge": 1.0,
+    "Fran\u00e7ois Lake Ferry": 0.42,
+    "Galiano Island (Sturdies Bay) \u2194 Mayne Island (Village Bay)": 1.0,
+    "Galiano Island (Sturdies Bay) \u2194 Pender Island (Otter Bay)": 1.0,
+    "George Black Ferry": 1.0,
+    "Glade Cable Ferry": 0.08,
+    "Harrop Ferry": 0.08,
+    "Kootenay Lake Ferry": 0.83,
+    "Little Fort Ferry": 0.08,
+    "Lytton Ferry": 0.08,
+    "Mayne Island (Village Bay) \u2194 Pender Island (Otter Bay)": 1.0,
+    "Mayne Island (Village Bay) \u2194 Salt Spring Island (Long Harbour)": 1.0,
+    "Mayne Island (Village Bay) \u2194 Saturna Island (Lyall Harbour)": 1.0,
+    "McLure Ferry": 0.08,
+    "Pender Island (Otter Bay) \u2194 Salt Spring Island (Long Harbour)": 1.0,
+    "Pender Island (Otter Bay) \u2194 Saturna Island (Lyall Harbour)": 1.0,
+    "Prince Rupert to Lax Kw'alaams Ferry": 1.0,
+    "Upper Arrow Lakes Ferry": 0.5,
+    "Usk Ferry": 0.08,
+    "unnamed ferry": 1.0
+  },
+  "graph_fingerprint": "65017dbf39184f54",
+  "network": "OpenStreetMap (ODbL), classes in build_graph.DRIVABLE; roads OSM marks unpaved left out unless trunk, primary, a numbered BC highway or a road the BC Ministry of Transportation maintains (Road Features Inventory, OGL-BC)",
+  "authorities": {
+    "Fraser": {
+      "od_pairs": 66,
+      "routed": 66,
+      "unreachable": [],
+      "snap_warnings": []
+    },
+    "Interior": {
+      "od_pairs": 138,
+      "routed": 138,
+      "unreachable": [],
+      "snap_warnings": []
+    },
+    "Vancouver Island": {
+      "od_pairs": 52,
+      "routed": 52,
+      "unreachable": [],
+      "snap_warnings": [],
+      "routed_on_all_roads": [
+        "Royal Jubilee Hospital - Zeballos Health Centre",
+        "Nanaimo Regional General Hospital - Zeballos Health Centre"
+      ]
+    },
+    "Northern": {
+      "od_pairs": 103,
+      "routed": 103,
+      "unreachable": [],
+      "snap_warnings": []
+    },
+    "Vancouver Coastal": {
+      "od_pairs": 44,
+      "routed": 44,
+      "unreachable": [],
+      "snap_warnings": []
+    }
+  }
+}

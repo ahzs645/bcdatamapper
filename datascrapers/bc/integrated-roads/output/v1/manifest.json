@@ -1,0 +1,75 @@
+{
+ "attribution": "Contains information licensed under the Open Government Licence - British Columbia.",
+ "box": {
+  "east": -122.2,
+  "north": 54.3,
+  "south": 53.6,
+  "west": -123.3
+ },
+ "crs": "EPSG:4326 lon/lat, 6 decimals (processed in EPSG:3005)",
+ "files": [
+  {
+   "bytes": 4625306,
+   "features": 12835,
+   "file": "prince-george.geojson",
+   "sha256": "c7783e5fc07e42d25e2b10ea6afccd0b0d4a9ef0a4b3a52287a3e08473e6cd2e"
+  }
+ ],
+ "format": 1,
+ "leftOut": {
+  "ABR": "As Built Roads (ABR_ROAD_SECTION_LINE): not offered on the DataBC WFS or the catalogue",
+  "DRA": "Digital Road Atlas: Access Only on the BC Data Catalogue",
+  "FTEN": "Forest Tenure Road Section Lines: Access Only on the BC Data Catalogue",
+  "OGC_PRE06": "Petroleum Development Roads Pre-2006 (Public Version): Access Only on the BC Data Catalogue"
+ },
+ "licence": "Open Government Licence - British Columbia",
+ "method": "bcgov/CE_integratedroads rules (Apache-2.0), reimplemented: sources in priority order, lower-priority parts within 7 m of a loaded road removed, remaining ends within 7.01 m snapped, polygons to approximate centrelines",
+ "methodUrl": "https://github.com/bcgov/CE_integratedroads",
+ "properties": {
+  "rank": "priority rank 1-7",
+  "road_class": "source road type, where it has one",
+  "source": "source key (see sources)",
+  "source_id": "the source's own id",
+  "status": "source status, where it has one",
+  "surface": "source surface / construction, where it has one"
+ },
+ "sources": [
+  {
+   "features": 2420,
+   "inputKm": 3807.193,
+   "inputLines": 12830,
+   "inputPolygonHa": 4237.144,
+   "keptKm": 3807.193,
+   "keptLines": 12830,
+   "layer": "WHSE_FOREST_VEGETATION.RSLT_FOREST_COVER_INV_SVW",
+   "licence": "Open Government Licence - British Columbia",
+   "rank": 3,
+   "source": "RESULTS"
+  },
+  {
+   "features": 4,
+   "inputKm": 1.749,
+   "inputLineKm": 1.749,
+   "inputLines": 4,
+   "keptKm": 1.464,
+   "keptLines": 4,
+   "layer": "WHSE_MINERAL_TENURE.OG_ROAD_SEGMENT_PERMIT_SP",
+   "licence": "Open Government Licence - British Columbia",
+   "rank": 6,
+   "source": "OGC_SEG"
+  },
+  {
+   "features": 4,
+   "inputKm": 1.73,
+   "inputLines": 7,
+   "inputPolygonHa": 2.152,
+   "keptKm": 0.105,
+   "keptLines": 1,
+   "layer": "WHSE_MINERAL_TENURE.OG_ROAD_AREA_PERMIT_SP",
+   "licence": "Open Government Licence - British Columbia",
+   "rank": 7,
+   "source": "OGC_ROW"
+  }
+ ],
+ "title": "Integrated roads (CE integrated roads method), Prince George area"
+}

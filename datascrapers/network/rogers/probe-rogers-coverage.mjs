@@ -2,6 +2,7 @@ import { mkdir, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { chromium } from 'playwright'
+import { sleep } from '../../lib/run.mjs'
 
 const SCRIPT_DIR = path.dirname(fileURLToPath(import.meta.url))
 const OUTPUT_DIR = path.join(SCRIPT_DIR, 'output')
@@ -35,10 +36,6 @@ function parseArgs(argv) {
   }
 
   return args
-}
-
-function sleep(ms) {
-  return new Promise((resolve) => setTimeout(resolve, ms))
 }
 
 function tileTemplateFromUrl(url) {

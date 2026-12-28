@@ -10,6 +10,7 @@ import {
   simplifyPolygonTopology,
   TOPOLOGY_PROFILES,
 } from '../../lib/mapshaper-topology.mjs'
+import { countPositions } from '../../lib/geometry.mjs'
 
 const SCRIPT_DIR = dirname(fileURLToPath(import.meta.url))
 const OUTPUT_DIR = join(SCRIPT_DIR, 'output')
@@ -18,19 +19,6 @@ const COORDINATE_PRECISION = 6
 
 function naturalCompare(left, right) {
   return String(left).localeCompare(String(right), undefined, { numeric: true, sensitivity: 'base' })
-}
-
-function countPositions(geometry) {
-  if (geometry?.type === 'Polygon') {
-    return geometry.coordinates.reduce((total, ring) => total + ring.length, 0)
-  }
-  if (geometry?.type === 'MultiPolygon') {
-    return geometry.coordinates.reduce(
-      (total, polygon) => total + polygon.reduce((subtotal, ring) => subtotal + ring.length, 0),
-      0,
-    )
-  }
-  return 0
 }
 
 function normalizeWmuFeature(feature, layer) {

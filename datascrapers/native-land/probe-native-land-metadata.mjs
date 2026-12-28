@@ -1,5 +1,6 @@
 import { mkdir, writeFile } from 'node:fs/promises'
 import path from 'node:path'
+import { sleep } from '../lib/run.mjs'
 
 const OUTPUT_DIR = 'data-sources/native-land'
 const MANIFEST_PATH = path.join(OUTPUT_DIR, 'manifest.json')
@@ -61,10 +62,6 @@ function parseArgs(argv) {
   }
 
   return options
-}
-
-function sleep(ms) {
-  return new Promise((resolve) => setTimeout(resolve, ms))
 }
 
 async function fetchWithTimeout(url, options = {}) {

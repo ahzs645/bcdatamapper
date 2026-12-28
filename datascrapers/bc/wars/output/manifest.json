@@ -20,62 +20,63 @@
   "generatedAt": "2026-07-18T23:37:17.397462+00:00",
   "csv": "/data/wars/northern_region_wildlife_accidents.csv.gz",
   "geojson": "/data/wars/northern_region_wildlife_accidents.geojson.gz",
-  "rows": 43801,
-  "totalQuantity": 46759,
+  "rows": 40985,
+  "repeatedRowsDropped": 2816,
+  "totalQuantity": 43683,
   "yearStart": 1978,
   "yearEnd": 2025,
   "species": [
     {
       "name": "Deer",
-      "count": 25632
+      "count": 23901
     },
     {
       "name": "Moose",
-      "count": 12491
+      "count": 11638
     },
     {
       "name": "Bear",
-      "count": 2331
+      "count": 2190
     },
     {
       "name": "Porcupine",
-      "count": 2074
+      "count": 1959
     },
     {
       "name": "Coyote",
-      "count": 868
+      "count": 820
     },
     {
       "name": "Elk",
-      "count": 714
+      "count": 668
     },
     {
       "name": "Unknown",
-      "count": 561
+      "count": 533
     },
     {
       "name": "Mule Deer",
       "count": 376
     },
     {
-      "name": "Beaver",
-      "count": 300
-    },
-    {
       "name": "Fox",
-      "count": 298
+      "count": 284
     },
     {
-      "name": "Caribou",
-      "count": 294
+      "name": "Beaver",
+      "count": 274
     },
     {
       "name": "Buffalo",
-      "count": 279
+      "count": 263
+    },
+    {
+      "name": "Caribou",
+      "count": 262
     },
     {
       "name": "Wolf",
-      "count": 119
+      "count": 112
     },
     {
       "name": "White Tail Deer",
@@ -83,7 +84,7 @@
     },
     {
       "name": "Sheep",
-      "count": 68
+      "count": 65
     },
     {
       "name": "Rabbit",
@@ -91,38 +92,38 @@
     },
     {
       "name": "Raccoon",
-      "count": 54
+      "count": 48
     },
     {
       "name": "Skunk",
-      "count": 27
+      "count": 25
     },
     {
       "name": "Lynx",
       "count": 23
     },
     {
-      "name": "Eagle",
-      "count": 18
-    },
-    {
       "name": "Muskrat",
-      "count": 18
+      "count": 17
     },
     {
-      "name": "Otter",
-      "count": 17
+      "name": "Eagle",
+      "count": 16
     },
     {
       "name": "Bobcat",
       "count": 14
     },
     {
-      "name": "Horned Owl",
-      "count": 12
+      "name": "Otter",
+      "count": 13
     },
     {
       "name": "Marten",
+      "count": 11
+    },
+    {
+      "name": "Horned Owl",
       "count": 11
     },
     {
@@ -181,7 +182,7 @@
     },
     {
       "year": 1988,
-      "count": 650
+      "count": 325
     },
     {
       "year": 1989,
@@ -221,7 +222,7 @@
     },
     {
       "year": 1998,
-      "count": 2228
+      "count": 1114
     },
     {
       "year": 1999,
@@ -261,7 +262,7 @@
     },
     {
       "year": 2008,
-      "count": 2462
+      "count": 1231
     },
     {
       "year": 2009,
@@ -301,7 +302,7 @@
     },
     {
       "year": 2018,
-      "count": 812
+      "count": 406
     },
     {
       "year": 2019,

@@ -1,0 +1,25 @@
+{
+  "graph": "graph-ab.npz",
+  "ih_km": 26287.8,
+  "off_graph_km": 213.8,
+  "by_class_km": {
+    "trunk": 9547.7,
+    "primary": 8745.0,
+    "tertiary": 2422.2,
+    "secondary": 1888.8,
+    "motorway": 1324.8,
+    "residential": 1248.0,
+    "unclassified": 575.5,
+    "motorway_link": 108.0,
+    "trunk_link": 95.6,
+    "service": 83.9,
+    "ferry": 17.1,
+    "primary_link": 8.0,
+    "secondary_link": 5.1,
+    "tertiary_link": 4.5
+  },
+  "unpaved_not_bc_highway_km": 1668.6,
+  "of_which_on_moti_roads_km": 1505.7,
+  "forest_service_roads_km": 7.4,
+  "off_graph_by_route_km": {}
+}

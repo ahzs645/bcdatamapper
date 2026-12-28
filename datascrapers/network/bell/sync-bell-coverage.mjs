@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url'
 import { gzip } from 'node:zlib'
 import { PNG } from 'pngjs'
 import { promisify } from 'node:util'
+import { prettyBytes, runPool, sleep } from '../../lib/run.mjs'
 
 const gzipAsync = promisify(gzip)
 
@@ -99,10 +100,6 @@ function parseArgs(argv) {
   if (!Number.isInteger(args.minAlpha) || args.minAlpha < 0 || args.minAlpha > 255) throw new Error('--min-alpha must be 0..255')
   if (!Number.isInteger(args.minColorPixels) || args.minColorPixels < 1) throw new Error('--min-color-pixels must be a positive integer')
   return args
-}
-
-function sleep(ms) {
-  return new Promise((resolve) => setTimeout(resolve, ms))
 }
 
 async function exists(filePath) {
@@ -307,18 +304,6 @@ async function fetchTileBytes(url, args) {
     }
   }
   throw lastError
-}
-
-async function runPool(items, concurrency, worker) {
-  let index = 0
-  const workers = Array.from({ length: concurrency }, async () => {
-    while (index < items.length) {
-      const currentIndex = index
-      index += 1
-      await worker(items[currentIndex], currentIndex)
-    }
-  })
-  await Promise.all(workers)
 }
 
 async function downloadLayer(layer, tiles, config, args) {
@@ -601,12 +586,6 @@ async function polygonizeLayer(layer, args, config) {
     sha256: await fileSha256(outputPath),
     stats,
   }
-}
-
-function prettyBytes(bytes) {
-  if (bytes >= 1024 * 1024) return `${(bytes / 1024 / 1024).toFixed(2)} MB`
-  if (bytes >= 1024) return `${(bytes / 1024).toFixed(1)} KB`
-  return `${bytes} B`
 }
 
 async function main() {

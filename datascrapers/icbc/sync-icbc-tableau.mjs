@@ -1,5 +1,6 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import path from 'node:path'
+import { csvRows } from '../lib/csv.mjs'
 
 const OUTPUT_DIR = 'public/data/icbc'
 const INTERSECTIONS_PATH = 'public/data/citypg/road_intersections.geojson'
@@ -66,39 +67,7 @@ function isPrinceGeorgeRow(row) {
 }
 
 function parseCsv(text) {
-  const rows = []
-  let field = ''
-  let row = []
-  let inQuotes = false
-
-  for (let i = 0; i < text.length; i += 1) {
-    const char = text[i]
-    const next = text[i + 1]
-
-    if (char === '"' && inQuotes && next === '"') {
-      field += '"'
-      i += 1
-    } else if (char === '"') {
-      inQuotes = !inQuotes
-    } else if (char === ',' && !inQuotes) {
-      row.push(field)
-      field = ''
-    } else if ((char === '\n' || char === '\r') && !inQuotes) {
-      if (char === '\r' && next === '\n') i += 1
-      row.push(field)
-      field = ''
-      if (row.some((value) => value.length > 0)) rows.push(row)
-      row = []
-    } else {
-      field += char
-    }
-  }
-
-  if (field.length > 0 || row.length > 0) {
-    row.push(field)
-    if (row.some((value) => value.length > 0)) rows.push(row)
-  }
-
+  const rows = csvRows(text).filter((row) => row.some(Boolean))
   if (rows.length === 0) return []
   const headers = dedupeHeaders(rows[0])
   return rows.slice(1).map((values) =>

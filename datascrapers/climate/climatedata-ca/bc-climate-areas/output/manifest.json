@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "release": "01b4b7e982f9b2e6d042",
+  "releaseUrl": "https://data.map.ahmad.sh/climate/bc-climate-u6/releases/01b4b7e982f9b2e6d042/",
+  "grid": "u6",
+  "products": 17,
+  "files": {
+    "fsa.json.gz": {
+      "bytes": 1370750,
+      "sha256": "58df751401d58b57b95dfbe2d5ddfb9117973de3611c64e0b352d7aa827e3dc5",
+      "areas": 191
+    }
+  }
+}

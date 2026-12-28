@@ -1,0 +1,1536 @@
+{
+ "attribution": "Contains information licensed under the Open Government Licence - British Columbia.",
+ "catalogUrl": "https://catalogue.data.gov.bc.ca/dataset/freshwater-fish-habitat-accessibility-model-pacific-salmon-and-steelhead",
+ "crs": "none: keyed by Freshwater Atlas blue_line_key and downstream route measure (metres)",
+ "encoding": {
+  "access": {
+   "0": "not modelled",
+   "1": "natural barrier downstream",
+   "2": "inferred accessible",
+   "3": "observed"
+  },
+  "bits": {
+   "0-1": "salmon access",
+   "2-3": "steelhead access",
+   "4": "human-made barrier downstream",
+   "5": "dam downstream",
+   "6": "hydro dam downstream",
+   "7": "remediated crossing downstream"
+  },
+  "file": "{\"<blue_line_key>\": [measure_m, code, ...]}: code holds from its measure up to the next",
+  "missingLine": "not modelled"
+ },
+ "format": 1,
+ "groups": [
+  {
+   "blueLines": 3487,
+   "bytes": 74968,
+   "file": "groups/ADMS.json",
+   "group": "ADMS",
+   "pieces": 15783,
+   "sha256": "a74871c48d54e6f858477124b2714d9eec8b036616d8f158cf22192773b42ef8"
+  },
+  {
+   "blueLines": 6124,
+   "bytes": 146015,
+   "file": "groups/ALBN.json",
+   "group": "ALBN",
+   "pieces": 25417,
+   "sha256": "d5e91a3042aa990882e986445ef587ac06ec7b91033300466e85e53010695e89"
+  },
+  {
+   "blueLines": 4267,
+   "bytes": 88977,
+   "file": "groups/ATNA.json",
+   "group": "ATNA",
+   "pieces": 19749,
+   "sha256": "f438189136a3fa99f4cdbb1616c2da59cbc29f9b07b371d3214a2dcc819f2ebd"
+  },
+  {
+   "blueLines": 6524,
+   "bytes": 147156,
+   "file": "groups/BABL.json",
+   "group": "BABL",
+   "pieces": 32250,
+   "sha256": "eddc591a9a704bd85060db151d0270ababd835408e14ae27ccc5affaf2afb0eb"
+  },
+  {
+   "blueLines": 7114,
+   "bytes": 145915,
+   "file": "groups/BABR.json",
+   "group": "BABR",
+   "pieces": 28566,
+   "sha256": "f657b671fd8d0f2f62616db72e61ba74ce5bdd95c7d855b29ed31bdafaef336d"
+  },
+  {
+   "blueLines": 5638,
+   "bytes": 105812,
+   "file": "groups/BARR.json",
+   "group": "BARR",
+   "pieces": 16420,
+   "sha256": "71132a38fa97d49a286f9fff5753b722c0f4355bd6f2601d98a246f4b0fe0ed0"
+  },
+  {
+   "blueLines": 7319,
+   "bytes": 148781,
+   "file": "groups/BBAR.json",
+   "group": "BBAR",
+   "pieces": 23944,
+   "sha256": "8531d065704aee4b518186955e03b8ecfb242a1b4ea01968a3971aeb3514e4f0"
+  },
+  {
+   "blueLines": 5144,
+   "bytes": 102024,
+   "file": "groups/BELA.json",
+   "group": "BELA",
+   "pieces": 15546,
+   "sha256": "71986357558ed8ef5c3a18e2397b496e2429ad5c660713795e167d6cc432ee03"
+  },
+  {
+   "blueLines": 972,
+   "bytes": 18987,
+   "file": "groups/BIGC.json",
+   "group": "BIGC",
+   "pieces": 8239,
+   "sha256": "884e3102f1a796c93f5d6900cb7dc7f75cae8556ee68d4f05d3f2821a962349c"
+  },
+  {
+   "blueLines": 2959,
+   "bytes": 61522,
+   "file": "groups/BLAR.json",
+   "group": "BLAR",
+   "pieces": 17037,
+   "sha256": "d8606b74d3d56b525328ff8ae66c27540411f6b4ed066cf5d8e24316f89a79f7"
+  },
+  {
+   "blueLines": 5358,
+   "bytes": 118814,
+   "file": "groups/BONP.json",
+   "group": "BONP",
+   "pieces": 26383,
+   "sha256": "12ec06b318dc3ac5b9145165fc030373ec8140278d09f2adaa827e0729a3baf7"
+  },
+  {
+   "blueLines": 4562,
+   "bytes": 97920,
+   "file": "groups/BOWR.json",
+   "group": "BOWR",
+   "pieces": 20170,
+   "sha256": "e50be640b91329585c867544f73154dcf5ae94cd0b543191fb9d0c123bd8a11e"
+  },
+  {
+   "blueLines": 1071,
+   "bytes": 21270,
+   "file": "groups/BRID.json",
+   "group": "BRID",
+   "pieces": 7577,
+   "sha256": "a598247ec15898572ba175ff9abfc596e11359931a6ae69f443809d3f71e8621"
+  },
+  {
+   "blueLines": 5467,
+   "bytes": 128359,
+   "file": "groups/BRKS.json",
+   "group": "BRKS",
+   "pieces": 22762,
+   "sha256": "60475f9bde358e957380d9dbe89e40f34b517e664543cbb42877a08b1e7cc76f"
+  },
+  {
+   "blueLines": 10142,
+   "bytes": 227632,
+   "file": "groups/BULK.json",
+   "group": "BULK",
+   "pieces": 42969,
+   "sha256": "37358bf639784d01f66b8a3715e359e75fad16b74d52885147a1c041911c69d3"
+  },
+  {
+   "blueLines": 5161,
+   "bytes": 103399,
+   "file": "groups/BULL.json",
+   "group": "BULL",
+   "pieces": 20246,
+   "sha256": "f5f724694b0a9cb7e5e3828f4efc2fba7221726c45d650164c3bd5b03f08bee6"
+  },
+  {
+   "blueLines": 3040,
+   "bytes": 62671,
+   "file": "groups/CAMB.json",
+   "group": "CAMB",
+   "pieces": 10130,
+   "sha256": "ca1cd4ac30683e10ab0d810097b1d4c5431df7dc4c290bb6c541dc46cfc3a685"
+  },
+  {
+   "blueLines": 3774,
+   "bytes": 75878,
+   "file": "groups/CANO.json",
+   "group": "CANO",
+   "pieces": 10905,
+   "sha256": "7aeffae2504489c1ee831532a628a449aa9f65f9018f42c119a37d079a39efd1"
+  },
+  {
+   "blueLines": 3650,
+   "bytes": 75124,
+   "file": "groups/CARP.json",
+   "group": "CARP",
+   "pieces": 16364,
+   "sha256": "f59ff437eb8f19d03a7f3c248a5e90d83c0b2b1420776373aa8a31a152091d28"
+  },
+  {
+   "blueLines": 5028,
+   "bytes": 96393,
+   "file": "groups/CARR.json",
+   "group": "CARR",
+   "pieces": 16527,
+   "sha256": "894f8b28603c27f3b825ba040cfce7e1a7d31a87283dcfb8b2fcedf13431acfe"
+  },
+  {
+   "blueLines": 1819,
+   "bytes": 36925,
+   "file": "groups/CHES.json",
+   "group": "CHES",
+   "pieces": 9280,
+   "sha256": "9c155b6e146975d850d7a7a6d422d5929ed88c5c023dfed44c94ae186cf781cf"
+  },
+  {
+   "blueLines": 1840,
+   "bytes": 37464,
+   "file": "groups/CHIL.json",
+   "group": "CHIL",
+   "pieces": 9443,
+   "sha256": "ba607976c9cde2b8bfab0a21fddc4c559138da5d850f47f49ea2963318a09f1b"
+  },
+  {
+   "blueLines": 4678,
+   "bytes": 95398,
+   "file": "groups/CHIR.json",
+   "group": "CHIR",
+   "pieces": 15923,
+   "sha256": "c91efbef9627ff4a8558287ad73e9458563c5f61d2fa6f381720a05a2f94cc02"
+  },
+  {
+   "blueLines": 2400,
+   "bytes": 53235,
+   "file": "groups/CHWK.json",
+   "group": "CHWK",
+   "pieces": 8854,
+   "sha256": "5a0d91f8d8d2b9852ece5c66ac204883a84ee6582630eb9153e17fbd08e15702"
+  },
+  {
+   "blueLines": 6858,
+   "bytes": 145580,
+   "file": "groups/CLAY.json",
+   "group": "CLAY",
+   "pieces": 21632,
+   "sha256": "874cb1fc440dd372d0b3d9d0575117e80b3afcfdae48b9d3df6a4c0e38cb267a"
+  },
+  {
+   "blueLines": 9488,
+   "bytes": 191431,
+   "file": "groups/CLRH.json",
+   "group": "CLRH",
+   "pieces": 29374,
+   "sha256": "c3d7b539956ad3a1b34e7f45d7aee5e8cdef3f3dffcc193f1b145f08bfde4ee1"
+  },
+  {
+   "blueLines": 6566,
+   "bytes": 122508,
+   "file": "groups/CLWR.json",
+   "group": "CLWR",
+   "pieces": 22736,
+   "sha256": "1ba0d52796686876e8a1bd184a2c766588b902b2bfe2c99749620eba2bc3c18b"
+  },
+  {
+   "blueLines": 10916,
+   "bytes": 217042,
+   "file": "groups/COLR.json",
+   "group": "COLR",
+   "pieces": 34328,
+   "sha256": "fadd9d95d2a4f974f5939d30ed520d3dc47fe3ccf94aeafee974e619cf83eaf6"
+  },
+  {
+   "blueLines": 2582,
+   "bytes": 57948,
+   "file": "groups/COMX.json",
+   "group": "COMX",
+   "pieces": 12439,
+   "sha256": "2ac4170909bdde93c9163be51882f9cf3113b884a2c3a62806e8215e7e4f142c"
+  },
+  {
+   "blueLines": 5396,
+   "bytes": 114885,
+   "file": "groups/COTR.json",
+   "group": "COTR",
+   "pieces": 28793,
+   "sha256": "55ca207d331625c480609f40a8ec8d04cc6ea9a12ea321a5f98e5aeeee6d7514"
+  },
+  {
+   "blueLines": 3818,
+   "bytes": 91214,
+   "file": "groups/COWN.json",
+   "group": "COWN",
+   "pieces": 19698,
+   "sha256": "1c8d2dee9f13d7810f3d3972924b99880af0fca3470639a914ff3f35bf793a0e"
+  },
+  {
+   "blueLines": 4680,
+   "bytes": 93133,
+   "file": "groups/CRKD.json",
+   "group": "CRKD",
+   "pieces": 20938,
+   "sha256": "12c419e0947cbd140be856584baee864e06cde1ad2b67798b82839581989a28d"
+  },
+  {
+   "blueLines": 2189,
+   "bytes": 47114,
+   "file": "groups/DEAD.json",
+   "group": "DEAD",
+   "pieces": 12328,
+   "sha256": "366c5c546ec5202c07d572339ba3e6fa8298fe161054f2d3daf11426f8bcb8b3"
+  },
+  {
+   "blueLines": 3487,
+   "bytes": 70216,
+   "file": "groups/DOGC.json",
+   "group": "DOGC",
+   "pieces": 13106,
+   "sha256": "61de6ffeac6ff7b91348e3eeff0b5038ab3e402cf27c7c9e19183c289f6dea70"
+  },
+  {
+   "blueLines": 2556,
+   "bytes": 51520,
+   "file": "groups/DRIR.json",
+   "group": "DRIR",
+   "pieces": 11076,
+   "sha256": "4e16d6ad61ebad58f66bc10ae5c682681f9c987d8b80ba69274b93933a1935b6"
+  },
+  {
+   "blueLines": 9314,
+   "bytes": 187849,
+   "file": "groups/DUNC.json",
+   "group": "DUNC",
+   "pieces": 26368,
+   "sha256": "38d0db6d81184e2497683b22d9c622d57d3da12c2509159a1b5926466e2d2717"
+  },
+  {
+   "blueLines": 9871,
+   "bytes": 204708,
+   "file": "groups/ELKR.json",
+   "group": "ELKR",
+   "pieces": 38034,
+   "sha256": "bd0615bbd52a330406d4fce5b9c0e7d56fec009609a9f1367d50ba8573e5c90c"
+  },
+  {
+   "blueLines": 1280,
+   "bytes": 26652,
+   "file": "groups/EUCH.json",
+   "group": "EUCH",
+   "pieces": 7648,
+   "sha256": "1b0f3b99e68404edae88a029c5dee38e791bdf91dad9accdb41563a7c1b065e7"
+  },
+  {
+   "blueLines": 2253,
+   "bytes": 43577,
+   "file": "groups/EUCL.json",
+   "group": "EUCL",
+   "pieces": 12854,
+   "sha256": "0752e30d021476c1c422fed615ad91f5549c8b0a0b56900848f9dd90643e9de9"
+  },
+  {
+   "blueLines": 8257,
+   "bytes": 165302,
+   "file": "groups/FINA.json",
+   "group": "FINA",
+   "pieces": 28658,
+   "sha256": "829f0d354bb76531b2c5e9cf1010d100ce246f831406907321521159ed312e1e"
+  },
+  {
+   "blueLines": 14837,
+   "bytes": 294328,
+   "file": "groups/FINL.json",
+   "group": "FINL",
+   "pieces": 39337,
+   "sha256": "0cd4b86b52c148ba8623c50b5ac0b392b0331a3e5fe68249bb02543c472f002d"
+  },
+  {
+   "blueLines": 8576,
+   "bytes": 171854,
+   "file": "groups/FIRE.json",
+   "group": "FIRE",
+   "pieces": 30844,
+   "sha256": "5c3a661e8bbe1a566630a1ab0fe4d9c00de82a7d6105a55a86ce5bb06cf98962"
+  },
+  {
+   "blueLines": 10362,
+   "bytes": 207107,
+   "file": "groups/FOXR.json",
+   "group": "FOXR",
+   "pieces": 28192,
+   "sha256": "750b0a94f339e37defd748d186a5169a1bc587789cdb0e97df470063f2594072"
+  },
+  {
+   "blueLines": 7497,
+   "bytes": 163489,
+   "file": "groups/FRAN.json",
+   "group": "FRAN",
+   "pieces": 40364,
+   "sha256": "f70991b8a4eb6246c158c566768a04fc734f1c14ff7771699cb8562e21324e39"
+  },
+  {
+   "blueLines": 8293,
+   "bytes": 177193,
+   "file": "groups/FRCN.json",
+   "group": "FRCN",
+   "pieces": 29449,
+   "sha256": "db7578d223cf26b9b2606a1a0df69a67c353b3ac84c5e76a70d1c2be50fc4e7c"
+  },
+  {
+   "blueLines": 3653,
+   "bytes": 73048,
+   "file": "groups/GLAR.json",
+   "group": "GLAR",
+   "pieces": 14350,
+   "sha256": "a36a0136c0e893774c4aeb4cb1e39d27232d88d9679dd996c36fae635b31fe61"
+  },
+  {
+   "blueLines": 5332,
+   "bytes": 121314,
+   "file": "groups/GOLD.json",
+   "group": "GOLD",
+   "pieces": 20140,
+   "sha256": "4f92e03889a45ccc2ad3b6570480b626de886fec981baf9037327e4ac8b8ce0f"
+  },
+  {
+   "blueLines": 11599,
+   "bytes": 265133,
+   "file": "groups/GRAI.json",
+   "group": "GRAI",
+   "pieces": 42628,
+   "sha256": "eba1696146ae3d29b56826c3505c17b4d919b5903b4483788525e9b25e4caba5"
+  },
+  {
+   "blueLines": 1031,
+   "bytes": 20385,
+   "file": "groups/GRNL.json",
+   "group": "GRNL",
+   "pieces": 8664,
+   "sha256": "8c1945d0beafc417400855763ebf889d9339386d9f5976211d50bc9e59c7b9cd"
+  },
+  {
+   "blueLines": 1698,
+   "bytes": 38139,
+   "file": "groups/GUIC.json",
+   "group": "GUIC",
+   "pieces": 9501,
+   "sha256": "765490ff1db5e75f3663834ac4b93a3c631d9b5bee39b957a8f155453e465861"
+  },
+  {
+   "blueLines": 4487,
+   "bytes": 99993,
+   "file": "groups/HARR.json",
+   "group": "HARR",
+   "pieces": 17956,
+   "sha256": "0f33ba62a98736a8db2d704570a1050388edc6613b1bd57d03aec0c348baf008"
+  },
+  {
+   "blueLines": 5279,
+   "bytes": 102925,
+   "file": "groups/HERR.json",
+   "group": "HERR",
+   "pieces": 17517,
+   "sha256": "215370a00fc93b3c2543e9089885be8c3765e4451f97337d15bd16114fdb9eac"
+  },
+  {
+   "blueLines": 2968,
+   "bytes": 72503,
+   "file": "groups/HOLB.json",
+   "group": "HOLB",
+   "pieces": 11615,
+   "sha256": "673343305e302012f82597c5799c4019cc88bad847f2c4747521332e31fe3e4e"
+  },
+  {
+   "blueLines": 14147,
+   "bytes": 282898,
+   "file": "groups/HOMA.json",
+   "group": "HOMA",
+   "pieces": 43147,
+   "sha256": "b24ae4bfd44807576923e4da8223fbd98e1154da1ed59b80fef6f211d456d702"
+  },
+  {
+   "blueLines": 2767,
+   "bytes": 57518,
+   "file": "groups/HORS.json",
+   "group": "HORS",
+   "pieces": 14235,
+   "sha256": "2440066f70b9d28fc39d9f4ad477dc9c35c4cf2d7d218337abc14461f7eab851"
+  },
+  {
+   "blueLines": 8282,
+   "bytes": 165595,
+   "file": "groups/INGR.json",
+   "group": "INGR",
+   "pieces": 25841,
+   "sha256": "2dfc8b0c048e1e7850613499a8607751e89fcdabec2e642cd34087115dc4b4a7"
+  },
+  {
+   "blueLines": 12937,
+   "bytes": 249485,
+   "file": "groups/INKR.json",
+   "group": "INKR",
+   "pieces": 39422,
+   "sha256": "226c312ac9056fe0ca8f965f3e896d4ac9eb99dd4fcda07000076e0c9eeaaee3"
+  },
+  {
+   "blueLines": 3513,
+   "bytes": 70895,
+   "file": "groups/JENR.json",
+   "group": "JENR",
+   "pieces": 11847,
+   "sha256": "01508fef8e5d28a274efb629359d95b08562e0305df3c889d7cba3b1e048cfa0"
+  },
+  {
+   "blueLines": 7133,
+   "bytes": 150186,
+   "file": "groups/JERV.json",
+   "group": "JERV",
+   "pieces": 25745,
+   "sha256": "f00b8a54edf324820162c3b0f48a802326654b1ed1f9350b2a32743b8e4b6c5a"
+  },
+  {
+   "blueLines": 3213,
+   "bytes": 62034,
+   "file": "groups/KEEC.json",
+   "group": "KEEC",
+   "pieces": 12756,
+   "sha256": "cb5ca445b0adbdad3b53033ac92199f28d977be15795d4ece42e4252a11e571a"
+  },
+  {
+   "blueLines": 8293,
+   "bytes": 164885,
+   "file": "groups/KETL.json",
+   "group": "KETL",
+   "pieces": 41536,
+   "sha256": "d80c8c8079056fceb9a19d309fdb682e2c4058f0d29a7f281e5a8eb24f59077d"
+  },
+  {
+   "blueLines": 9477,
+   "bytes": 189688,
+   "file": "groups/KHOR.json",
+   "group": "KHOR",
+   "pieces": 32533,
+   "sha256": "3ed796d41dcd1ec06b3f43a586fc86509aa83703052ae22b68526bc14915c156"
+  },
+  {
+   "blueLines": 8932,
+   "bytes": 173644,
+   "file": "groups/KHTZ.json",
+   "group": "KHTZ",
+   "pieces": 24906,
+   "sha256": "4988c1d8758ea815b8b8d6255e1923e3301488fff83212ad9c24c7e12f9a6e49"
+  },
+  {
+   "blueLines": 4555,
+   "bytes": 93164,
+   "file": "groups/KINR.json",
+   "group": "KINR",
+   "pieces": 15371,
+   "sha256": "e78d1357b669383715d1975db41622e545d3ce8884f01fa242f18774cea3f9ef"
+  },
+  {
+   "blueLines": 8591,
+   "bytes": 181594,
+   "file": "groups/KISP.json",
+   "group": "KISP",
+   "pieces": 30866,
+   "sha256": "1bbc0bc2a30b6f425e6c0ce55b21022097f3a6591bc449dd076956bdc83fa10c"
+  },
+  {
+   "blueLines": 11431,
+   "bytes": 223879,
+   "file": "groups/KITL.json",
+   "group": "KITL",
+   "pieces": 33000,
+   "sha256": "d39b450086856bf1b0343e20982e67f702d5670c5e0c61dcba4bcc2c6eaaa485"
+  },
+  {
+   "blueLines": 10084,
+   "bytes": 207520,
+   "file": "groups/KITR.json",
+   "group": "KITR",
+   "pieces": 31404,
+   "sha256": "9b22af20a0e724a51f88d95b5a30c4a7f287c6f50b503c6c392abc4f0b36412a"
+  },
+  {
+   "blueLines": 12066,
+   "bytes": 235418,
+   "file": "groups/KLIN.json",
+   "group": "KLIN",
+   "pieces": 38762,
+   "sha256": "ab450266c36203b7f7e7f437f7a59e5c569e1c7153f24971a5136698a41252dc"
+  },
+  {
+   "blueLines": 9415,
+   "bytes": 196793,
+   "file": "groups/KLUM.json",
+   "group": "KLUM",
+   "pieces": 31601,
+   "sha256": "8b0d9fae645c300d5ab07bf6eadcbab28028182bc037e1a691ed57d0fdc61d41"
+  },
+  {
+   "blueLines": 13402,
+   "bytes": 278712,
+   "file": "groups/KNIG.json",
+   "group": "KNIG",
+   "pieces": 39151,
+   "sha256": "d9684a767da3f58c3e4e7f7fc500c06fc567f18dec3ea3589c5e9b57f93db96b"
+  },
+  {
+   "blueLines": 10407,
+   "bytes": 209856,
+   "file": "groups/KOTL.json",
+   "group": "KOTL",
+   "pieces": 38687,
+   "sha256": "ff123eadc3c653d47bf57afb6c7607e6345b221b7931a48dceb464a468175875"
+  },
+  {
+   "blueLines": 12487,
+   "bytes": 249519,
+   "file": "groups/KOTR.json",
+   "group": "KOTR",
+   "pieces": 37612,
+   "sha256": "d4be73c0acae6104027325168c1e2c6d1ebba2eb964a1b640f5ea46ca9ef940b"
+  },
+  {
+   "blueLines": 9057,
+   "bytes": 176233,
+   "file": "groups/KSHR.json",
+   "group": "KSHR",
+   "pieces": 23720,
+   "sha256": "ffd1b86e3e90ce0e0ec9697d9c8b0d11af1394e84db5c822bbb62f8de682f330"
+  },
+  {
+   "blueLines": 3196,
+   "bytes": 63318,
+   "file": "groups/KTSU.json",
+   "group": "KTSU",
+   "pieces": 14188,
+   "sha256": "58e86073daa7ba5d013bc96d8cde68ad1ab2d814eb79fa4c4b38ec54ef5b6d90"
+  },
+  {
+   "blueLines": 8498,
+   "bytes": 168684,
+   "file": "groups/KUMR.json",
+   "group": "KUMR",
+   "pieces": 24731,
+   "sha256": "70a478f7295c9fe43f57af41b826e8f577315f8bb9b0f2ada9014ab6ae1f0f82"
+  },
+  {
+   "blueLines": 9753,
+   "bytes": 194993,
+   "file": "groups/LARL.json",
+   "group": "LARL",
+   "pieces": 34688,
+   "sha256": "f526929f6cc4462e4fe4de8f0e20006f9fb1bb7d59241248db262d019343a350"
+  },
+  {
+   "blueLines": 7800,
+   "bytes": 170016,
+   "file": "groups/LBIR.json",
+   "group": "LBIR",
+   "pieces": 22746,
+   "sha256": "a2a2adf2b439eb44a8065852edf0e9dbf86ec4b686d5758873ae5a4643519f06"
+  },
+  {
+   "blueLines": 3774,
+   "bytes": 78384,
+   "file": "groups/LCHL.json",
+   "group": "LCHL",
+   "pieces": 19603,
+   "sha256": "e5ac7229c4f6f21fee39ea9a4405dc72dad0db035e14311a19809b15006b1f54"
+  },
+  {
+   "blueLines": 3512,
+   "bytes": 78492,
+   "file": "groups/LCHR.json",
+   "group": "LCHR",
+   "pieces": 21314,
+   "sha256": "f0095db9850bf6b9f97b6d774e9afe79f187c598946f395e30c245f5c62891b3"
+  },
+  {
+   "blueLines": 5671,
+   "bytes": 109370,
+   "file": "groups/LDEN.json",
+   "group": "LDEN",
+   "pieces": 23600,
+   "sha256": "1b579a007d28dc522e8064d91f177a5cc58a4b9b265b7ca2f56cca362cecdaa7"
+  },
+  {
+   "blueLines": 1486,
+   "bytes": 30437,
+   "file": "groups/LEUT.json",
+   "group": "LEUT",
+   "pieces": 7374,
+   "sha256": "e9c012489aeeab5c3d27343da1ed25dab2ce8a2adabde430d7bd1be0dd174e68"
+  },
+  {
+   "blueLines": 6513,
+   "bytes": 143995,
+   "file": "groups/LFRA.json",
+   "group": "LFRA",
+   "pieces": 27440,
+   "sha256": "698670d0317d1557d1e1bfece4a28b5a376494cc8cd27e3e619bdb844c58fcd2"
+  },
+  {
+   "blueLines": 10282,
+   "bytes": 208007,
+   "file": "groups/LILL.json",
+   "group": "LILL",
+   "pieces": 33689,
+   "sha256": "16ebb3e488a81130f432b5629becb5a825ca19c5a70b43f8ae647add467050fe"
+  },
+  {
+   "blueLines": 6416,
+   "bytes": 124764,
+   "file": "groups/LISR.json",
+   "group": "LISR",
+   "pieces": 19376,
+   "sha256": "dd0d0787ea7b324afdd91359820414dc30c3594196cd7ce1e71046695d6b3a2e"
+  },
+  {
+   "blueLines": 807,
+   "bytes": 18812,
+   "file": "groups/LKEL.json",
+   "group": "LKEL",
+   "pieces": 3360,
+   "sha256": "6fe53aac565c0c0618c6c2aacab222d30ab94ac08e63785e40e4eb1a1416a07d"
+  },
+  {
+   "blueLines": 10455,
+   "bytes": 226699,
+   "file": "groups/LNAR.json",
+   "group": "LNAR",
+   "pieces": 34597,
+   "sha256": "e3675474ad8904d48a7e11c0cb6cde198cc0d6e1533e9dcc4531ae53badb1aa8"
+  },
+  {
+   "blueLines": 5229,
+   "bytes": 116110,
+   "file": "groups/LNIC.json",
+   "group": "LNIC",
+   "pieces": 23643,
+   "sha256": "5b9e397398abd6d34bf677c62df747aad3145eb770007924d5dff3d9e1b9d620"
+  },
+  {
+   "blueLines": 2148,
+   "bytes": 44320,
+   "file": "groups/LNRS.json",
+   "group": "LNRS",
+   "pieces": 11411,
+   "sha256": "3112d63ffe55e6fc8f89fa75a891d09afec25ef2dbdbd7fe9d5a0372a8006a79"
+  },
+  {
+   "blueLines": 6671,
+   "bytes": 140712,
+   "file": "groups/LNTH.json",
+   "group": "LNTH",
+   "pieces": 34152,
+   "sha256": "1eddb0b8dfb51fa1ac441174da65b9871c8df216324ce80386ba0866fd9426a1"
+  },
+  {
+   "blueLines": 5151,
+   "bytes": 103098,
+   "file": "groups/LOMI.json",
+   "group": "LOMI",
+   "pieces": 18893,
+   "sha256": "f28e9803d1cbff0f171e56898fc08400b8be9ca86bbe9ad21f063dd69521c72e"
+  },
+  {
+   "blueLines": 5849,
+   "bytes": 120150,
+   "file": "groups/LRDO.json",
+   "group": "LRDO",
+   "pieces": 21012,
+   "sha256": "2624b44b3cdf8761a3bc31db77be88d9e57c5c84a9089efbd0172b53b5aea8bd"
+  },
+  {
+   "blueLines": 1843,
+   "bytes": 38617,
+   "file": "groups/LSAL.json",
+   "group": "LSAL",
+   "pieces": 11459,
+   "sha256": "6be45f689b54e531fcfefbeef8de1ae24cbee3c2f22718d0a9e51c50449090ac"
+  },
+  {
+   "blueLines": 11251,
+   "bytes": 238180,
+   "file": "groups/LSKE.json",
+   "group": "LSKE",
+   "pieces": 37806,
+   "sha256": "cc7b364962ce6905b263f38316947df1bf9462c1210dbd527e9dcdc7df3947e7"
+  },
+  {
+   "blueLines": 6862,
+   "bytes": 130092,
+   "file": "groups/LSTR.json",
+   "group": "LSTR",
+   "pieces": 20250,
+   "sha256": "bcb5d45604e73de64820ecec4f9a2dae2b24aba1c6e3dd7bb3fb696512fc1c82"
+  },
+  {
+   "blueLines": 1837,
+   "bytes": 39863,
+   "file": "groups/LTRE.json",
+   "group": "LTRE",
+   "pieces": 10391,
+   "sha256": "6ca92d4a99297a85703a9b385c0e64146277811190539a7c432a6f943c0b169f"
+  },
+  {
+   "blueLines": 4502,
+   "bytes": 88835,
+   "file": "groups/MAHD.json",
+   "group": "MAHD",
+   "pieces": 23536,
+   "sha256": "be270f0ebe66b0a6338c1eea0f40288396a4410c11e1d6b96adc348dd36083ab"
+  },
+  {
+   "blueLines": 1726,
+   "bytes": 33191,
+   "file": "groups/MBNK.json",
+   "group": "MBNK",
+   "pieces": 8070,
+   "sha256": "176758800a582cbff838829ddea63419059df6b5ce408e52273ae1cd6502ce75"
+  },
+  {
+   "blueLines": 6368,
+   "bytes": 133834,
+   "file": "groups/MCGR.json",
+   "group": "MCGR",
+   "pieces": 25154,
+   "sha256": "64141d4c6f8dbc5004eb7d04c7250c69142ce2913427adeb679bd1194021c696"
+  },
+  {
+   "blueLines": 4800,
+   "bytes": 87407,
+   "file": "groups/MESC.json",
+   "group": "MESC",
+   "pieces": 13792,
+   "sha256": "ba6c0e481ce984e6fcd92e7c82e23769de1dedb33043043e208ae967d87c34a7"
+  },
+  {
+   "blueLines": 4777,
+   "bytes": 96203,
+   "file": "groups/MESI.json",
+   "group": "MESI",
+   "pieces": 16881,
+   "sha256": "eb1b6cbcfe610fe1c7d26d7d7edb07b6fe771aeb130aba0321ca71c5a31c2788"
+  },
+  {
+   "blueLines": 1737,
+   "bytes": 37615,
+   "file": "groups/MFRA.json",
+   "group": "MFRA",
+   "pieces": 8812,
+   "sha256": "24e0ec660e7d680c41988cbbf831912bf88125ce033ded38d425c36dfc735ba9"
+  },
+  {
+   "blueLines": 2118,
+   "bytes": 44465,
+   "file": "groups/MIDR.json",
+   "group": "MIDR",
+   "pieces": 9586,
+   "sha256": "fbccc797420af4da138fbe4e98d9c3e3f4a80563927f9a17eb49ecc3ffdd69f0"
+  },
+  {
+   "blueLines": 9812,
+   "bytes": 220948,
+   "file": "groups/MORI.json",
+   "group": "MORI",
+   "pieces": 27526,
+   "sha256": "fd155f76f95da28bf9d13723bbddc973de7320bc5e1af695930e09d38c2f189e"
+  },
+  {
+   "blueLines": 15447,
+   "bytes": 317400,
+   "file": "groups/MORK.json",
+   "group": "MORK",
+   "pieces": 52813,
+   "sha256": "e395bd957c8bea60c3d86dd83939907bfd039eeebdd1f7cd29fdd610be777213"
+  },
+  {
+   "blueLines": 6753,
+   "bytes": 151114,
+   "file": "groups/MORR.json",
+   "group": "MORR",
+   "pieces": 29093,
+   "sha256": "7dc3970b0a2ac6b034cdb25006e6f919e2524bddd4559c01f351e3615a7bcf8c"
+  },
+  {
+   "blueLines": 10065,
+   "bytes": 199664,
+   "file": "groups/MSKE.json",
+   "group": "MSKE",
+   "pieces": 30006,
+   "sha256": "b1927c61081f088efb02e9b0ac8d70e10b94a77bd5f672ba284b383104442c69"
+  },
+  {
+   "blueLines": 10673,
+   "bytes": 211580,
+   "file": "groups/MSTR.json",
+   "group": "MSTR",
+   "pieces": 36152,
+   "sha256": "30a551fbc300b3897197bdaa84e674f2b435e39d967ce74b5d041fad678107c2"
+  },
+  {
+   "blueLines": 30,
+   "bytes": 607,
+   "file": "groups/MURT.json",
+   "group": "MURT",
+   "pieces": 14412,
+   "sha256": "9bd1b84a18d4bf5003810229cf9a4a58832c500fa56d872552cf806db05e79ec"
+  },
+  {
+   "blueLines": 1266,
+   "bytes": 25809,
+   "file": "groups/MUSK.json",
+   "group": "MUSK",
+   "pieces": 8007,
+   "sha256": "a647cb96ce20f363692b7602949539231691435ac39f128008d9fbaed9c8b169"
+  },
+  {
+   "blueLines": 5443,
+   "bytes": 103438,
+   "file": "groups/NAHR.json",
+   "group": "NAHR",
+   "pieces": 21349,
+   "sha256": "6995df16fa257f625043c0f47f1896192f71419c521f2061d47e6a36bbc0d340"
+  },
+  {
+   "blueLines": 8258,
+   "bytes": 153151,
+   "file": "groups/NAKR.json",
+   "group": "NAKR",
+   "pieces": 24866,
+   "sha256": "76ef395cb1dd699783bbbf7524bb6f0c1a05e0cec60698c8bdb474406f224228"
+  },
+  {
+   "blueLines": 2807,
+   "bytes": 57361,
+   "file": "groups/NARC.json",
+   "group": "NARC",
+   "pieces": 19258,
+   "sha256": "3d5f5ce4a8aa2d3b3b7e76abcb234ce24057fd98107d6e08e003421be5444d4f"
+  },
+  {
+   "blueLines": 11219,
+   "bytes": 218994,
+   "file": "groups/NASC.json",
+   "group": "NASC",
+   "pieces": 32282,
+   "sha256": "b4a02a56aea3cdec3bb8fc713edb615cc113f7c2b25887fa6503ef4755c51186"
+  },
+  {
+   "blueLines": 5500,
+   "bytes": 119337,
+   "file": "groups/NASR.json",
+   "group": "NASR",
+   "pieces": 20576,
+   "sha256": "59c4d56b71cfa738133d801d99e7be3d6ba95abe5297fe708ea0110a0f4cbbfc"
+  },
+  {
+   "blueLines": 6862,
+   "bytes": 141186,
+   "file": "groups/NATR.json",
+   "group": "NATR",
+   "pieces": 32336,
+   "sha256": "e86582061323d966de55df130e289217eb6af8c290238ebc969a1b273334de7d"
+  },
+  {
+   "blueLines": 3543,
+   "bytes": 72423,
+   "file": "groups/NAZR.json",
+   "group": "NAZR",
+   "pieces": 21184,
+   "sha256": "1a2baf06b84faec45246c16646da30e7c6ff7b431b23aab7ebcfdecf5768c989"
+  },
+  {
+   "blueLines": 789,
+   "bytes": 14573,
+   "file": "groups/NBNK.json",
+   "group": "NBNK",
+   "pieces": 3895,
+   "sha256": "33c56aa9c5948e80942f912cb9664cc5558eb666f108564fc163106706def87d"
+  },
+  {
+   "blueLines": 8424,
+   "bytes": 164883,
+   "file": "groups/NECL.json",
+   "group": "NECL",
+   "pieces": 25808,
+   "sha256": "4e42d30e895f662a6e519cc8a7ef22f89ccf49dfc6770d0f94f8ad4a12f26b01"
+  },
+  {
+   "blueLines": 5342,
+   "bytes": 109655,
+   "file": "groups/NECR.json",
+   "group": "NECR",
+   "pieces": 27706,
+   "sha256": "24f3d6a8f069d985d99a189eeb04707ee1902131112a6669ff0c462a430cd58e"
+  },
+  {
+   "blueLines": 2706,
+   "bytes": 59472,
+   "file": "groups/NEVI.json",
+   "group": "NEVI",
+   "pieces": 10360,
+   "sha256": "087991e6d8d75e512fe9e17255201f330199d8ab426d2d5f18fbd53ad2d21df0"
+  },
+  {
+   "blueLines": 2841,
+   "bytes": 62268,
+   "file": "groups/NICL.json",
+   "group": "NICL",
+   "pieces": 14297,
+   "sha256": "f060a581d3bb789f7d8cd77062796208da9e320a8d845c42a821755dca4cb7d5"
+  },
+  {
+   "blueLines": 9313,
+   "bytes": 188605,
+   "file": "groups/NIEL.json",
+   "group": "NIEL",
+   "pieces": 29359,
+   "sha256": "2acc5bf8e17e5c9a10b3b13b51b4c68ad0e8f6e94b2735c51342973e92a314b6"
+  },
+  {
+   "blueLines": 4321,
+   "bytes": 98625,
+   "file": "groups/NIMP.json",
+   "group": "NIMP",
+   "pieces": 18315,
+   "sha256": "467ad9baee291e242d5345aa2dc78b26411ed3170b3f161a1a2cc0e519896d7f"
+  },
+  {
+   "blueLines": 6222,
+   "bytes": 133840,
+   "file": "groups/OKAN.json",
+   "group": "OKAN",
+   "pieces": 32260,
+   "sha256": "78d7bdaae77549a281176e1b25fe5b14e05f266af91c49279372ec7b2118fef2"
+  },
+  {
+   "blueLines": 9255,
+   "bytes": 184640,
+   "file": "groups/OSPK.json",
+   "group": "OSPK",
+   "pieces": 23444,
+   "sha256": "b71107cb87e5ae40ec86376cd7936f229099a957c2056c6fa5ca294599cfa8a1"
+  },
+  {
+   "blueLines": 19289,
+   "bytes": 384198,
+   "file": "groups/OWIK.json",
+   "group": "OWIK",
+   "pieces": 55319,
+   "sha256": "c2129429d975b5292d251cd9617747b9f89fefc6971317970b6fa07f58089e74"
+  },
+  {
+   "blueLines": 4639,
+   "bytes": 95338,
+   "file": "groups/PARA.json",
+   "group": "PARA",
+   "pieces": 17049,
+   "sha256": "1f20fd4b7f0590fc7c1ae467b77366e5bfd10e88a01ab297b183551e03c1ad39"
+  },
+  {
+   "blueLines": 1316,
+   "bytes": 30612,
+   "file": "groups/PARK.json",
+   "group": "PARK",
+   "pieces": 7506,
+   "sha256": "dfd2936801bae4991c8d56bdbb6db7c183b2ade083dca6d2c2290ff7146f963f"
+  },
+  {
+   "blueLines": 12923,
+   "bytes": 264713,
+   "file": "groups/PARS.json",
+   "group": "PARS",
+   "pieces": 43659,
+   "sha256": "960d6954dbf0e110567fcaaabe314935444c886912b0bd2cc257ba2b78b894ec"
+  },
+  {
+   "blueLines": 13564,
+   "bytes": 275003,
+   "file": "groups/PCEA.json",
+   "group": "PCEA",
+   "pieces": 37952,
+   "sha256": "eee974a84fa7d350b9b71096c35496d741f730908a191528c9f83edbc98b369f"
+  },
+  {
+   "blueLines": 9861,
+   "bytes": 194969,
+   "file": "groups/PINE.json",
+   "group": "PINE",
+   "pieces": 42893,
+   "sha256": "ecfd933717a3d4baf2febda8d0ed79cfe3162505ecec927c9ebb4be6a5cebda1"
+  },
+  {
+   "blueLines": 1718,
+   "bytes": 37010,
+   "file": "groups/PORI.json",
+   "group": "PORI",
+   "pieces": 6051,
+   "sha256": "d2b8ee889e4c7deb70d57736197cd55bd3eb5784298ebf462bbf5ac7ac53c552"
+  },
+  {
+   "blueLines": 6923,
+   "bytes": 144806,
+   "file": "groups/QUES.json",
+   "group": "QUES",
+   "pieces": 30576,
+   "sha256": "6e741e0e39f3d6a35115350ffcb2a4c63f79a12375d7b06d87f88a404d532fdb"
+  },
+  {
+   "blueLines": 8829,
+   "bytes": 175665,
+   "file": "groups/REVL.json",
+   "group": "REVL",
+   "pieces": 26992,
+   "sha256": "cd762adfc624a750cbdc8c122830219e6af5396ac689963b4e7f706559940d9d"
+  },
+  {
+   "blueLines": 1023,
+   "bytes": 22972,
+   "file": "groups/SAJR.json",
+   "group": "SAJR",
+   "pieces": 9487,
+   "sha256": "ebfd48b4fe308b1dd3d30f58e38bab3e4b577345e64be98500410d7093725a2d"
+  },
+  {
+   "blueLines": 2536,
+   "bytes": 59787,
+   "file": "groups/SALM.json",
+   "group": "SALM",
+   "pieces": 13105,
+   "sha256": "16fa8d9894cfbd70589562401c2a4a7d7b37ea2adee842e115c5c869f21bf8c5"
+  },
+  {
+   "blueLines": 2029,
+   "bytes": 42980,
+   "file": "groups/SALR.json",
+   "group": "SALR",
+   "pieces": 10695,
+   "sha256": "fd66b59df8417e3fd3264573a87f2632e78f199342be54a07066fdba70ac5a8d"
+  },
+  {
+   "blueLines": 6768,
+   "bytes": 159390,
+   "file": "groups/SANJ.json",
+   "group": "SANJ",
+   "pieces": 27351,
+   "sha256": "ea65dfd5adbee14cb28029366edc262688fcfd4743aafe276d2ab5f33b137f1b"
+  },
+  {
+   "blueLines": 28282,
+   "bytes": 567583,
+   "file": "groups/SETN.json",
+   "group": "SETN",
+   "pieces": 78914,
+   "sha256": "6c685db8e34f44a921ae27d909b19a84a99b0c539ed04cbb341525af0d82ec29"
+  },
+  {
+   "blueLines": 7755,
+   "bytes": 163456,
+   "file": "groups/SEYM.json",
+   "group": "SEYM",
+   "pieces": 24521,
+   "sha256": "3237ce81db272bf512386ec576706be4e7ec9ce05a88c4ad214505b0559bfc0c"
+  },
+  {
+   "blueLines": 7863,
+   "bytes": 159219,
+   "file": "groups/SHER.json",
+   "group": "SHER",
+   "pieces": 26076,
+   "sha256": "8da07f481fe259475035e47eae5e0b000aedd52ab0eb2ba3b2cbc5d0582e0eef"
+  },
+  {
+   "blueLines": 4181,
+   "bytes": 88472,
+   "file": "groups/SHUL.json",
+   "group": "SHUL",
+   "pieces": 18144,
+   "sha256": "9af7128baf076285c79c7da6c0b7a2b3c5e587b334c2acaa1c067d3257d06490"
+  },
+  {
+   "blueLines": 9063,
+   "bytes": 181370,
+   "file": "groups/SIML.json",
+   "group": "SIML",
+   "pieces": 41487,
+   "sha256": "0eebb281ac2552bc15616c6cbb666bebf8781bb6fb475bf9ecc1af7586b23c50"
+  },
+  {
+   "blueLines": 1896,
+   "bytes": 37067,
+   "file": "groups/SKGT.json",
+   "group": "SKGT",
+   "pieces": 8362,
+   "sha256": "4d5a0ecd630bd75b9d257d13f77f47534de655cba71cec250ba3bc8fdd48213a"
+  },
+  {
+   "blueLines": 6264,
+   "bytes": 125853,
+   "file": "groups/SLOC.json",
+   "group": "SLOC",
+   "pieces": 21022,
+   "sha256": "211b3c25d0407cb3f301e50136080abd84f5c95df02616ccb975abba6ed05b1d"
+  },
+  {
+   "blueLines": 8861,
+   "bytes": 179692,
+   "file": "groups/SMAR.json",
+   "group": "SMAR",
+   "pieces": 34363,
+   "sha256": "dbb88a5b0fb12ecd4b16c7d39528e6d3fd6b769e3edfcc576f124558482ccabd"
+  },
+  {
+   "blueLines": 9356,
+   "bytes": 199027,
+   "file": "groups/SQAM.json",
+   "group": "SQAM",
+   "pieces": 33085,
+   "sha256": "e850c6dc0289ee1022354da31618afe5efc239b2a3c603502e53b2aadf807dc4"
+  },
+  {
+   "blueLines": 4449,
+   "bytes": 94509,
+   "file": "groups/STHM.json",
+   "group": "STHM",
+   "pieces": 20727,
+   "sha256": "53e8a0189a00f27939978918a5795f938f1234278c667dadbc4670b4d62ad029"
+  },
+  {
+   "blueLines": 5819,
+   "bytes": 110417,
+   "file": "groups/STIR.json",
+   "group": "STIR",
+   "pieces": 15726,
+   "sha256": "5e1da41397b1a7c4a5c84fefa12581ad9777f89f46dad4f48167f47e5d4b3c08"
+  },
+  {
+   "blueLines": 3105,
+   "bytes": 65307,
+   "file": "groups/STUL.json",
+   "group": "STUL",
+   "pieces": 16010,
+   "sha256": "8ba5f13527d9970256a98f7c7ffd734e92c8fa04ba56c5eea3282bd001f155a2"
+  },
+  {
+   "blueLines": 2292,
+   "bytes": 46440,
+   "file": "groups/STUR.json",
+   "group": "STUR",
+   "pieces": 13308,
+   "sha256": "b5dfe611c958e7ffb6bcacc58b3e4c0a09a73ad9aac712bae7043d1aedd796a6"
+  },
+  {
+   "blueLines": 6072,
+   "bytes": 134702,
+   "file": "groups/SUST.json",
+   "group": "SUST",
+   "pieces": 22891,
+   "sha256": "693d48f04389462a2adb59195fa21cff3dfcefabf4ddb71183044e04eec582fb"
+  },
+  {
+   "blueLines": 4386,
+   "bytes": 87376,
+   "file": "groups/SWIR.json",
+   "group": "SWIR",
+   "pieces": 18491,
+   "sha256": "6edbf2583aa43198fdad9972bfc11bb71199e6385a43d6cc5708b688cf2e2849"
+  },
+  {
+   "blueLines": 2471,
+   "bytes": 52624,
+   "file": "groups/TABR.json",
+   "group": "TABR",
+   "pieces": 12685,
+   "sha256": "6346102dcf3a5c10a3823d2c73a8bd83463558d672e6a939d4f8f6002a193170"
+  },
+  {
+   "blueLines": 2803,
+   "bytes": 58537,
+   "file": "groups/TAHR.json",
+   "group": "TAHR",
+   "pieces": 11125,
+   "sha256": "3406d4423688ae026568f196e232be86e912f20bbcf18ae50b54dfd180b4bdc6"
+  },
+  {
+   "blueLines": 3294,
+   "bytes": 76398,
+   "file": "groups/TAHS.json",
+   "group": "TAHS",
+   "pieces": 11744,
+   "sha256": "ce91a1d1b854537f2f2019140e3c16805b6a4830a15eab49fbb3231f53f81e4e"
+  },
+  {
+   "blueLines": 3781,
+   "bytes": 77385,
+   "file": "groups/TAKL.json",
+   "group": "TAKL",
+   "pieces": 15832,
+   "sha256": "4bb6be3fddb2cc2731be6240acbe8659c9821c39b650e898111fa21958f850a8"
+  },
+  {
+   "blueLines": 4135,
+   "bytes": 81481,
+   "file": "groups/TASR.json",
+   "group": "TASR",
+   "pieces": 15534,
+   "sha256": "bc5c7d6925891e5ec2fb85e0ee392f788b8cd1fb85aa68c4bd70042eca47ec5c"
+  },
+  {
+   "blueLines": 11426,
+   "bytes": 218926,
+   "file": "groups/TATR.json",
+   "group": "TATR",
+   "pieces": 32319,
+   "sha256": "c9fb74ebc58933e41dde513c7747b51b912ffe964fd657346d1a74d9d994f624"
+  },
+  {
+   "blueLines": 4361,
+   "bytes": 92918,
+   "file": "groups/TAYR.json",
+   "group": "TAYR",
+   "pieces": 11979,
+   "sha256": "3aba77bc1409058e24ab5b572703c8db29f66e80da49ecbb8152006758fa98d8"
+  },
+  {
+   "blueLines": 4777,
+   "bytes": 92576,
+   "file": "groups/TESR.json",
+   "group": "TESR",
+   "pieces": 18770,
+   "sha256": "085c0522e8932dc331b0e2e02ac567e5969b7072a19d2e1a9f945521053c4805"
+  },
+  {
+   "blueLines": 6178,
+   "bytes": 132722,
+   "file": "groups/THOM.json",
+   "group": "THOM",
+   "pieces": 24440,
+   "sha256": "f9ed7391aa1bb69f805e1b2555af8344df8d207769769a9541a20d98c018684c"
+  },
+  {
+   "blueLines": 13394,
+   "bytes": 271676,
+   "file": "groups/TOBA.json",
+   "group": "TOBA",
+   "pieces": 38802,
+   "sha256": "e8efc528d271272c58d30b5fe8360104648d0602a9a35d2eff370fa4806cea74"
+  },
+  {
+   "blueLines": 14331,
+   "bytes": 286923,
+   "file": "groups/TOOD.json",
+   "group": "TOOD",
+   "pieces": 41349,
+   "sha256": "b16e618109c46d692e96ddd3fdb4099cfd346dc4c1110188dc2a8f268e797934"
+  },
+  {
+   "blueLines": 8719,
+   "bytes": 170040,
+   "file": "groups/TSAY.json",
+   "group": "TSAY",
+   "pieces": 22472,
+   "sha256": "1d1d8694ad4b20f3a603dd4b2a9fa351217976335612107631e100538ee766db"
+  },
+  {
+   "blueLines": 3844,
+   "bytes": 87796,
+   "file": "groups/TSIT.json",
+   "group": "TSIT",
+   "pieces": 16022,
+   "sha256": "0e72f8e28bdf77c3f07eddcfe31ebda82c5e5a9fb3a0e806bd7933fc0556dc64"
+  },
+  {
+   "blueLines": 1624,
+   "bytes": 34787,
+   "file": "groups/TWAC.json",
+   "group": "TWAC",
+   "pieces": 12314,
+   "sha256": "7859cd4316baa4ba445dd3957fce866143e9059ebd488acb92b2e309784b1e3f"
+  },
+  {
+   "blueLines": 9527,
+   "bytes": 187110,
+   "file": "groups/UARL.json",
+   "group": "UARL",
+   "pieces": 30457,
+   "sha256": "4da930db89453efbe5434e88f5b98f491d3a602e833b1fc1f62186c2c81c1442"
+  },
+  {
+   "blueLines": 5702,
+   "bytes": 119787,
+   "file": "groups/UBIR.json",
+   "group": "UBIR",
+   "pieces": 15617,
+   "sha256": "484141197219fac9d52542501882cb91210b3456ce5ed0e1880090c2f6598a91"
+  },
+  {
+   "blueLines": 3152,
+   "bytes": 69404,
+   "file": "groups/UCHR.json",
+   "group": "UCHR",
+   "pieces": 18454,
+   "sha256": "1e0d82cd101deded32d865204e627ecc8b9e8db7cb028fe639df67e9f630c430"
+  },
+  {
+   "blueLines": 3198,
+   "bytes": 68083,
+   "file": "groups/UDEN.json",
+   "group": "UDEN",
+   "pieces": 21226,
+   "sha256": "def2f8a98d90798d10c827cf896f6f648627ccb7e6a84457ed6d58f662800c60"
+  },
+  {
+   "blueLines": 4789,
+   "bytes": 95812,
+   "file": "groups/UEUT.json",
+   "group": "UEUT",
+   "pieces": 21885,
+   "sha256": "872a865f7a9f5dfb1d39babbdf406c3dfbe1ac604b9aebdaf5d2d6555ed94807"
+  },
+  {
+   "blueLines": 11451,
+   "bytes": 222962,
+   "file": "groups/UFRA.json",
+   "group": "UFRA",
+   "pieces": 35447,
+   "sha256": "a7ae9facc598e941a908a6a56432d969fe5c3f05d135d36c50d1629c6187dd11"
+  },
+  {
+   "blueLines": 3399,
+   "bytes": 65842,
+   "file": "groups/UJER.json",
+   "group": "UJER",
+   "pieces": 14421,
+   "sha256": "def6d1c2285b95309577633901c8bcd6643ca82add8784a79f172c098743f9b8"
+  },
+  {
+   "blueLines": 9924,
+   "bytes": 221787,
+   "file": "groups/UNAR.json",
+   "group": "UNAR",
+   "pieces": 30241,
+   "sha256": "a3f03b6690554bf99a70fe85be38a89390df2fddecefd736470a5b154fa447c2"
+  },
+  {
+   "blueLines": 7311,
+   "bytes": 146935,
+   "file": "groups/UNRS.json",
+   "group": "UNRS",
+   "pieces": 27684,
+   "sha256": "bbba491822683833624bb0517a4d88e51dd01221637ba3447ac84877e6fcc114"
+  },
+  {
+   "blueLines": 7386,
+   "bytes": 148359,
+   "file": "groups/UNTH.json",
+   "group": "UNTH",
+   "pieces": 29361,
+   "sha256": "8855e3813dec3b42e2cad26d4f396fdee09395e66ccc92be6a9ae0e3dc237a9d"
+  },
+  {
+   "blueLines": 4530,
+   "bytes": 85259,
+   "file": "groups/UNUR.json",
+   "group": "UNUR",
+   "pieces": 13535,
+   "sha256": "e152d8325c0f886725cc6c595b8759dbab6eaeb08b8fc77d40e604fb7bbdfaff"
+  },
+  {
+   "blueLines": 4811,
+   "bytes": 96487,
+   "file": "groups/UOMI.json",
+   "group": "UOMI",
+   "pieces": 17359,
+   "sha256": "e1f0701b86a81485edc8ee232f794dbe0f2949df7f7950e443a2c34b8735b2fc"
+  },
+  {
+   "blueLines": 5918,
+   "bytes": 120900,
+   "file": "groups/UPCE.json",
+   "group": "UPCE",
+   "pieces": 23198,
+   "sha256": "d32797a3860a902b1cc1baaa15d42ba28860371576af8cde46ecaeece0871960"
+  },
+  {
+   "blueLines": 4607,
+   "bytes": 96596,
+   "file": "groups/USHU.json",
+   "group": "USHU",
+   "pieces": 20454,
+   "sha256": "aa3cba941334c8836d83e15a9773b9462da9ff75e0560bfc87f07479e767f528"
+  },
+  {
+   "blueLines": 7558,
+   "bytes": 158355,
+   "file": "groups/USKE.json",
+   "group": "USKE",
+   "pieces": 27268,
+   "sha256": "a2ef5b854a992760243bdf4a45d4623928870f582c31c7a7948ede0d79a32919"
+  },
+  {
+   "blueLines": 6146,
+   "bytes": 122265,
+   "file": "groups/USTK.json",
+   "group": "USTK",
+   "pieces": 21923,
+   "sha256": "a675c73b0885e9df30d3b52697d583e5f4a22dba0b2ba724a2626b47e25c4f72"
+  },
+  {
+   "blueLines": 1475,
+   "bytes": 30937,
+   "file": "groups/UTRE.json",
+   "group": "UTRE",
+   "pieces": 7048,
+   "sha256": "975b076b5e15cada84cdcc3045ea5c0b11a4a9183ebeab5d5b6b52372b65a963"
+  },
+  {
+   "blueLines": 537,
+   "bytes": 13838,
+   "file": "groups/VICT.json",
+   "group": "VICT",
+   "pieces": 3562,
+   "sha256": "ce00cc89c7f4e62420a9fa10ca86155ea4398b5f0468af49a01b6dc1651747a1"
+  },
+  {
+   "blueLines": 3415,
+   "bytes": 75600,
+   "file": "groups/WILL.json",
+   "group": "WILL",
+   "pieces": 18769,
+   "sha256": "223ee10a6baf8ba4ed6f0cffde223068b6bad3042f7186dc0902245bc3444f0f"
+  },
+  {
+   "blueLines": 7945,
+   "bytes": 162511,
+   "file": "groups/WORC.json",
+   "group": "WORC",
+   "pieces": 22786,
+   "sha256": "bb7adb1f0bb81eec7442c8e8494f45a00ed9afbe255263d373da69db69d76ca3"
+  },
+  {
+   "blueLines": 6838,
+   "bytes": 143697,
+   "file": "groups/ZYMO.json",
+   "group": "ZYMO",
+   "pieces": 23998,
+   "sha256": "1cc12d3271a25b43c3dc15f62f5ccb3ce0d494aeae3aae924ca91970429a16f4"
+  }
+ ],
+ "licence": "Open Government Licence - British Columbia",
+ "measureRounding": "whole metres",
+ "source": "Freshwater Fish Habitat Accessibility MODEL - Pacific Salmon and Steelhead (Province of B.C.), built with bcfishpass",
+ "sourceDate": "2026-12-16T03:07:40.185Z",
+ "sourceUrl": "https://nrs.objectstore.gov.bc.ca/bchamp/freshwater_fish_habitat_accessibility_MODEL.gpkg.zip",
+ "title": "Freshwater fish habitat accessibility, by blue line (compact)"
+}

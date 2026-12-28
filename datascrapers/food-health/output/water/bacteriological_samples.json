@@ -73608,17 +73608,24 @@
     "google_geocode_query": "2 Avenue, Dease Lake, BC, Canada",
     "google_geocode_status": "OK",
     "google_geocoded_at": "2026-05-10T14:13:41.823510",
-    "latitude": 54.0647744,
-    "longitude": -128.6032091,
-    "google_geocoded_address": "2 Dease Lake Hwy, Kitimat, BC V8C 2K6, Canada",
-    "google_place_id": "ChIJLWZXrLSEc1QRTu_fYlHP-Rc",
-    "google_location_type": "ROOFTOP",
-    "google_partial_match": false,
-    "google_expected_city_distance_km": 493.8,
+    "latitude": 58.4366236,
+    "longitude": -129.9959247,
+    "google_geocoded_address": "2nd Ave, Dease Lake, BC",
+    "google_place_id": null,
+    "google_location_type": "GEOMETRIC_CENTER",
+    "google_partial_match": true,
     "google_geocode_quality": "review",
     "google_geocode_quality_issues": [
-      "far_from_expected_city"
-    ]
+      "manual_review"
+    ],
+    "google_geocode_override": {
+      "applied": true,
+      "notes": "BC Address Geocoder point for 2nd Avenue; replaces a match on Dease Lake Highway in Kitimat. Keep as review because the pumphouse itself was not found, only its street.",
+      "sources": [
+        "https://geocoder.api.gov.bc.ca/addresses.json?maxResults=1&addressString=2nd+Avenue%2C+Dease+Lake%2C+BC",
+        "https://www.openstreetmap.org/way/28808026"
+      ]
+    }
   },
   {
     "dataset": "bacteriological",
@@ -74096,17 +74103,23 @@
     "google_geocode_query": "Highway 37, Dease Lake, BC, Canada",
     "google_geocode_status": "OK",
     "google_geocoded_at": "2026-05-10T14:16:49.585352",
-    "latitude": 56.7408261,
-    "longitude": -129.7886808,
-    "google_geocoded_address": "BC-37, British Columbia, Canada",
-    "google_place_id": "ChIJsZeKdDE_9lMRnBc4rrk6lS4",
-    "google_location_type": "GEOMETRIC_CENTER",
-    "google_partial_match": false,
-    "google_expected_city_distance_km": 189.1,
+    "latitude": 58.4347217,
+    "longitude": -129.986118,
+    "google_geocoded_address": "Block D, Highway 37, Dease Lake, BC V0C 1L0",
+    "google_place_id": null,
+    "google_location_type": "ROOFTOP",
+    "google_partial_match": true,
     "google_geocode_quality": "review",
     "google_geocode_quality_issues": [
-      "geocoded_address_missing_expected_city"
-    ]
+      "manual_review"
+    ],
+    "google_geocode_override": {
+      "applied": true,
+      "notes": "Service BC Centre, the government office on Highway 37; replaces the middle of Highway 37. Keep as review because the building is matched by its description, not by the number DW8.",
+      "sources": [
+        "https://www.openstreetmap.org/node/7040373251"
+      ]
+    }
   },
   {
     "dataset": "bacteriological",
@@ -74265,18 +74278,21 @@
     "google_geocode_query": "Site 19, Lot 3134 Highway 37, Dease Lake, BC, Canada",
     "google_geocode_status": "OK",
     "google_geocoded_at": "2026-05-10T14:17:32.350835",
-    "latitude": 56.7408261,
-    "longitude": -129.7886808,
-    "google_geocoded_address": "BC-37, British Columbia, Canada",
-    "google_place_id": "ChIJsZeKdDE_9lMRnBc4rrk6lS4",
+    "latitude": 58.4515508,
+    "longitude": -129.9885426,
+    "google_geocoded_address": "District Lot 3134, Cassiar District, Highway 37, Dease Lake, BC",
+    "google_place_id": null,
     "google_location_type": "GEOMETRIC_CENTER",
-    "google_partial_match": true,
-    "google_expected_city_distance_km": 189.1,
-    "google_geocode_quality": "review",
-    "google_geocode_quality_issues": [
-      "geocoded_address_missing_expected_city",
-      "partial_match"
-    ]
+    "google_partial_match": false,
+    "google_geocode_quality": "ok",
+    "google_geocode_quality_issues": [],
+    "google_geocode_override": {
+      "applied": true,
+      "notes": "Centre of the surveyed lot in the address, District Lot 3134 (5 ha); replaces the middle of Highway 37.",
+      "sources": [
+        "https://openmaps.gov.bc.ca/geo/pub/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=pub:WHSE_TANTALIS.TA_SURVEY_PARCELS_SVW&outputFormat=application/json&srsName=EPSG:4326&cql_filter=PIN_SID=1705540"
+      ]
+    }
   },
   {
     "dataset": "bacteriological",
@@ -75634,17 +75650,24 @@
     "google_geocode_query": "Highway 37, Dease Lake, BC, Canada",
     "google_geocode_status": "OK",
     "google_geocoded_at": "2026-05-10T14:16:49.585352",
-    "latitude": 56.7408261,
-    "longitude": -129.7886808,
-    "google_geocoded_address": "BC-37, British Columbia, Canada",
-    "google_place_id": "ChIJsZeKdDE_9lMRnBc4rrk6lS4",
+    "latitude": 58.4338875,
+    "longitude": -129.9874801,
+    "google_geocoded_address": "5 Commercial Drive, Dease Lake, BC V0C 1L0",
+    "google_place_id": null,
     "google_location_type": "GEOMETRIC_CENTER",
-    "google_partial_match": false,
-    "google_expected_city_distance_km": 189.1,
+    "google_partial_match": true,
     "google_geocode_quality": "review",
     "google_geocode_quality_issues": [
-      "geocoded_address_missing_expected_city"
-    ]
+      "manual_review"
+    ],
+    "google_geocode_override": {
+      "applied": true,
+      "notes": "The district gives its board office as 5 Commercial Drive; this is the BC Address Geocoder point for that street. Replaces the middle of Highway 37. Keep as review because the building itself was not found.",
+      "sources": [
+        "https://www.sd87.bc.ca/?page_id=54",
+        "https://geocoder.api.gov.bc.ca/addresses.json?maxResults=1&addressString=Commercial+Drive%2C+Dease+Lake%2C+BC"
+      ]
+    }
   },
   {
     "dataset": "bacteriological",
@@ -201680,20 +201703,23 @@
     "google_geocode_query": "Km 1.2 South Hirsch Main, Kitimat, BC, Canada",
     "google_geocode_status": "OK",
     "google_geocoded_at": "2026-05-10T14:16:55.072583",
-    "latitude": 49.1413395,
-    "longitude": -121.9026592,
-    "google_geocoded_address": "East Chilliwack - Southside, Chilliwack, BC, Canada",
-    "google_place_id": "ChIJYwRng1NAhFQR2n_vE9mPeoE",
-    "google_location_type": "APPROXIMATE",
+    "latitude": 54.0580831,
+    "longitude": -128.5800778,
+    "google_geocoded_address": "Coastal GasLink Kitimat Meter Station, South Hirsch Mainline, Kitimat, BC",
+    "google_place_id": null,
+    "google_location_type": "GEOMETRIC_CENTER",
     "google_partial_match": true,
-    "google_expected_city_distance_km": 717.4,
     "google_geocode_quality": "review",
     "google_geocode_quality_issues": [
-      "approximate_location",
-      "far_from_expected_city",
-      "geocoded_address_missing_expected_city",
-      "partial_match"
-    ]
+      "manual_review"
+    ],
+    "google_geocode_override": {
+      "applied": true,
+      "notes": "Where the powerline enters the Coastal GasLink Kitimat Meter Station on the survey plan in the notice (UTM 9N 527487 E, 5990066 N), about 1.2 km along the road from Forest Avenue. Replaces a match in Chilliwack. Keep as review because this places the station, not the building or tank within it.",
+      "sources": [
+        "https://www.coastalgaslink.com/siteassets/pdfs/construction/notifications/cgl4703-cgp-ir-nb-0071_kitimat_powerline_mar_01_2021.pdf"
+      ]
+    }
   },
   {
     "dataset": "bacteriological",
@@ -201710,20 +201736,23 @@
     "google_geocode_query": "Km 1.2 South Hirsch Main, Kitimat, BC, Canada",
     "google_geocode_status": "OK",
     "google_geocoded_at": "2026-05-10T14:16:55.072583",
-    "latitude": 49.1413395,
-    "longitude": -121.9026592,
-    "google_geocoded_address": "East Chilliwack - Southside, Chilliwack, BC, Canada",
-    "google_place_id": "ChIJYwRng1NAhFQR2n_vE9mPeoE",
-    "google_location_type": "APPROXIMATE",
+    "latitude": 54.0580831,
+    "longitude": -128.5800778,
+    "google_geocoded_address": "Coastal GasLink Kitimat Meter Station, South Hirsch Mainline, Kitimat, BC",
+    "google_place_id": null,
+    "google_location_type": "GEOMETRIC_CENTER",
     "google_partial_match": true,
-    "google_expected_city_distance_km": 717.4,
     "google_geocode_quality": "review",
     "google_geocode_quality_issues": [
-      "approximate_location",
-      "far_from_expected_city",
-      "geocoded_address_missing_expected_city",
-      "partial_match"
-    ]
+      "manual_review"
+    ],
+    "google_geocode_override": {
+      "applied": true,
+      "notes": "Where the powerline enters the Coastal GasLink Kitimat Meter Station on the survey plan in the notice (UTM 9N 527487 E, 5990066 N), about 1.2 km along the road from Forest Avenue. Replaces a match in Chilliwack. Keep as review because this places the station, not the building or tank within it.",
+      "sources": [
+        "https://www.coastalgaslink.com/siteassets/pdfs/construction/notifications/cgl4703-cgp-ir-nb-0071_kitimat_powerline_mar_01_2021.pdf"
+      ]
+    }
   },
   {
     "dataset": "bacteriological",
@@ -201740,20 +201769,23 @@
     "google_geocode_query": "Km 1.2 South Hirsch Main, Kitimat, BC, Canada",
     "google_geocode_status": "OK",
     "google_geocoded_at": "2026-05-10T14:16:55.072583",
-    "latitude": 49.1413395,
-    "longitude": -121.9026592,
-    "google_geocoded_address": "East Chilliwack - Southside, Chilliwack, BC, Canada",
-    "google_place_id": "ChIJYwRng1NAhFQR2n_vE9mPeoE",
-    "google_location_type": "APPROXIMATE",
+    "latitude": 54.0580831,
+    "longitude": -128.5800778,
+    "google_geocoded_address": "Coastal GasLink Kitimat Meter Station, South Hirsch Mainline, Kitimat, BC",
+    "google_place_id": null,
+    "google_location_type": "GEOMETRIC_CENTER",
     "google_partial_match": true,
-    "google_expected_city_distance_km": 717.4,
     "google_geocode_quality": "review",
     "google_geocode_quality_issues": [
-      "approximate_location",
-      "far_from_expected_city",
-      "geocoded_address_missing_expected_city",
-      "partial_match"
-    ]
+      "manual_review"
+    ],
+    "google_geocode_override": {
+      "applied": true,
+      "notes": "Where the powerline enters the Coastal GasLink Kitimat Meter Station on the survey plan in the notice (UTM 9N 527487 E, 5990066 N), about 1.2 km along the road from Forest Avenue. Replaces a match in Chilliwack. Keep as review because this places the station, not the building or tank within it.",
+      "sources": [
+        "https://www.coastalgaslink.com/siteassets/pdfs/construction/notifications/cgl4703-cgp-ir-nb-0071_kitimat_powerline_mar_01_2021.pdf"
+      ]
+    }
   },
   {
     "dataset": "bacteriological",
@@ -201770,24 +201802,23 @@
     "google_geocode_query": "Km 1.2 South Hirsch Main, Kitimat, BC, Canada",
     "google_geocode_status": "OK",
     "google_geocoded_at": "2026-05-10T14:16:55.072583",
-    "latitude": 53.9777054,
-    "longitude": -128.6450924,
-    "google_geocoded_address": "Wathl Creek Rd, Kitimat-Stikine, BC V8C 9B2, Canada",
-    "google_place_id": "ChIJYwRng1NAhFQR2n_vE9mPeoE",
+    "latitude": 54.0580831,
+    "longitude": -128.5800778,
+    "google_geocoded_address": "Coastal GasLink Kitimat Meter Station, South Hirsch Mainline, Kitimat, BC",
+    "google_place_id": null,
     "google_location_type": "GEOMETRIC_CENTER",
     "google_partial_match": true,
     "google_geocode_quality": "review",
     "google_geocode_quality_issues": [
-      "partial_match"
+      "manual_review"
     ],
     "google_geocode_override": {
       "applied": true,
-      "notes": "Approximate Kitimat-area fix using South Hirsch Creek/Wathl Creek road context; replaces incorrect Chilliwack partial match. Keep as review because the exact trailer point was not found.",
+      "notes": "Where the powerline enters the Coastal GasLink Kitimat Meter Station on the survey plan in the notice (UTM 9N 527487 E, 5990066 N), about 1.2 km along the road from Forest Avenue. Replaces an earlier approximate point about 10 km south on Wathl Creek Road. Keep as review because this places the station, not the building or tank within it.",
       "sources": [
-        "https://www.google.com/maps/search/?api=1&query=South+Hirsch+Creek+FSR+Wathl+Creek+FSR+Kitimat+BC"
+        "https://www.coastalgaslink.com/siteassets/pdfs/construction/notifications/cgl4703-cgp-ir-nb-0071_kitimat_powerline_mar_01_2021.pdf"
       ]
-    },
-    "google_expected_city_distance_km": 8.3
+    }
   },
   {
     "dataset": "bacteriological",
@@ -474852,19 +474883,22 @@
     "google_geocode_query": "18344 Highway 16 East, Valemount, V0E 2Z0, BC, Canada",
     "google_geocode_status": "OK",
     "google_geocoded_at": "2026-05-10T14:13:35.170181",
-    "latitude": 54.1015293,
-    "longitude": -125.3076946,
-    "google_geocoded_address": "BC-16, British Columbia, Canada",
-    "google_place_id": "Eh9CQy0xNiwgQnJpdGlzaCBDb2x1bWJpYSwgQ2FuYWRhIi4qLAoUChIJR6_iE4ojdlQRG7oKp0LKs5oSFAoSCak0iZ-ACoNTEbUoxrdG4UlT",
-    "google_location_type": "GEOMETRIC_CENTER",
-    "google_partial_match": true,
-    "google_expected_city_distance_km": 424.0,
-    "google_geocode_quality": "review",
-    "google_geocode_quality_issues": [
-      "far_from_expected_city",
-      "geocoded_address_missing_expected_city",
-      "partial_match"
-    ]
+    "latitude": 53.0351271,
+    "longitude": -119.2316646,
+    "google_geocoded_address": "18344 Hwy 16, Mount Robson, BC",
+    "google_place_id": null,
+    "google_location_type": "ROOFTOP",
+    "google_partial_match": false,
+    "google_geocode_quality": "ok",
+    "google_geocode_quality_issues": [],
+    "google_geocode_override": {
+      "applied": true,
+      "notes": "BC Address Geocoder match on the house number, beside the Mount Robson store and cafe; replaces the middle of Highway 16.",
+      "sources": [
+        "https://geocoder.api.gov.bc.ca/addresses.json?maxResults=1&addressString=18344+Highway+16%2C+Valemount%2C+BC",
+        "https://www.openstreetmap.org/way/127274563"
+      ]
+    }
   },
   {
     "dataset": "bacteriological",
@@ -476782,19 +476816,22 @@
     "google_geocode_query": "12155 Highway 16 East, Valemount, V0E 2Z0, BC, Canada",
     "google_geocode_status": "OK",
     "google_geocoded_at": "2026-05-10T14:12:40.484917",
-    "latitude": 54.1015293,
-    "longitude": -125.3076946,
-    "google_geocoded_address": "BC-16, British Columbia, Canada",
-    "google_place_id": "ChIJR6_iE4ojdlQRG7oKp0LKs5o",
-    "google_location_type": "GEOMETRIC_CENTER",
-    "google_partial_match": true,
-    "google_expected_city_distance_km": 424.0,
-    "google_geocode_quality": "review",
-    "google_geocode_quality_issues": [
-      "far_from_expected_city",
-      "geocoded_address_missing_expected_city",
-      "partial_match"
-    ]
+    "latitude": 53.0532533,
+    "longitude": -119.5977991,
+    "google_geocoded_address": "12155 McBride Hwy 16 E, Dunster, BC",
+    "google_place_id": null,
+    "google_location_type": "ROOFTOP",
+    "google_partial_match": false,
+    "google_geocode_quality": "ok",
+    "google_geocode_quality_issues": [],
+    "google_geocode_override": {
+      "applied": true,
+      "notes": "BC Address Geocoder match on the house number, 33 km from Valemount, as the resort's listing says; replaces the middle of Highway 16.",
+      "sources": [
+        "https://geocoder.api.gov.bc.ca/addresses.json?maxResults=1&addressString=12155+Highway+16+E%2C+Tete+Jaune+Cache%2C+BC",
+        "https://hellobc.com/listings/thompson-okanagan_tete-jaune-cache_4541039_terracana-ranch-resort"
+      ]
+    }
   },
   {
     "dataset": "bacteriological",

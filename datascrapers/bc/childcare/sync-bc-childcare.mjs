@@ -1,6 +1,7 @@
-import { mkdir, writeFile } from 'node:fs/promises'
+import { writeFile } from 'node:fs/promises'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { readArcgisLayer, replaceSnapshot } from '../../lib/arcgis-layer.mjs'
 
 const CHILDCARE_DIR = path.dirname(fileURLToPath(import.meta.url))
 const OUTPUT_DIR = path.join(CHILDCARE_DIR, 'output')
@@ -14,37 +15,13 @@ const METADATA_URL =
 const MAP_URL = 'https://maps.gov.bc.ca/ess/hm/ccf/'
 const CSV_URL =
   'https://catalogue.data.gov.bc.ca/dataset/4cc207cc-ff03-44f8-8c5f-415af5224646/resource/9a9f14e1-03ea-4a11-936a-6e77b15eeb39/download/childcare_locations.csv'
-const PAGE_SIZE = 1000
-
-function layerQueryUrl(offset) {
-  const params = new URLSearchParams({
-    where: "UPPER(LOCALITY) = 'PRINCE GEORGE'",
-    outFields: '*',
-    outSR: '4326',
-    f: 'geojson',
-    returnGeometry: 'true',
-    resultRecordCount: String(PAGE_SIZE),
-    resultOffset: String(offset),
-  })
-  return `${LAYER_URL}/query?${params.toString()}`
-}
 
 async function fetchLayer() {
-  const features = []
-  let offset = 0
-
-  while (true) {
-    const response = await fetch(layerQueryUrl(offset), {
-      headers: { 'user-agent': 'PGMaps bcdatamapper childcare scraper' },
-    })
-    if (!response.ok) throw new Error(`Failed to fetch child care layer: ${response.status}`)
-    const geojson = await response.json()
-    const pageFeatures = geojson.features ?? []
-    features.push(...pageFeatures)
-    if (!geojson.exceededTransferLimit || pageFeatures.length < PAGE_SIZE) break
-    offset += pageFeatures.length
-  }
-
+  const { features } = await readArcgisLayer(LAYER_URL, {
+    name: 'BC child care',
+    params: { where: "UPPER(LOCALITY) = 'PRINCE GEORGE'", outFields: '*', outSR: '4326', f: 'geojson' },
+    headers: { 'user-agent': 'PGMaps bcdatamapper childcare scraper' },
+  })
   return features
 }
 
@@ -159,8 +136,7 @@ async function main() {
     license: 'Open Government Licence - British Columbia',
   }
 
-  await mkdir(OUTPUT_DIR, { recursive: true })
-  await writeFile(OUTPUT_GEOJSON, `${JSON.stringify(geojson)}\n`)
+  await replaceSnapshot(OUTPUT_GEOJSON, geojson, { name: 'BC child care' })
   await writeFile(OUTPUT_MANIFEST, `${JSON.stringify(manifest, null, 2)}\n`)
   console.log(`BC child care: wrote ${features.length} features to ${OUTPUT_GEOJSON}`)
 }

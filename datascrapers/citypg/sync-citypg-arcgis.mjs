@@ -1,5 +1,4 @@
-import { mkdir, writeFile } from 'node:fs/promises'
-import path from 'node:path'
+import { syncArcgisDatasets } from '../lib/arcgis-layer.mjs'
 
 const DATASETS = [
   {
@@ -179,64 +178,7 @@ const DATASETS = [
   },
 ]
 
-const PAGE_SIZE = 2000
-
-function queryUrl(layerUrl, offset) {
-  const params = new URLSearchParams({
-    where: '1=1',
-    outFields: '*',
-    outSR: '4326',
-    f: 'geojson',
-    resultRecordCount: String(PAGE_SIZE),
-    resultOffset: String(offset),
-  })
-  return `${layerUrl}/query?${params.toString()}`
-}
-
-async function fetchJson(url) {
-  const response = await fetch(url)
-  if (!response.ok) {
-    throw new Error(`Failed to fetch ${url}: ${response.status}`)
-  }
-  return response.json()
-}
-
-async function fetchLayer(dataset) {
-  const features = []
-  let offset = 0
-  let template = null
-
-  while (true) {
-    const geojson = await fetchJson(queryUrl(dataset.url, offset))
-    if (geojson.type !== 'FeatureCollection' || !Array.isArray(geojson.features)) {
-      throw new Error(`${dataset.name} did not return a GeoJSON FeatureCollection`)
-    }
-
-    if (!template) {
-      template = {
-        ...geojson,
-        features,
-      }
-    }
-
-    features.push(...geojson.features)
-    if (!geojson.exceededTransferLimit || geojson.features.length < PAGE_SIZE) break
-    offset += PAGE_SIZE
-  }
-
-  return template ?? { type: 'FeatureCollection', features }
-}
-
-async function main() {
-  for (const dataset of DATASETS) {
-    const geojson = await fetchLayer(dataset)
-    await mkdir(path.dirname(dataset.output), { recursive: true })
-    await writeFile(dataset.output, `${JSON.stringify(geojson)}\n`)
-    console.log(`${dataset.name}: wrote ${geojson.features.length} features to ${dataset.output}`)
-  }
-}
-
-main().catch((err) => {
+syncArcgisDatasets(DATASETS).catch((err) => {
   console.error(err)
   process.exit(1)
 })

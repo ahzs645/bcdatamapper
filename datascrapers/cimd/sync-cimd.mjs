@@ -1,43 +1,10 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import path from 'node:path'
+import { parseCsv } from '../lib/csv.mjs'
 
 const SOURCE = process.env.PG_CIMD_CSV || process.argv[2]
 const DA_GEOJSON = 'public/data/census/prince_george_da.geo.json'
 const OUTPUT = 'public/data/cimd/prince_george_cimd_2021.json'
-
-function parseCsv(text) {
-  const rows = []
-  const lines = text.replace(/^\uFEFF/, '').split(/\r?\n/).filter(Boolean)
-  if (!lines.length) return rows
-  const headers = splitCsvLine(lines[0])
-  for (const line of lines.slice(1)) {
-    const values = splitCsvLine(line)
-    rows.push(Object.fromEntries(headers.map((header, index) => [header.trim(), values[index] ?? ''])))
-  }
-  return rows
-}
-
-function splitCsvLine(line) {
-  const values = []
-  let current = ''
-  let quoted = false
-  for (let index = 0; index < line.length; index += 1) {
-    const char = line[index]
-    if (char === '"' && line[index + 1] === '"') {
-      current += '"'
-      index += 1
-    } else if (char === '"') {
-      quoted = !quoted
-    } else if (char === ',' && !quoted) {
-      values.push(current)
-      current = ''
-    } else {
-      current += char
-    }
-  }
-  values.push(current)
-  return values
-}
 
 function numberFrom(row, names) {
   for (const name of names) {

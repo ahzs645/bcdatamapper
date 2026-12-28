@@ -1,13 +1,8 @@
 import { readFile } from 'node:fs/promises'
+import { sleep } from '../../lib/run.mjs'
 
 export const BC_ADDRESS_GEOCODER_URL = 'https://geocoder.api.gov.bc.ca/addresses.json'
 export const OVERPASS_URL = 'https://overpass-api.de/api/interpreter'
-
-export function sleep(ms) {
-  return new Promise((resolve) => {
-    setTimeout(resolve, ms)
-  })
-}
 
 export async function readJsonIfExists(filePath, fallback) {
   try {

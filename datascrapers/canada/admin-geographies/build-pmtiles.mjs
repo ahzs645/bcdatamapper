@@ -1,7 +1,6 @@
 #!/usr/bin/env node
 
 import { spawnSync } from 'node:child_process'
-import { createHash } from 'node:crypto'
 import { createReadStream } from 'node:fs'
 import { mkdir, readFile, rm, stat, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
@@ -9,6 +8,7 @@ import { basename, dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { gunzipSync } from 'node:zlib'
 import { PMTiles, SharedPromiseCache } from 'pmtiles'
+import { sha256File } from '../../lib/checksum.mjs'
 
 const SCRIPT_DIR = dirname(fileURLToPath(import.meta.url))
 const OUTPUT_ROOT = join(SCRIPT_DIR, 'output')
@@ -154,12 +154,6 @@ async function readFeatureCollection(path) {
   return collection
 }
 
-async function sha256(path) {
-  const hash = createHash('sha256')
-  for await (const chunk of createReadStream(path)) hash.update(chunk)
-  return hash.digest('hex')
-}
-
 class NodeFileSource {
   constructor(path) {
     this.path = path
@@ -192,7 +186,7 @@ async function inspectArchive(path, expectedLayerIds) {
     archive.getHeader(),
     archive.getMetadata(),
     stat(path),
-    sha256(path),
+    sha256File(path),
   ])
   const vectorLayers = metadata.vector_layers ?? []
   const actualLayerIds = new Set(vectorLayers.map((layer) => layer.id))
@@ -299,7 +293,7 @@ try {
     sourceManifest: {
       path: 'manifest.json',
       generatedAt: sourceManifest.generatedAt,
-      sha256: await sha256(sourceManifestPath),
+      sha256: await sha256File(sourceManifestPath),
     },
     storage: {
       provider: 'Cloudflare R2',

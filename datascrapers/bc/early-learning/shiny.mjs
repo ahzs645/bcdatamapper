@@ -82,6 +82,16 @@ export function initialInputs(region, scale = 'overall', wave = 9) {
 export function plain(value) {
   return String(value?.html ?? value ?? '').replace(/<[^>]*>/g, ' ').replace(/&amp;/g, '&').replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim()
 }
+// A school-district breadcrumb adds " - SD57" while hover labels use only
+// the name. Keep mismatched identifiers intact so the area checks fail.
+export function regionName(label, region) {
+  const name = plain(label)
+  const code = region.id.slice(region.boundary.length + 1)
+  const suffixes = [' - ' + code]
+  if (region.boundary === 'GEOSD' && /^\d+$/.test(code)) suffixes.push(' - SD' + code)
+  const suffix = suffixes.find(s => name.endsWith(s))
+  return (suffix ? name.slice(0, -suffix.length) : name) || region.name
+}
 export function charts(value) {
   return (value?.x?.data ?? []).filter(t => Array.isArray(t.x) && Array.isArray(t.y)).map(t => ({ name: t.name ?? '', x: t.x, y: t.y, counts: t.customdata ?? t.hovertext, meta: t.meta, hover: t.hovertemplate, lineColor: t.line?.color }))
 }
