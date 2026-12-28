@@ -22,6 +22,14 @@ The builder writes a plain `cache/traffic.sqlite` and a deterministic `output/tr
 - Join `studies.id` to `turns.study` or `vehicle_classes.study`. Minute is the start of a 15-minute interval, measured from local midnight. Approach refers to the side vehicles arrive from. Count all four approaches once. The class split covers those same vehicles. Class names can have different definitions across studies. `short_counts` holds surveys 111 and 927. `downtown_trucks` preserves the separate 2007 report's aggregate table, including its published averages and rounded shares. Its exact count dates are uncertain.
 - `safety` includes all-crash location-year rows from Prince George and WARS Northern Region reports. ICBC amount is crashes, WARS amount is animals, and one WARS row is one report. Unmapped ICBC locations have null coordinates. The local flag limits maps to the PG window. The nearest line calculation uses a local equirectangular approximation at 53.91° N. `matched_safety` requires a section within 75 metres and same-year AADT. Nearby intersections can include cross-street crashes. Do not add the two reporting sources or infer a risk rate from AADT alone.
 
+## Survey coverage
+
+Of the 98 local Ministry archives, 81 provided turning movements and two provided short counts. The 15 encrypted workbooks remain in the index with their source URLs and an entry in `import_notes`. The accompanying metadata gives no reason for encryption. Use the Ministry survey number from the archive metadata to request an accessible copy.
+
+There are 78 surveys with vehicle classes, including short count 111. Four workbooks list bicycles separately from the combined motor vehicles. Use `survey_index.has_bicycle_turns` to find them. The 104 bicycle movements in `bicycle_turns` use the same time, approach and movement columns as `turns`.
+
 ## Checks
 
-Survey workbooks with inaccessible encrypted sheets remain indexed without observations. Older spreadsheets can repeat the same observations in peak summaries. Only the original interval table is used. Empty pre-filled slots are excluded. The City study's weekday and Saturday windows use different dates. The page-106 duplicate times, copied subtotal and blank row are left out. The program fails on an unexpected workbook layout, an ambiguous report, or totals outside the checks in the importer.
+Older spreadsheets can repeat the same observations in peak summaries. Only the original interval table is used. Empty pre-filled slots are excluded. The City study's weekday and Saturday windows use different dates. The page-106 duplicate times, copied subtotal and blank row are left out.
+
+The importer checks all 12 movements in each interval against the combined sheet before keeping a class split. A conflicting class subtotal is recorded in `import_notes`. In survey 103 at 17:45, the truck sheet prints a zero subtotal. Seven truck movements plus 157 passenger vehicles agree with the combined 164, including every individual turn. The database retains the seven movements. A mismatch on the combined sheet or a bicycle sheet stops the build.

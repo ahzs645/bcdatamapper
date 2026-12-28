@@ -19,13 +19,14 @@ CLASS = {
     "lt": "Light trucks",
     "loadedlogging": "Loaded logging",
     "unloadedlogging": "Unloaded logging",
+    "loadedloggingtrucks": "Loaded logging",
+    "unloadedloggingtrucks": "Unloaded logging",
     "rv": "RVs",
     "rvs": "RVs",
     "lighttrucksbuses": "Light trucks & buses",
     "ltbusrv": "Light trucks, buses & RVs",
     "heavytrucksminuslogging": "Other heavy trucks",
     "motorcycles": "Motorcycles",
-    "bicycles": "Bicycles",
     "pickupsvans": "Pickups & vans",
     "carssuvsminivans": "Cars, SUVs & minivans",
     "pvs": "Passenger vehicles",
@@ -49,7 +50,7 @@ def counts(row, indices):
     return result
 
 
-def table(sheet):
+def table(sheet, *, class_warnings=None):
     for h in range(1, min(70, sheet.nrows)):
         header = [key(c) for c in sheet.row_values(h)]
         left = [i for i, v in enumerate(header) if v == "left"]
@@ -106,7 +107,14 @@ def table(sheet):
                 and isinstance(row[vol], float)
                 and sum(cells) != row[vol]
             ):
-                raise ValueError("turn sum differs from total")
+                # Only a class sheet has an independent check of all 12 cells
+                # against the combined sheet below. Totals and bikes stay strict.
+                if class_warnings is None:
+                    raise ValueError("turn sum differs from total")
+                class_warnings.append(
+                    f"{sheet.name} at {minute // 60:02d}:{minute % 60:02d}: "
+                    f"individual turns sum to {sum(cells)}, printed volume {row[vol]:g}."
+                )
             data[minute] = cells
         return data
     return {}
@@ -152,22 +160,35 @@ def workbook(point):
             if xlrd.xldate_as_datetime(row[6], book.datemode).date() != date:
                 raise ValueError("workbook date differs from survey index")
     classes = {}
+    bicycles = {}
+    warnings = []
     for s in book.sheets():
+        if "%" in s.name:
+            continue
+        if key(s.name) == "bicycles":
+            bicycles = table(s)
+            if bicycles.keys() != rows.keys():
+                raise ValueError("bicycle periods differ from combined sheet")
+            continue
         name = CLASS.get(key(s.name))
         if not name:
             continue
-        try:
-            values = table(s)
-        except ValueError:
-            continue
+        values = table(s, class_warnings=warnings)
         if values and name not in classes:
             classes[name] = values
     # Publish a class split only if it reconciles for every turn and period.
-    if any(
+    if classes and any(
         [sum(c.get(m, [0] * 12)[j] for c in classes.values()) for j in range(12)] != v
         for m, v in rows.items()
     ):
         classes = {}
+        warnings.append(
+            "Class totals differ from combined movements. Class split omitted."
+        )
+    elif warnings:
+        warnings.append(
+            "Kept class movements after checking every turn against the combined sheet."
+        )
     title = re.sub(r"^\d{4} Survey at ", "", p["NAME"], flags=re.I)
     return (
         str(sid),
@@ -177,6 +198,8 @@ def workbook(point):
         DOWNLOAD + str(sid),
         rows,
         classes,
+        bicycles,
+        warnings,
     )
 
 
@@ -252,4 +275,6 @@ def municipal():
                 STUDY + f"#page={page}",
                 rows,
                 {},
+                {},
+                [],
             )

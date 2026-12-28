@@ -49,6 +49,26 @@ class TrafficSnapshot(unittest.TestCase):
 
     def test_turns_and_classes(self):
         self.assertEqual(
+            self.scalar("SELECT count(*) FROM survey_index WHERE has_classes"), 78
+        )
+        self.assertEqual(
+            self.scalar(
+                "SELECT count(*) FROM import_notes WHERE note='Workbook is encrypted'"
+            ),
+            15,
+        )
+        self.assertEqual(
+            self.scalar("""SELECT vehicles FROM vehicle_classes
+            WHERE study='103' AND minute=1065 AND category='Trucks'"""),
+            7,
+        )
+        self.assertEqual(
+            self.scalar(
+                "SELECT count(*) FROM import_notes WHERE source='103' AND note LIKE '%printed volume 0%'"
+            ),
+            1,
+        )
+        self.assertEqual(
             self.scalar("""SELECT count(*) FROM (
             SELECT study,minute FROM turns GROUP BY 1,2 HAVING count(*)!=4)"""),
             0,
@@ -70,6 +90,22 @@ class TrafficSnapshot(unittest.TestCase):
         self.assertEqual(
             self.scalar(
                 "SELECT count(*) FROM turns WHERE study LIKE 'pg-106-%' AND minute IN (780,930,945)"
+            ),
+            0,
+        )
+
+    def test_bicycles(self):
+        self.assertEqual(
+            self.scalar("SELECT count(*) FROM survey_index WHERE has_bicycle_turns"), 4
+        )
+        self.assertEqual(
+            self.db.execute("""SELECT study,count(*),sum(turn_left+through+turn_right)
+            FROM bicycle_turns GROUP BY study ORDER BY study""").fetchall(),
+            [("933", 112, 24), ("945", 112, 23), ("947", 112, 45), ("952", 112, 12)],
+        )
+        self.assertEqual(
+            self.scalar(
+                "SELECT count(*) FROM vehicle_classes WHERE category='Bicycles'"
             ),
             0,
         )

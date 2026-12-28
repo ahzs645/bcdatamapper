@@ -44,6 +44,12 @@ CREATE TABLE turns (
   approach TEXT CHECK(approach IN ('N','S','E','W')), turn_left INTEGER, through INTEGER, turn_right INTEGER,
   PRIMARY KEY(study,minute,approach)
 ) WITHOUT ROWID;
+-- The four bicycle sheets are outside the published combined motor vehicle counts.
+CREATE TABLE bicycle_turns (
+  study TEXT, minute INTEGER, approach TEXT, turn_left INTEGER, through INTEGER, turn_right INTEGER,
+  PRIMARY KEY(study,minute,approach),
+  FOREIGN KEY(study,minute,approach) REFERENCES turns(study,minute,approach)
+) WITHOUT ROWID;
 CREATE TABLE vehicle_classes (
   study TEXT REFERENCES studies, minute INTEGER, category TEXT, vehicles INTEGER,
   PRIMARY KEY(study,minute,category)
@@ -91,6 +97,7 @@ CREATE VIEW survey_index AS
          json_extract(properties,'$.START_DATE') AS survey_date, lon,lat,
          EXISTS (SELECT 1 FROM turns WHERE study=feature_id) AS has_turns,
          EXISTS (SELECT 1 FROM vehicle_classes WHERE study=feature_id) AS has_classes,
+         EXISTS (SELECT 1 FROM bicycle_turns WHERE study=feature_id) AS has_bicycle_turns,
          EXISTS (SELECT 1 FROM short_counts WHERE survey=feature_id) AS has_short_counts
   FROM point_index WHERE layer='surveys';
 CREATE VIEW road_hours AS

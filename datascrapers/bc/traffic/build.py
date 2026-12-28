@@ -245,17 +245,24 @@ def tradas(db):
 
 
 def add_study(db, data, agency):
-    sid, title, day, lon, lat, url, rows, classes = data
+    sid, title, day, lon, lat, url, rows, classes, bicycles, warnings = data
     db.execute(
         "INSERT INTO studies VALUES(?,?,?,?,?,?,?)",
         (sid, title, day, lon, lat, url, agency),
     )
+    if warnings:
+        db.execute("INSERT INTO import_notes VALUES(?,?)", (sid, " ".join(warnings)))
     for m, cells in sorted(rows.items()):
         for i, d in enumerate(ORDER):
             db.execute(
                 "INSERT INTO turns VALUES(?,?,?,?,?,?)",
                 (sid, m, d, *cells[i * 3 : i * 3 + 3]),
             )
+            if m in bicycles:
+                db.execute(
+                    "INSERT INTO bicycle_turns VALUES(?,?,?,?,?,?)",
+                    (sid, m, d, *bicycles[m][i * 3 : i * 3 + 3]),
+                )
         for label, values in classes.items():
             db.execute(
                 "INSERT INTO vehicle_classes VALUES(?,?,?,?)",
