@@ -1,9 +1,9 @@
 """Check the shipped bytes without needing the source cache."""
 
-from pathlib import Path
 import gzip
 import sqlite3
 import unittest
+from pathlib import Path
 
 
 class TrafficSnapshot(unittest.TestCase):
@@ -348,6 +348,162 @@ class TrafficSnapshot(unittest.TestCase):
                 "SELECT street_axis,cross_street_axis FROM downtown_pedestrians WHERE street='George St' AND cross_street='4th Ave' AND period='midday'"
             ).fetchone(),
             (309, 216),
+        )
+
+    def test_review_coverage(self):
+        self.assertEqual(
+            self.db.execute("""
+            SELECT original_status,status,count(*) FROM survey_reviews
+            JOIN survey_imports USING(survey) GROUP BY 1,2 ORDER BY 1,2
+        """).fetchall(),
+            [
+                ("source rows", "channels", 66),
+                ("source rows", "pedestrian observations", 1),
+                ("source rows", "reviewed tables", 47),
+                ("source rows", "turns", 90),
+                ("unverified OCR", "reviewed tables", 3),
+                ("unverified OCR", "turns", 3),
+            ],
+        )
+        self.assertEqual(
+            self.scalar("""
+            SELECT count(*) FROM survey_reviews r
+            WHERE NOT EXISTS(SELECT 1 FROM reviewed_tables WHERE survey=r.survey)
+              AND NOT EXISTS(SELECT 1 FROM count_series WHERE survey=r.survey)
+        """),
+            0,
+        )
+        self.assertEqual(
+            self.db.execute("""
+            SELECT count(*),count(distinct survey),sum(json_array_length(labels)!=json_array_length(counts))
+            FROM reviewed_counts
+        """).fetchone(),
+            (44547, 144, 0),
+        )
+        self.assertEqual(
+            self.db.execute("""
+            SELECT count(*),count(distinct survey),count(distinct study) FROM reviewed_studies
+        """).fetchone(),
+            (128, 94, 128),
+        )
+        self.assertEqual(
+            self.scalar("""
+            SELECT count(*) FROM reviewed_studies JOIN survey_imports USING(survey)
+            WHERE status NOT IN ('turns','pedestrian observations') OR local
+        """),
+            0,
+        )
+        self.assertEqual(
+            self.scalar("""
+            SELECT count(*) FROM detector_readings JOIN survey_reviews USING(survey)
+        """),
+            42518,
+        )
+        self.assertFalse(self.db.execute("""
+            SELECT survey,day,minute FROM detector_readings JOIN survey_reviews USING(survey)
+            GROUP BY 1,2,3 HAVING count(*)>1
+        """).fetchall())
+
+    def test_reviewed_measurements(self):
+        for table, measure, expected in [
+            ("turns", "turn_left+through+turn_right", (127, 4730, 943712)),
+            ("pedestrian_crossings", "pedestrians", (42, 1567, 7445)),
+            ("bicycle_turns", "turn_left+through+turn_right", (23, 980, 194)),
+        ]:
+            self.assertEqual(
+                self.db.execute(f"""
+                SELECT count(distinct study),count(*)/4,sum({measure}) FROM {table}
+                JOIN reviewed_studies USING(study)
+            """).fetchone(),
+                expected,
+            )
+        self.assertEqual(
+            self.scalar(
+                "SELECT count(distinct study) FROM vehicle_classes JOIN reviewed_studies USING(study)"
+            ),
+            87,
+        )
+        self.assertEqual(
+            self.scalar(
+                "SELECT count(*) FROM turns WHERE study='1925' AND minute IN (600,780,1080)"
+            ),
+            0,
+        )
+        self.assertEqual(
+            self.scalar(
+                "SELECT count(*) FROM reviewed_studies WHERE survey IN ('732','737','1251','1372')"
+            ),
+            0,
+        )
+        self.assertEqual(
+            self.db.execute(
+                "SELECT day FROM reviewed_studies WHERE survey='1951' ORDER BY day"
+            ).fetchall(),
+            [(f"2016-02-{d}",) for d in range(12, 16)],
+        )
+        self.assertEqual(
+            self.scalar("""SELECT count(*) FROM reviewed_counts a JOIN reviewed_counts b
+            USING(subject,period) JOIN json_each(a.counts) x JOIN json_each(b.counts) y ON x.key=y.key
+            WHERE a.survey='471' AND b.survey='474' AND x.value IS y.value"""),
+            240,
+        )
+        self.assertEqual(
+            self.scalar(
+                "SELECT sum(pedestrians) FROM pedestrian_crossings WHERE study='731'"
+            ),
+            503,
+        )
+
+    def test_transcribed_scans(self):
+        self.assertEqual(
+            self.db.execute("""
+            SELECT survey,count(*) FROM reviewed_counts
+            WHERE survey IN (SELECT survey FROM scan_tokens)
+            GROUP BY 1 ORDER BY CAST(survey AS INTEGER)
+        """).fetchall(),
+            [
+                ("492", 4),
+                ("493", 48),
+                ("759", 8),
+                ("782", 43),
+                ("973", 4),
+                ("1510", 160),
+            ],
+        )
+        self.assertEqual(
+            self.db.execute("""
+            SELECT study,count(distinct minute),sum(turn_left+through+turn_right)
+            FROM turns JOIN reviewed_studies USING(study)
+            WHERE survey IN (SELECT survey FROM scan_tokens) GROUP BY study ORDER BY study
+        """).fetchall(),
+            [("1510", 28, 1897), ("492", 4, 1546), ("493", 48, 14651)],
+        )
+        self.assertEqual(
+            self.db.execute("""
+            SELECT approach,sum(pedestrians) FROM pedestrian_crossings
+            WHERE study='493' GROUP BY approach ORDER BY approach
+        """).fetchall(),
+            [("E", 558), ("N", 239), ("S", 556), ("W", 473)],
+        )
+        self.assertEqual(
+            self.scalar("""
+            SELECT sum(json_extract(counts,'$[#-1]')) FROM reviewed_counts WHERE survey='759'
+        """),
+            8388,
+        )
+        self.assertEqual(
+            self.db.execute("""
+            SELECT sum(j.value) FROM reviewed_counts,json_each(counts) j
+            WHERE survey='973' GROUP BY table_id ORDER BY table_id
+        """).fetchall(),
+            [(94726,), (95058,)],
+        )
+        self.assertEqual(
+            self.db.execute("""
+            SELECT json_extract(counts,'$[#-1]') FROM reviewed_counts
+            WHERE survey='782' AND subject='Full survey by approach' ORDER BY sequence
+        """).fetchall(),
+            [(11254,), (115,), (47,)],
         )
 
     def test_history(self):

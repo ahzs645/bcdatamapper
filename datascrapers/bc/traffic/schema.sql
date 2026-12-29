@@ -184,3 +184,29 @@ CREATE TABLE downtown_pedestrians (
   period TEXT, street_axis INTEGER, cross_street_axis INTEGER,
   PRIMARY KEY(street,cross_street,period)
 ) WITHOUT ROWID;
+
+-- A review covers one archive. Each result table has its own grain and
+-- may overlap other tables or studies. Never add tables together.
+CREATE TABLE survey_reviews (
+  survey TEXT PRIMARY KEY REFERENCES survey_imports,
+  original_status TEXT NOT NULL, checks TEXT NOT NULL, limitations TEXT NOT NULL
+) WITHOUT ROWID;
+CREATE TABLE reviewed_tables (
+  id INTEGER PRIMARY KEY, survey TEXT NOT NULL REFERENCES survey_imports,
+  file TEXT NOT NULL, sheet TEXT NOT NULL, subject TEXT NOT NULL, day TEXT,
+  labels TEXT NOT NULL CHECK(json_valid(labels)),
+  readings TEXT NOT NULL CHECK(json_valid(readings))
+);
+CREATE INDEX reviewed_survey ON reviewed_tables(survey);
+CREATE VIEW reviewed_counts AS
+  SELECT t.id AS table_id,t.survey,t.file,t.sheet,t.subject,t.day,
+         r.key + 1 AS sequence,json_extract(r.value,'$[0]') AS period,
+         t.labels,json_extract(r.value,'$[1]') AS counts
+  FROM reviewed_tables t,json_each(t.readings) r;
+
+-- Multi-day files can have more than one study. Link via the archive URL
+-- so consumers never have to split study IDs or infer a date from a suffix.
+CREATE VIEW reviewed_studies AS
+  SELECT r.survey,s.id AS study,s.day
+  FROM survey_reviews r JOIN sources a ON a.id='survey-'||r.survey
+  JOIN studies s ON s.url=a.url;

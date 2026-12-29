@@ -11,6 +11,7 @@ import subprocess
 from collections import defaultdict
 from datetime import date, datetime
 from supplied import read_supplied, restored
+from review import review_archives
 from scans import PAGES, read_scan
 from series import read_series
 from extracts import extract_archive
@@ -652,6 +653,7 @@ def build():
     tradas(db)
     historical(db)
     surveys(db)
+    review_archives(db, add_study)
     downtown(db)
     safety(db, roads)
     db.commit()

@@ -52,11 +52,56 @@ The downloader reads all 1,785 indexed survey archives. Join `survey_imports.sur
 - `historical_volumes` has the measurement point's annual and summer daily averages, weekday and weekend figures, seasonal ratio, and 30th and 50th highest hours as printed. Preserve zeros and nulls. The 1994–2003 report is generated in batches. Only individually identified pages are parsed. The geographic index supplies 82 additional 1993 readings. The last annual figure must match that index at every point.
 - `detector_readings` expands daily arrays in `count_days` into local times and aligned channel arrays. Filter by survey, file and sheet. The labels and counts share array indices. Repeated labels can represent different loops. A null means the source value was absent or unusable. Times follow the source's convention. The weekly volume grids use quarter-hour starts, while tube reports use hourly starts. Some direction sheets use the survey start date. Preserve the source order for repeated timestamps.
 - `classified_intervals` preserves movement, approach and class labels in long-form studies, including crosswalk bicycles and U-turns. `bridge_counts` keeps partially dated Lions Gate Bridge shifts apart. `ferry_counts` stores the monthly leg rows in file order. A leg may repeat for a different vessel. Percentages use percentage points. The remaining detail fields follow the source column order.
-- `survey_extracts` contains numeric rows needing interpretation. A sheet name and 1-based row and column numbers identify spreadsheet cells. In PDFs the page, vertical position and horizontal positions identify observations. The queue summaries have metric and lane fields. The Route 93 summary uses the year as the row key. Check the cited original before using these for analysis. Repeated summaries and overlapping reports have not been deduplicated in this table.
+- `survey_extracts` retains the original numeric rows for comparison with reviewed_counts. A sheet name and 1-based row and column numbers identify spreadsheet cells. In PDFs the page, vertical position and horizontal positions identify observations. The queue summaries have metric and lane fields. The Route 93 summary uses the year as the row key. Check the cited original before using these for analysis. Repeated summaries and overlapping reports have not been deduplicated in this table.
 - `crash_modes` holds the ICBC pedestrian, cyclist, motorcycle and car series independently of `safety`. A crash can occur in more than one series. Never sum the series together.
 - `downtown_pedestrians` uses the paired arrows transcribed in `downtown.csv` from the City's 2007 report, figures 6.7 and 6.8. Each number belongs to the axis parallel to the named street. The legend distinguishes February field counts from City counts collected at various times. Exact dates and individual crossing legs are unavailable.
-- `scan_tokens` preserves numeric OCR candidates from six image-only reports. Each token has a Tesseract confidence score and a bounding box on the rotated page at the stored pixel dimensions. This partial transcription includes other numbers such as dates. Check the original before interpreting any digit as traffic. No OCR values enter map totals. Different OCR versions can give different results.
+- `scan_tokens` preserves numeric OCR candidates from six image-only reports. Each token has a Tesseract confidence score and a bounding box on the rotated page at the stored pixel dimensions. This partial transcription includes other numbers such as dates. Check the original before interpreting any digit as traffic. Only independently transcribed and checked grids enter map totals. Different OCR versions can give different results.
 - `survey_imports` also identifies the metadata-only archive (1218) and the empty workbook (636). These contribute no observations. All 41 encrypted workbooks now contribute counts. Source IDs here are map feature IDs, which can differ from printed survey numbers.
+
+## Reviewed archives and scans
+
+The build keeps the original numeric extracts and runs a second pass over 204 irregular archives and six scans. Each of the 210 entries in `survey_reviews` records the original import status, the checks performed and any limitations. One successful check does not certify every number in a report. For example, survey 436 has 24 labelled hours and no independent printed total.
+
+| Result | Archives | Where to read it |
+| --- | ---: | --- |
+| Mapped turns or crossings | 94 | `reviewed_studies` links the archive to one or more dated entries in `studies` |
+| Controller channels | 66 | `detector_readings` has 42,518 dated rows with aligned label and count arrays |
+| Other measurements only | 50 | `reviewed_counts` preserves the original units and time windows |
+
+The 94 mapped archives supply 128 studies across B.C. including 127 with vehicle turns, 87 with classes, 42 with crossings and 23 with bicycle turns. These groups overlap. The maps add 943,712 vehicle movements, 7,445 crossings and 194 bicycle movements across different places, times and durations. These are observation counts. They do not estimate unique travellers or average daily traffic.
+
+For the 144 non-controller archives, `reviewed_counts` expands 971 tables in `reviewed_tables` into 44,547 rows, including 267 from scans. Read `subject`, `sheet`, `day`, `period` and the checks before using the values. Day can be a date range or null. Each row has a JSON array of labels and a parallel array of numbers. A position can be a movement, subtotal, class, rate, duration or another measure. A zero in a movement grid can represent a structurally absent movement. A null represents an unavailable value. Keep sequence order for events within the same second. Select a single table and measure at a time. Adding across columns, tables or overlapping files can count the same traffic multiple times.
+
+```sql
+-- Review one record, with its original archive URL.
+SELECT r.*, i.status, a.url
+FROM survey_reviews r JOIN survey_imports i USING (survey)
+JOIN sources a ON a.id='survey-' || r.survey
+WHERE r.survey='493';
+
+-- Read individual columns from the checked Nelson scan.
+SELECT c.period, j.value AS movement, json_extract(c.counts,'$[' || j.key || ']') AS observations
+FROM reviewed_counts c, json_each(c.labels) j
+WHERE c.survey='493'
+ORDER BY c.table_id, c.sequence, j.key;
+```
+
+### Rebuilding and auditing
+
+`build.py` calls `review_archives` after the general readers. It checks the pending IDs, rejects overlapping readers and fails if any targeted archive produces no data. The second pass uses the cached originals, except for the two queue summaries read from the first pass. `reviewed_sheets.py`, `reviewed_pdf.py` and `special.py` check layouts, approach order, time labels, interval sums, class movements or available subtotals as appropriate. Each mapped study requires quarter-hour times and nonnegative integer counts. Vehicle classes must agree with each individual movement. Survey notes identify corrections and exclusions.
+
+`transcribed.json` contains only the hand-checked numeric grids, page references, dates, labels, totals and source PDF hashes. `review.py` checks the PDF hashes and totals before loading the grids. When a PDF changes, render the cited pages, recheck the numbers and reconcile the totals before updating its transcription. Unverified OCR stays in `scan_tokens`.
+
+| Scan | What was checked | Map coverage |
+| --- | --- | --- |
+| 492, Nelson | Four intervals, 1,546 vehicles across cars and trucks | One hour of turns and classes |
+| 493, Nelson | 48 intervals, 14,651 turns and 1,826 crossings across eight pedestrian directions | Turns and walking |
+| 759, Coquihalla | Eight hours of southbound toll categories, 8,388 vehicles | Separate hourly table |
+| 782, Kelowna | Full and peak counts plus east approach increments | Only one approach has a detailed interval table |
+| 973, Golden | 94,726 speed observations and 95,058 classified vehicles | Separate distributions with unequal totals |
+| 1510, Salmo | 1,897 vehicle movements at routes 3 and 6. Curwin and the bridge are separate. The bridge columns sum to 22 active trips despite a printed 21 | Only routes 3 and 6 at the indexed point |
+
+Other safeguards include selecting only matching pages from repeated Langley corridor reports, keeping the two 88 Avenue signals separate, excluding brief end-of-shift counts from full intervals and preserving off-grid time labels. Surveys 1251 and 1372 appear to have exchanged workbooks and have no mapped results. Avoid combining queue surveys 471 and 474, identical detector exports 1256 and 1349, and the repeated Lions Gate Bridge dates. Source notes describe further overlaps, date conflicts and partial days.
 
 ## Checks
 
