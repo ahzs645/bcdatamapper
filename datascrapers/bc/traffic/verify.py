@@ -162,7 +162,96 @@ class TrafficSnapshot(unittest.TestCase):
         )
         self.assertEqual(
             self.scalar("SELECT count(*) FROM survey_imports WHERE status='encrypted'"),
-            26,
+            0,
+        )
+
+    def test_regional_surveys(self):
+        records = self.db.execute("""
+            WITH volumes AS (
+                SELECT study,count(distinct minute) AS periods,sum(turn_left+through+turn_right) AS vehicles
+                FROM turns GROUP BY study
+            ), crossings AS (
+                SELECT study,count(distinct minute) AS walking_periods,sum(pedestrians) AS pedestrians
+                FROM pedestrian_crossings GROUP BY study
+            )
+            SELECT CAST(survey AS INTEGER),periods,vehicles,walking_periods,pedestrians
+            FROM survey_imports LEFT JOIN volumes ON survey=volumes.study
+            LEFT JOIN crossings ON survey=crossings.study
+            WHERE detail LIKE 'Counts from a supplied readable copy%' AND local=0
+            ORDER BY CAST(survey AS INTEGER)""").fetchall()
+        self.assertEqual(
+            records,
+            [
+                (41, 5, 496, 5, 2),
+                (43, 16, 791, 16, 50),
+                (46, 32, 1503, 32, 1),
+                (47, 32, 3198, 32, 11),
+                (51, 32, 3357, 32, 23),
+                (52, 32, 3327, 32, 9),
+                (54, 34, 3394, 34, 306),
+                (55, 8, 1612, 8, 41),
+                (56, 8, 1539, 8, 35),
+                (57, 32, 1573, None, None),
+                (58, 32, 2699, 32, 3),
+                (59, 32, 2100, 32, 2),
+                (60, 32, 1531, 32, 1),
+                (61, 32, 2714, 32, 1),
+                (63, 32, 3215, 32, 21),
+                (64, 32, 2822, 32, 16),
+                (76, 22, 3429, 22, 292),
+                (77, 32, 1622, None, None),
+                (80, 36, 5726, 36, 113),
+                (81, 31, 3453, None, None),
+                (85, 26, 5242, None, None),
+                (86, 36, 5400, 32, 54),
+                (94, 32, 4479, 32, 125),
+                (99, 32, 4022, 32, 87),
+                (105, 32, 6028, 32, 23),
+                (131, None, None, 17, 389),
+            ],
+        )
+        self.assertEqual(
+            self.db.execute("""
+            SELECT survey FROM survey_imports JOIN survey_index ON feature_id=survey
+            WHERE detail LIKE 'Counts from a supplied readable copy%' AND local=0
+            AND (has_classes<>has_turns OR has_turns<>(survey<>'131')
+            OR has_pedestrians<>(survey NOT IN ('57','77','81','85'))
+            OR status<>CASE WHEN survey='131' THEN 'pedestrian observations' ELSE 'turns' END
+            OR has_bicycle_turns)""").fetchall(),
+            [],
+        )
+        self.assertEqual(
+            self.scalar("""SELECT count(*) FROM vehicle_classes WHERE
+            study IN ('43','85') AND category='Light trucks, buses & RVs'"""),
+            0,
+        )
+
+    def test_reconciled_intervals(self):
+        self.assertEqual(
+            self.db.execute("""
+            SELECT minute,sum(turn_left+through+turn_right) FROM turns
+            WHERE study='86' AND minute BETWEEN 840 AND 900 GROUP BY minute ORDER BY minute
+            """).fetchall(),
+            [(840, 185), (855, 186), (870, 178), (885, 182), (900, 169)],
+        )
+        self.assertEqual(
+            self.scalar("""SELECT count(*) FROM pedestrian_crossings
+            WHERE study='86' AND minute>=840 AND minute<900"""),
+            0,
+        )
+        self.assertEqual(
+            self.db.execute("""
+            SELECT minute,sum(pedestrians) FROM pedestrian_crossings
+            WHERE study='131' AND minute BETWEEN 870 AND 915 GROUP BY minute ORDER BY minute
+            """).fetchall(),
+            [(870, 8), (885, 2), (900, 28), (915, 119)],
+        )
+        self.assertEqual(
+            self.scalar(
+                """SELECT count(*) FROM import_notes
+            WHERE (source='86' AND note LIKE '%4,655%') OR (source='131' AND note LIKE '%359%')"""
+            ),
+            2,
         )
 
     def test_walk(self):

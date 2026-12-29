@@ -30,11 +30,20 @@ There are 93 local surveys with vehicle classes, including short count 111. Four
 
 Use `pedestrian_crossings` for walking. The approach identifies the leg being crossed. North means crossing the north leg in either direction. An all-zero spreadsheet template alone does not establish that someone counted pedestrians. The importer keeps zero periods inside an observed survey and positive pedestrian observations even when there were no motor movements. The 2008 City PDFs use the aligned N, S, E and W columns. Each page must match its printed pedestrian totals before ambiguous time slots are excluded.
 
-### Reproducing the fifteen supplied surveys
+### Reproducing the 41 encrypted surveys
 
-The normal build uses `supplied_counts.csv`. It has one row per quarter-hour, vehicle turns in north, south, east and west approach order, and counts by crossing leg. The middle class is RVs in 2003 and light trucks, buses and RVs in 2004. Keep that grouping intact. To regenerate this extract after downloading the public archives, run `python supplied.py /path/to/pg-15-decrypted-workbooks.zip` before `python build.py`. Keep the input ZIP outside version control.
+The normal build reads two checked-in extracts. The Prince George extract is `supplied_counts.csv`. It has one row per quarter-hour, vehicle turns in north, south, east and west approach order, and counts by crossing leg. The middle class is RVs in 2003 and light trucks, buses and RVs in 2004. Keep that grouping intact. To regenerate this extract after downloading the public archives, run `python supplied.py /path/to/pg-15-decrypted-workbooks.zip` before `python build.py`. Keep the input ZIP outside version control.
 
 The reader checks the original filenames, dates, each turn by vehicle class, pedestrian intervals and printed totals. It keeps only measurements, dates and survey identifiers. Surveys 50 and 69 have a blank north total in the PED footer. The 32 intervals and the TOTAL sheet agree on all four legs. Surveys 73 and 78 have blank pedestrian inputs and zero-valued formulas, so they contribute vehicles only. The 15 files supply 174,121 vehicle movements, 976 crossings and 120 observed hours.
+
+The other 26 surveys use `recovered_counts.csv`. Recreate it with `python supplied.py /path/to/bc-26-decrypted-workbooks.zip --regional`. Both inputs use `decrypted/YYYY-NNNNNN.xls` inside the ZIP. Only the extraction step requires readable copies. The build reads the two CSVs and checks identifiers and observation times. Run `python verify.py` after building to check each survey against the expected totals.
+
+The regional files supply 75,272 vehicle movements in 702 quarter-hours at 25 surveys and 1,605 crossings in 594 quarter-hours at 22 surveys. The middle category is RVs for 2001 and 2003, and light trucks, buses and RVs elsewhere. A blank category means no data. Surveys 43 and 85 lack the middle class. Survey 43 combines three pedestrian age bands per leg. Surveys 57, 77, 81 and 85 have no confirmed pedestrian observations.
+
+Two printed summaries conflict with the time-stamped source sheets. The extractor checks every discrepancy before using the original intervals. Both notes are saved in `import_notes` and `survey_imports.detail`.
+
+- **Houston, survey 100085 (feature 86)**. The three vehicle sheets give 4,749 cars, 280 light trucks, buses and RVs, and 371 heavy trucks. The car and light vehicle footers skip 14:00–15:00. TOTAL omits all 731 vehicles in that hour and its 15:00 row matches the heavy trucks from 14:00. Adding the missing hour and correcting two movements at 15:00 gives 4,655 + 731 + 14 = 5,400. PED has 32 periods and 54 crossings. No crossing counts were added for the extra hour.
+- **Burns Lake, survey 100130 (feature 131)**. PED lists 8, 2, 28 and 119 crossings at 14:30, 14:45, 15:00 and 15:15. TOTAL puts the first 8 at 15:00 and skips the next two counts. The four PED leg totals confirm 359 + 2 + 28 = 389 crossings. Only the 17 recorded pedestrian intervals are included. The vehicle templates are empty.
 
 ## B.C. coverage
 
@@ -47,10 +56,10 @@ The downloader reads all 1,785 indexed survey archives. Join `survey_imports.sur
 - `crash_modes` holds the ICBC pedestrian, cyclist, motorcycle and car series independently of `safety`. A crash can occur in more than one series. Never sum the series together.
 - `downtown_pedestrians` uses the paired arrows transcribed in `downtown.csv` from the City's 2007 report, figures 6.7 and 6.8. Each number belongs to the axis parallel to the named street. The legend distinguishes February field counts from City counts collected at various times. Exact dates and individual crossing legs are unavailable.
 - `scan_tokens` preserves numeric OCR candidates from six image-only reports. Each token has a Tesseract confidence score and a bounding box on the rotated page at the stored pixel dimensions. This partial transcription includes other numbers such as dates. Check the original before interpreting any digit as traffic. No OCR values enter map totals. Different OCR versions can give different results.
-- `survey_imports` also identifies 26 remaining encrypted workbooks outside Prince George, the metadata-only archive (1218) and the empty workbook (636). These contribute no observations. Source IDs here are map feature IDs, which can differ from printed survey numbers.
+- `survey_imports` also identifies the metadata-only archive (1218) and the empty workbook (636). These contribute no observations. All 41 encrypted workbooks now contribute counts. Source IDs here are map feature IDs, which can differ from printed survey numbers.
 
 ## Checks
 
 Older spreadsheets can repeat the same observations in peak summaries. Only the original interval table is used. Empty pre-filled slots are excluded. The City study's weekday and Saturday windows use different dates. The page-106 duplicate times, copied subtotal and blank row are left out.
 
-The importer checks all 12 movements in each interval against the combined sheet before keeping a class split. A conflicting class subtotal is recorded in `import_notes`. In survey 103 at 17:45, the truck sheet prints a zero subtotal. Seven truck movements plus 157 passenger vehicles agree with the combined 164, including every individual turn. The database retains the seven movements. A mismatch on the combined sheet or a bicycle sheet stops the build.
+The importer checks all 12 movements in each interval against the combined sheet before keeping a class split. A conflicting class subtotal is recorded in `import_notes`. In survey 103 at 17:45, the truck sheet prints a zero subtotal. Seven truck movements plus 157 passenger vehicles agree with the combined 164, including every individual turn. The database retains the seven movements. An unexplained mismatch on the combined sheet or a bicycle sheet stops the build.

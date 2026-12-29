@@ -411,7 +411,7 @@ def surveys(db):
         if sid in supplied:
             study = restored(p, supplied[sid])
             add_study(db, study, "BC")
-            status = "turns"
+            status = "turns" if study[-5] else "pedestrian observations"
             detail = study[-1][0]
         elif sid in (927, 111):
             short_counts(db, p, sid)
