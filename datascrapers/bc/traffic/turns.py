@@ -7,6 +7,7 @@ import re
 import subprocess
 from zipfile import ZipFile
 import xlrd
+from junctions import worksheet_roads
 from sources import CACHE, STUDY, DOWNLOAD
 
 ORDER = "NSEW"
@@ -169,7 +170,7 @@ class ModernSheet:
         return self.rows[i]
 
 
-def workbook(point, *, saturday=False, supplied=None):
+def workbook(point, *, saturday=False, supplied=None, roads=None):
     p = point["properties"]
     sid = p["SURVEY_ID"]
     with ZipFile(CACHE / f"{sid}.zip") as z:
@@ -220,6 +221,8 @@ def workbook(point, *, saturday=False, supplied=None):
         total = sheets[0]
     if not total:
         raise ValueError("no combined sheet")
+    if roads is not None:
+        roads.update(worksheet_roads(total))
     pedestrians = {}
     rows = table(total, pedestrians=pedestrians)
     if sid == 83:

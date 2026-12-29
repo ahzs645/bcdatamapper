@@ -210,3 +210,44 @@ CREATE VIEW reviewed_studies AS
   SELECT r.survey,s.id AS study,s.day
   FROM survey_reviews r JOIN sources a ON a.id='survey-'||r.survey
   JOIN studies s ON s.url=a.url;
+
+-- A worksheet heading is useful even when the geographic alignment is unknown.
+CREATE TABLE survey_roads (
+  study TEXT REFERENCES studies, approach TEXT CHECK(approach IN ('N','E','S','W')),
+  street TEXT, PRIMARY KEY(study,approach)
+) WITHOUT ROWID;
+-- Reconstructed at the junction, never inferred from today's road network.
+CREATE TABLE junction_layouts (
+  id TEXT PRIMARY KEY, lon REAL NOT NULL, lat REAL NOT NULL,
+  kind TEXT NOT NULL CHECK(kind IN ('three-way','four-way','roundabout')),
+  skewed INTEGER NOT NULL CHECK(skewed IN (0,1)),
+  radius_m REAL CHECK(radius_m>0), note TEXT,
+  CHECK((kind='roundabout')=(radius_m IS NOT NULL))
+);
+CREATE TABLE junction_evidence (
+  layout TEXT REFERENCES junction_layouts, year INTEGER, source TEXT NOT NULL REFERENCES sources,
+  PRIMARY KEY(layout,year)
+) WITHOUT ROWID;
+CREATE TABLE junction_legs (
+  layout TEXT REFERENCES junction_layouts, ordinal INTEGER CHECK(ordinal BETWEEN 0 AND 3),
+  street TEXT NOT NULL, bearing REAL NOT NULL CHECK(bearing>=0 AND bearing<360),
+  -- Endpoints of an indicative traverse, metres east/north of the layout centre.
+  east1 REAL, north1 REAL, east2 REAL, north2 REAL,
+  PRIMARY KEY(layout,ordinal), UNIQUE(layout,bearing)
+) WITHOUT ROWID;
+CREATE TABLE junction_changes (
+  earlier TEXT REFERENCES junction_layouts, later TEXT NOT NULL REFERENCES junction_layouts,
+  year INTEGER, description TEXT NOT NULL, source TEXT NOT NULL REFERENCES sources,
+  PRIMARY KEY(earlier,year), CHECK(earlier<>later)
+) WITHOUT ROWID;
+-- Explicit, dated crosswalk between worksheet slots and physical arms, in clockwise order.
+CREATE TABLE study_layouts (
+  study TEXT PRIMARY KEY REFERENCES studies, day TEXT NOT NULL, layout TEXT REFERENCES junction_layouts,
+  labels TEXT, reason TEXT,
+  CHECK((layout IS NULL AND labels IS NULL AND reason IS NOT NULL) OR
+        (layout IS NOT NULL AND labels IS NOT NULL AND reason IS NULL))
+);
+CREATE VIEW survey_approaches AS
+  SELECT s.study,s.day,substr(s.labels,l.ordinal+1,1) AS approach,l.*
+  FROM study_layouts s JOIN studies t ON s.study=t.id AND s.day=t.day
+  JOIN junction_legs l ON l.layout=s.layout;

@@ -12,6 +12,7 @@ from collections import defaultdict
 from datetime import date, datetime
 from supplied import read_supplied, restored
 from review import review_archives
+from junctions import import_junctions
 from scans import PAGES, read_scan
 from series import read_series
 from extracts import extract_archive
@@ -421,13 +422,18 @@ def surveys(db):
             try:
                 if kind not in ("Signalized Controller Data Dump", "Inland Ferry"):
                     try:
-                        study = workbook(p)
+                        roads = {}
+                        study = workbook(p, roads=roads)
                     except ValueError as err:
                         if local(p):
                             raise
                         detail = str(err)
                     else:
                         add_study(db, study, "BC")
+                        db.executemany(
+                            "INSERT INTO survey_roads VALUES(?,?,?)",
+                            [(study[0], label, road) for label, road in roads.items()],
+                        )
                         if sid in (90, 91):
                             add_study(db, workbook(p, saturday=True), "BC")
                         status = "turns" if study[-5] else "pedestrian observations"
@@ -654,6 +660,7 @@ def build():
     historical(db)
     surveys(db)
     review_archives(db, add_study)
+    import_junctions(db)
     downtown(db)
     safety(db, roads)
     db.commit()

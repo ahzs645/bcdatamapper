@@ -29,6 +29,51 @@ class TrafficSnapshot(unittest.TestCase):
         )
         self.assertEqual(self.scalar("SELECT count(*) FROM historical_counts"), 3229)
 
+    def test_historical_layouts(self):
+        self.assertEqual(
+            self.scalar("SELECT count(*) FROM study_layouts WHERE layout IS NOT NULL"),
+            94,
+        )
+        self.assertEqual(
+            self.scalar("SELECT count(DISTINCT study) FROM survey_roads"), 278
+        )
+        self.assertEqual(
+            self.scalar("SELECT count(*) FROM survey_roads WHERE street IS NULL"), 108
+        )
+        self.assertFalse(self.db.execute("""
+            SELECT study FROM survey_approaches JOIN junction_evidence USING(layout)
+            GROUP BY study HAVING count(DISTINCT approach)<>count(DISTINCT ordinal)
+            OR cast(substr(day,1,4) as integer) NOT BETWEEN min(year) AND max(year)
+        """).fetchall())
+        self.assertFalse(self.db.execute("""
+            SELECT study FROM survey_approaches JOIN survey_roads USING(study,approach)
+            WHERE survey_roads.street IS NULL
+        """).fetchall())
+        self.assertFalse(self.db.execute("""
+            SELECT study FROM study_layouts s JOIN junction_changes c ON s.layout=c.earlier
+            WHERE cast(substr(day,1,4) as integer)>=year
+        """).fetchall())
+        self.assertEqual(
+            self.db.execute("""
+            SELECT day,a.kind,c.year,b.kind FROM study_layouts s
+            JOIN junction_layouts a ON s.layout=a.id JOIN junction_changes c ON a.id=c.earlier
+            JOIN junction_layouts b ON b.id=c.later WHERE study='101'
+        """).fetchone(),
+            ("2001-02-08", "four-way", 2009, "roundabout"),
+        )
+        self.assertEqual(
+            list(self.db.execute("""
+            SELECT approach,street FROM survey_approaches WHERE study='87' ORDER BY ordinal
+        """)),
+            [("N", "River Road"), ("E", "1st Avenue"), ("S", "Carney Street")],
+        )
+        self.assertEqual(
+            self.scalar(
+                "SELECT sum(pedestrians) FROM pedestrian_crossings WHERE study='87' AND approach='W'"
+            ),
+            7,
+        )
+
     def test_road_totals(self):
         self.assertEqual(
             self.scalar("SELECT count(*) FROM road_hours WHERE day LIKE '2025-%'"), 8184
