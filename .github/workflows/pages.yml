@@ -16,6 +16,7 @@ on:
       - 'datascrapers/bc/cciss/output/**'
       - 'datascrapers/census/output/**'
       - 'datascrapers/citypg/output/**'
+      - 'datascrapers/corridor/output/**'
       - 'datascrapers/bc/drought/output/**'
       - 'datascrapers/bc/fish-access/output/**'
       - 'datascrapers/bc/fish-passage-crossings/output/**'
