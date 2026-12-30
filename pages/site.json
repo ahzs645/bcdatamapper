@@ -1,9 +1,10 @@
 {
-  "folders": ["cciss", "census", "citypg", "drought", "fish-access", "fish-passage-crossings", "forest", "network-availability", "weather-replays"],
+  "folders": ["cciss", "census", "citypg", "corridor", "drought", "fish-access", "fish-passage-crossings", "forest", "network-availability", "weather-replays"],
   "mappings": [
     ["datascrapers/bc/cciss/output", "cciss"],
     ["datascrapers/census/output", "census"],
     ["datascrapers/citypg/output", "citypg"],
+    ["datascrapers/corridor/output", "corridor"],
     ["datascrapers/bc/drought/output", "drought"],
     ["datascrapers/bc/fish-access/output", "fish-access"],
     ["datascrapers/bc/fish-passage-crossings/output", "fish-passage-crossings"],
