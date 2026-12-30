@@ -1,3 +1,4 @@
+import { CURRENT_CSV, ARCHIVE_CSV } from './feeds.mjs'
 import { mkdir, readFile, rm, writeFile } from 'node:fs/promises'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -22,8 +23,6 @@ const CATALOGUES = {
   current: 'https://catalogue.data.gov.bc.ca/dataset/12472805-6f6d-457b-8db2-5c1f42a00099',
   archive: 'https://catalogue.data.gov.bc.ca/dataset/705df46f-e9d6-4124-bc4a-66f54c07b228',
 }
-const CURRENT_CSV = 'https://www.env.gov.bc.ca/wsd/data_searches/snow/asws/data/allmss_current.csv'
-const ARCHIVE_CSV = 'https://www.env.gov.bc.ca/wsd/data_searches/snow/asws/data/allmss_archive.csv'
 const NO_SWE_REPORT = new Set(['2A33P', '2B10P', '2C21P', '4A35P', '2D15P', '2D16P', '3A29P'])
 
 function wfsUrl(layer) {
