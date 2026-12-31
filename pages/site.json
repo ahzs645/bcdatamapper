@@ -1,0 +1,19 @@
+{
+  "folders": ["cciss", "census", "citypg", "corridor", "drought", "fish-access", "fish-passage-crossings", "forest", "network-availability", "weather-replays"],
+  "mappings": [
+    ["datascrapers/bc/cciss/output", "cciss"],
+    ["datascrapers/census/output", "census"],
+    ["datascrapers/citypg/output", "citypg"],
+    ["datascrapers/corridor/output", "corridor"],
+    ["datascrapers/bc/drought/output", "drought"],
+    ["datascrapers/bc/fish-access/output", "fish-access"],
+    ["datascrapers/bc/fish-passage-crossings/output", "fish-passage-crossings"],
+    [
+      "datascrapers/bc/forest-map-sources/output/bc_bigtree_registry.geojson",
+      "forest/big-trees/bc_bigtree_registry.geojson"
+    ],
+    ["datascrapers/bc/forest-map-sources/output/species-at-risk", "forest/species-at-risk"],
+    ["datascrapers/network-availability/output", "network-availability"],
+    ["datascrapers/weather-replays/output", "weather-replays"]
+  ]
+}

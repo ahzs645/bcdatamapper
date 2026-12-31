@@ -7,6 +7,7 @@ import {
   simplifyPolygonTopology,
   TOPOLOGY_PROFILES,
 } from '../../lib/mapshaper-topology.mjs'
+import { countPositions } from '../../lib/geometry.mjs'
 
 const SOURCE_URL = 'https://services6.arcgis.com/ubm4tcTYICKBpist/arcgis/rest/services/British_Columbia_Fire_Zone_Boundaries/FeatureServer/0/query'
 const OUTPUT_PATH = 'datascrapers/bc/boundaries/output/BCWildfire/fire_zones.geojson'
@@ -28,20 +29,6 @@ function parseToleranceMetres() {
     throw new Error(`Invalid fire-zone simplification tolerance in metres: ${raw}`)
   }
   return parsed
-}
-
-function countPositions(geometry) {
-  if (!geometry) return 0
-  if (geometry.type === 'Polygon') {
-    return geometry.coordinates.reduce((sum, ring) => sum + ring.length, 0)
-  }
-  if (geometry.type === 'MultiPolygon') {
-    return geometry.coordinates.reduce(
-      (sum, polygon) => sum + polygon.reduce((inner, ring) => inner + ring.length, 0),
-      0,
-    )
-  }
-  return 0
 }
 
 function roundNumber(value) {

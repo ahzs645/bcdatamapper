@@ -1,6 +1,7 @@
-import { mkdir, writeFile } from 'node:fs/promises'
+import { writeFile } from 'node:fs/promises'
 import path from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
+import { readArcgisLayer, replaceSnapshot } from '../lib/arcgis-layer.mjs'
 
 export const CITYPG_BUSINESS_LICENCE_LAYER =
   'https://services2.arcgis.com/CnkB6jCzAsyli34z/arcgis/rest/services/Business_License/FeatureServer/0'
@@ -9,45 +10,21 @@ const CITYPG_DIR = path.dirname(fileURLToPath(import.meta.url))
 const OUTPUT_DIR = path.join(CITYPG_DIR, 'source', 'business-licences')
 const OUTPUT_JSON = path.join(OUTPUT_DIR, 'business_licences_detailed.json')
 const OUTPUT_MANIFEST = path.join(OUTPUT_DIR, 'manifest.json')
-const PAGE_SIZE = 1000
 const OUT_FIELDS = 'LicenceNumber,DateFrom,DateTo,TradeName,LicenceDesc,LicenceCategory,Unit,Address,StreeName'
 
-async function fetchJson(url) {
-  const response = await fetch(url, {
+export async function fetchCityPgBusinessLicences() {
+  const { features } = await readArcgisLayer(CITYPG_BUSINESS_LICENCE_LAYER, {
+    name: 'CityPG business licences',
+    params: { outFields: OUT_FIELDS, returnGeometry: 'false', f: 'json' },
     headers: { 'user-agent': 'PGMaps bcdatamapper CityPG scraper' },
   })
-  if (!response.ok) throw new Error(`Failed to fetch ${url}: ${response.status}`)
-  return response.json()
-}
-
-export async function fetchCityPgBusinessLicences() {
-  const rows = []
-  let offset = 0
-
-  while (true) {
-    const params = new URLSearchParams({
-      where: '1=1',
-      outFields: OUT_FIELDS,
-      returnGeometry: 'false',
-      f: 'json',
-      resultRecordCount: String(PAGE_SIZE),
-      resultOffset: String(offset),
-    })
-    const data = await fetchJson(`${CITYPG_BUSINESS_LICENCE_LAYER}/query?${params.toString()}`)
-    const features = data.features ?? []
-    rows.push(...features.map((feature) => feature.attributes ?? {}))
-    if (features.length < PAGE_SIZE) break
-    offset += features.length
-  }
-
-  return rows
+  return features.map((feature) => feature.attributes ?? {})
 }
 
 export async function syncCityPgBusinessLicences() {
   const rows = await fetchCityPgBusinessLicences()
   const generatedAt = new Date().toISOString()
-  await mkdir(OUTPUT_DIR, { recursive: true })
-  await writeFile(OUTPUT_JSON, `${JSON.stringify(rows)}\n`)
+  await replaceSnapshot(OUTPUT_JSON, rows, { name: 'CityPG business licences' })
   await writeFile(
     OUTPUT_MANIFEST,
     `${JSON.stringify(

@@ -1,7 +1,10 @@
-"""Build a geometry-free MHCCA input release and reproducible audit. Requires numpy.
+"""Build a geometry-free MHCCA input release, the dashboard's published scores and an
+audit. Requires numpy.
 
 The manually reviewed Table 2 crosswalk is kept here as catalogue IDs. It is an
-audit interpretation, not an assertion of the authors' actual model matrix.
+audit interpretation, not an assertion of the authors' actual model matrix. The
+scores are the dashboard's own (source/recovered-scores/, read back from its pages);
+nothing here recomputes the CVI.
 """
 import csv
 import gzip
@@ -55,6 +58,88 @@ def pca_diagnostic(rows, fields, reported):
     return {'fields': fields, 'rows': len(rows), 'method': 'Column-centred, sample-SD standardized PCA via numpy SVD; all 193 rows; no additional transformations',
             'variancePercent': shares.tolist(), 'firstTwoVariancePercent': float(shares[:2].sum()),
             'reportedFirstTwoVariancePercent': reported, 'matchesReportWithinOnePercentagePoint': bool(abs(shares[:2].sum() - reported) < 1)}
+
+
+# Positions on the dashboard's colour ramp, 0 lowest to 1 highest (recovered-scores/cvi-normalized.csv).
+POSITIONS = {
+    'obs_exposure': 'Observed exposure', 'obs_sensitivity': 'Observed sensitivity',
+    'obs_adaptive_capacity': 'Observed adaptive capacity', 'obs_cvi': 'Observed CVI',
+    'proj_exposure': 'Projected exposure', 'proj_sensitivity': 'Projected sensitivity',
+    'proj_adaptive_capacity': 'Projected adaptive capacity', 'proj_cvi': 'Projected and observed CVI',
+    'popw_obs_cvi': 'Population-weighted observed CVI', 'popw_proj_cvi': 'Population-weighted projected CVI',
+    'discrepancy_obs': 'Perception discrepancy (observed)', 'discrepancy_proj': 'Perception discrepancy (projected)',
+    'anxiety': 'Perceived climate anxiety',
+}
+
+
+def read_csv(path):
+    return {row['FSA']: row for row in csv.DictReader(path.open(newline=''))}
+
+
+def number(value):
+    return float(value) if value not in ('', None) else None
+
+
+def load_scores(rows):
+    """Merge the dashboard's recovered scores into rows and return the release's score block."""
+    folder = SOURCE / 'recovered-scores'
+    provenance = json.loads((folder / 'provenance.json').read_text())
+    for name, entry in provenance['files'].items():
+        assert hashlib.sha256((folder / name).read_bytes()).hexdigest() == entry['sha256'], f'{name} changed; review the recovery'
+    exact, positions = read_csv(folder / 'cvi-scores.csv'), read_csv(folder / 'cvi-normalized.csv')
+    ranks, survey = read_csv(folder / 'pop-weighted-ranks.csv'), read_csv(folder / 'cdms-respondents-by-fsa.csv')
+    codes = {r['fsa'] for r in rows}
+    assert set(exact) == set(positions) == set(ranks) == codes
+
+    checks = {}
+    for exact_key, position_key in [('observed_cvi_pca', 'obs_cvi'), ('projected_observed_cvi_pca', 'proj_cvi'),
+                                    ('perceived_climate_anxiety', 'anxiety')]:
+        keys = [f for f in codes if exact[f][exact_key]]
+        x = np.array([float(exact[f][exact_key]) for f in keys])
+        y = np.array([float(positions[f][position_key]) for f in keys])
+        gap = float(np.abs((x - x.min()) / (x.max() - x.min()) - y).max())
+        assert gap < 0.01, f'{position_key} colours no longer follow {exact_key}'
+        checks[f'{position_key}MaxGapToRescaledScore'] = round(gap, 4)
+    for rank_key, position_key in [('popw_obs_rank', 'popw_obs_cvi'), ('popw_proj_rank', 'popw_proj_cvi')]:
+        order = sorted(codes, key=lambda f: int(ranks[f][rank_key]))
+        assert sorted(int(ranks[f][rank_key]) for f in codes) == list(range(1, 194))
+        assert all(float(positions[a][position_key]) >= float(positions[b][position_key]) - 0.01 for a, b in zip(order, order[1:]))
+    anxious = [f for f in codes if exact[f]['perceived_climate_anxiety']]
+    assert all(abs(float(exact[f]['perceived_climate_anxiety']) - float(survey[f]['ccas_mean'])) < 5e-6 for f in anxious)
+    checks['anxietyEqualsSurveyMean'] = len(anxious)
+
+    by_fsa = {r['fsa']: r for r in rows}
+    precipitation_pm25 = np.array([[by_fsa[f]['values'][k] for k in ('avg10yr_annual_precipitation', 'pm25_fsa_avg10yr_2020')] for f in sorted(codes)])
+    z = (precipitation_pm25 - precipitation_pm25.mean(axis=0)) / precipitation_pm25.std(axis=0, ddof=1)
+    first = z @ np.linalg.svd(z, full_matrices=False)[2][0]
+    exposure = np.array([float(positions[f]['obs_exposure']) for f in sorted(codes)])
+    checks['observedExposureVsPc1OfPrecipitationAndPm25'] = round(abs(float(np.corrcoef(first, exposure)[0, 1])), 4)
+
+    for row in rows:
+        f = row['fsa']
+        respondents = int(survey[f]['ccas_respondents']) if f in survey else 0
+        row['scores'] = {
+            'observedCvi': float(exact[f]['observed_cvi_pca']),
+            'projectedCvi': float(exact[f]['projected_observed_cvi_pca']),
+            'anxiety': number(exact[f]['perceived_climate_anxiety']),
+            'anxietyRespondents': respondents,
+            'popWeightedObservedRank': int(ranks[f]['popw_obs_rank']),
+            'popWeightedProjectedRank': int(ranks[f]['popw_proj_rank']),
+            'positions': {key: number(positions[f][key]) for key in POSITIONS},
+        }
+    return {
+        'status': "The dashboard's own published scores, read back from its pages; not recomputed here.",
+        'capturedOn': provenance['capturedOn'], 'sourcePage': provenance['sourcePage'], 'method': provenance['method'],
+        'exact': {'observedCvi': 'Observed CVI (PCA score)', 'projectedCvi': 'Projected and observed CVI (PCA score)',
+                  'anxiety': 'Perceived climate anxiety (mean CDMS Climate Change Anxiety Scale score)'},
+        'ranks': {'popWeightedObservedRank': 'Population-weighted observed CVI rank (1 = most vulnerable)',
+                  'popWeightedProjectedRank': 'Population-weighted projected CVI rank (1 = most vulnerable)'},
+        'positions': POSITIONS,
+        'positionNote': provenance['files']['cvi-normalized.csv']['from'],
+        'anxietyRespondentsNote': 'CDMS respondents with an anxiety score in the FSA. The dashboard shows a mean for every FSA with at least one.',
+        'survey': provenance['files']['cdms-respondents-by-fsa.csv']['upstream'],
+        'checks': checks,
+    }
 
 
 def build():
@@ -115,14 +200,18 @@ def build():
     diagnostics = {'observedExposure': pca_diagnostic(rows, observed, 100),
                    'projectedExposure': pca_diagnostic(rows, observed + ['2020s_summer_tmean_change', '2050s_summer_tmean_change'], 96),
                    'interpretation': 'Diagnostic only, not a reconstructed CVI. The straightforward standardized PCA does not match Table 3. Direction reversals alone cannot explain eigenvalue differences. Input version, transformations or model specification need verification.',
-                   'scoreStatus': 'Not reproduced; no final CVI scores emitted'}
+                   'scoreStatus': "Not reproduced from these inputs. The dashboard's published scores are included as recovered (see scores)."}
+    scores = load_scores(rows)
+    diagnostics['recoveredScoreChecks'] = scores['checks']
     evidence = json.loads((SOURCE / 'holdings-evidence.json').read_text())
-    release = {'schemaVersion': 1, 'checkedOn': evidence['checkedOn'], 'sourceUrl': provenance['sourcePage'],
+    release = {'schemaVersion': 2, 'checkedOn': evidence['checkedOn'], 'sourceUrl': provenance['sourcePage'],
                'sourceSha256': provenance['sha256'], 'reportUrl': evidence['reportUrl'], 'reportSha256': evidence['reportSha256'],
                'boundarySetId': 'statcan-cfsa-2021-bc', 'boundarySource': 'postal', 'boundaryLevel': 'fsa',
-               'summary': summary, 'variables': variables, 'rows': rows, 'diagnostics': diagnostics,
+               'summary': summary, 'variables': variables, 'rows': rows, 'scores': scores, 'diagnostics': diagnostics,
                'cautions': ['Author-prepared FSA inputs: already aggregated, averaged and/or imputed; not primitive source observations.',
-                            'Colours show input magnitude, not a validated vulnerability score or a universal risk direction.',
+                            'Input colours show input magnitude, not a validated vulnerability score or a universal risk direction.',
+                            "Scores are the dashboard's published values. The sub-indices are approximate: they are read from map colours.",
+                            'Perceived anxiety rests on few respondents in many FSAs (14 have one); read it with its respondent count.',
                             '2021 census FSA polygons are an exact code join, but identity with the original MHCCA boundary edition is unverified.',
                             'V7X and V7Y retain data rows; no polygons are fabricated.',
                             'Local and R2 source holdings are candidates; no original primitive input is established as an exact match in this audit.']}
@@ -130,6 +219,13 @@ def build():
     write_json(OUT / 'reproducibility.json', diagnostics)
     write_json(OUT / 'holdings-evidence.json', evidence)
     (OUT / 'mhcca-fsa-inputs.csv').write_bytes(raw)
+    with (OUT / 'mhcca-fsa-scores.csv').open('w', newline='') as f:
+        writer = csv.writer(f, lineterminator='\n')
+        writer.writerow(['FSA', 'location_name', *[k for k in scores['exact']], 'anxietyRespondents', *scores['ranks'], *POSITIONS])
+        for r in rows:
+            s = r['scores']
+            writer.writerow([r['fsa'], r['name'], *[s[k] for k in scores['exact']], s['anxietyRespondents'],
+                             *[s[k] for k in scores['ranks']], *[s['positions'][k] for k in POSITIONS]])
     with (OUT / 'variable-audit.csv').open('w', newline='') as f:
         writer = csv.DictWriter(f, fieldnames=list(variables[0])); writer.writeheader()
         writer.writerows({**v, 'candidateDatasets': '; '.join(v['candidateDatasets'])} for v in variables)

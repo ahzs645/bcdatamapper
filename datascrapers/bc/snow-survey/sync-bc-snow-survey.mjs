@@ -1,8 +1,10 @@
-import { createHash } from 'node:crypto'
+import { CURRENT_CSV, ARCHIVE_CSV } from './feeds.mjs'
 import { mkdir, readFile, rm, writeFile } from 'node:fs/promises'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { gzipSync } from 'node:zlib'
+import { sha256 } from '../../lib/checksum.mjs'
+import { parseCsv } from '../../lib/csv.mjs'
 
 const HERE = dirname(fileURLToPath(import.meta.url))
 const OUTPUT_DIR = join(HERE, 'output')
@@ -21,8 +23,6 @@ const CATALOGUES = {
   current: 'https://catalogue.data.gov.bc.ca/dataset/12472805-6f6d-457b-8db2-5c1f42a00099',
   archive: 'https://catalogue.data.gov.bc.ca/dataset/705df46f-e9d6-4124-bc4a-66f54c07b228',
 }
-const CURRENT_CSV = 'https://www.env.gov.bc.ca/wsd/data_searches/snow/asws/data/allmss_current.csv'
-const ARCHIVE_CSV = 'https://www.env.gov.bc.ca/wsd/data_searches/snow/asws/data/allmss_archive.csv'
 const NO_SWE_REPORT = new Set(['2A33P', '2B10P', '2C21P', '4A35P', '2D15P', '2D16P', '3A29P'])
 
 function wfsUrl(layer) {
@@ -146,48 +146,9 @@ function featureCollection(features) {
   return { type: 'FeatureCollection', features }
 }
 
-function sha256(value) {
-  return createHash('sha256').update(value).digest('hex')
-}
-
 function countCsvRows(csv) {
   const normalized = csv.trimEnd()
   return normalized ? Math.max(0, normalized.split(/\r?\n/).length - 1) : 0
-}
-
-function parseCsv(csv) {
-  const rows = []
-  let row = []
-  let field = ''
-  let quoted = false
-  for (let index = 0; index < csv.length; index += 1) {
-    const character = csv[index]
-    const next = csv[index + 1]
-    if (quoted) {
-      if (character === '"' && next === '"') {
-        field += '"'
-        index += 1
-      } else if (character === '"') quoted = false
-      else field += character
-    } else if (character === '"') quoted = true
-    else if (character === ',') {
-      row.push(field)
-      field = ''
-    } else if (character === '\n') {
-      row.push(field.replace(/\r$/, ''))
-      rows.push(row)
-      row = []
-      field = ''
-    } else field += character
-  }
-  if (field || row.length) {
-    row.push(field)
-    rows.push(row)
-  }
-  const headers = (rows.shift() || []).map((header) => header.trim())
-  return rows
-    .filter((values) => values.some(Boolean))
-    .map((values) => Object.fromEntries(headers.map((header, index) => [header, String(values[index] ?? '').trim()])))
 }
 
 function validateCollection(collection, expectedGeometry, idAccessor) {
@@ -221,8 +182,8 @@ const manual = rawManual.features.map((feature) => normalizeStation(feature, 'ma
 const automated = rawAutomated.features.map((feature) => normalizeStation(feature, 'automated', basins)).sort((a, b) => a.properties.location_id.localeCompare(b.properties.location_id))
 const stations = [...manual, ...automated].sort((a, b) => a.properties.station_id.localeCompare(b.properties.station_id))
 const manualByLocationId = new Map(manual.map((feature) => [feature.properties.location_id, feature.properties]))
-const currentRows = parseCsv(currentCsv)
-const archiveRows = parseCsv(archiveCsv)
+const currentRows = parseCsv(currentCsv, { trim: true })
+const archiveRows = parseCsv(archiveCsv, { trim: true })
 const observationsByBasin = (rows) => {
   const result = new Map()
   for (const row of rows) {

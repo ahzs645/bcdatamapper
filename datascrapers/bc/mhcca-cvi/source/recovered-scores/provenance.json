@@ -1,0 +1,51 @@
+{
+  "sourcePage": "https://alexihu.shinyapps.io/ClimateVulnerability/",
+  "capturedOn": ["2026-12-14", "2026-12-15"],
+  "why": "The dashboard has no score download. Its scores reach the browser only as Shiny messages (Plotly scatters, Leaflet polygon fills) and a server-side DataTable.",
+  "method": "recover/capture-dashboard.mjs records every shiny:message while it opens each tab and picks each indicator, and the population-weighted table with every row; recover/extract_scores.py reads the files below out of that capture. The 15 December capture reproduced the 14 December files byte for byte.",
+  "files": {
+    "cvi-scores.csv": {
+      "sha256": "69b2aab0dfe8edb1430d285ccb5289e88ab70c5eb6056bb4172d800be3409302",
+      "rows": 193,
+      "from": "Plotly traces of dis_plot and dis_plot_proj (point text = FSA, x = CVI score, y = perceived anxiety). Exact values as served.",
+      "fields": {
+        "observed_cvi_pca": "Observed climate vulnerability index (PCA score, unbounded)",
+        "projected_observed_cvi_pca": "Projected and observed climate vulnerability index (PCA score, unbounded)",
+        "perceived_climate_anxiety": "Mean CDMS Climate Change Anxiety Scale score; blank in 11 FSAs with no scored respondent"
+      }
+    },
+    "cvi-normalized.csv": {
+      "sha256": "3014b52c9a5ecf118813217a2df0c9b96e4016f865ea82921775c23361d057aa",
+      "rows": 193,
+      "from": "Each Leaflet map's 193 polygon fill colours, located on the dashboard's #ADD8E6 -> #FFA500 -> #FF0000 ramp (CIELAB, 4001 steps). Approximate: 0-1 positions to about 0.005; the largest colour distance to the ramp was 1.22 delta-E.",
+      "fields": "Positions 0 (lowest) to 1 (highest) of: observed exposure, sensitivity, adaptive capacity and CVI; projected the same; population-weighted observed and projected CVI; observed and projected perception discrepancy; anxiety. The sub-indices exist only here: the dashboard serves no exact values for them."
+    },
+    "pop-weighted-ranks.csv": {
+      "sha256": "f4b33277899a4412acdac84978ae7b330214defd68b7afebae3b9d25f64c33ab",
+      "rows": 193,
+      "from": "The pop_table DataTable with every row (rank 1 = most vulnerable)."
+    },
+    "cdms-respondents-by-fsa.csv": {
+      "sha256": "a73970facb13d604a60cd0b48e286ad928c746f1d8a24b961b0bbb05160d85c6",
+      "rows": 183,
+      "from": "recover/cdms_counts.py over MHCCA's public CDMS survey file, aggregated per FSA. The respondent-level file holds full postal codes and is not committed.",
+      "upstream": {
+        "url": "https://mhcca.ca/s/CDMS-Data.csv",
+        "sha256": "38bb21909c59866d4db52019e315d2b7db3aa1c9893489ba27f3e7cb0843e466",
+        "respondents": 1704,
+        "scoredRespondents": 1630
+      },
+      "fields": {
+        "cdms_rows": "Survey rows in the FSA",
+        "ccas_respondents": "Rows with a Climate Change Anxiety Scale score (not '9999: Missing')",
+        "ccas_mean": "Their mean score, to 6 decimals"
+      }
+    }
+  },
+  "checks": [
+    "All 182 published anxiety values equal the CDMS mean once 11 misspelled FSAs (VOA, VIC, VH3...) are counted in the FSA they meant.",
+    "The CVI colour positions equal the exact scores rescaled min-max within 0.0055 (observed, projected, anxiety).",
+    "Both population-weighted rank orders are monotone in their map colours.",
+    "The observed exposure colour positions follow the first principal component of standardized PM2.5 and precipitation (checked by build.py)."
+  ]
+}

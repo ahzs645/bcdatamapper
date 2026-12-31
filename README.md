@@ -36,6 +36,7 @@ commands. Scraper-owned outputs should live under `datascrapers/*/output`,
 
 | Area | Commands | Source | Main outputs |
 | --- | --- | --- | --- |
+| EcoLens climate stories | `ecolens:sync` | [BCCDC EcoLens public map](https://ecolens.ca/explore-map/) | `datascrapers/bc/ecolens/output/story-pins.geojson` |
 | City of Prince George base layers | `citypg:sync`, `citypg:business-licences:sync`, `citypg:heat-shade:sync` | City of Prince George ArcGIS services | `public/data/citypg/`, `datascrapers/citypg/source/business-licences/`, `datascrapers/citypg/source/heat-shade/` |
 | ICBC crashes | `icbc:sync` | ICBC Tableau crash workbook/data endpoints | `public/data/icbc/` |
 | Heat and shade | `heat-shade:sync` | CityPG heat/shade snapshots plus Landsat metadata | `public/data/heat-shade/` |
@@ -50,8 +51,9 @@ commands. Scraper-owned outputs should live under `datascrapers/*/output`,
 | BC Energy Regulator admin zones | `bcer-admin-zones:sync` | BCER Administrative Zones ArcGIS service | `datascrapers/bc/boundaries/output/BCER/admin_zones.geojson` |
 | BC ungulate winter range | `uwr:sync` | BC UWR geospatial services | `public/data/boundaries/BCUWR/` |
 | Indigenous acknowledgement support sources | `indigenous:sync` | BC CAD/PIP app and operational-service metadata, BCGW First Nation community/treaty layers, BC reserve admin boundaries, and Canada First Nations Location | `public/data/indigenous/` |
-| Curated acknowledgement registry | Manual | Maintained Nation names, aliases, and relationship graph used by PGMaps acknowledgement tooling | `datascrapers/manual/output/acknowledgement/` |
+| Curated acknowledgement registry | Manual, `test:nation-registry` | Maintained Nation names, ids, languages, websites and relationship graph shared by PGMaps and PofBC; see [the fields and how to correct one](datascrapers/manual/README.md) | `datascrapers/manual/output/acknowledgement/` |
 | BC child care map | `bc:childcare:sync` | DataBC Child Care Map Data ArcGIS layer used by the BC child care map | `datascrapers/bc/childcare/output/` |
+| EnMoDS sampling locations | `bc:enmods:sync`, `test:enmods` | OGL-BC Environmental Monitoring Data System sampling locations and location groups (catalogue CSVs; the same records as the province's EnMoDS Location Viewer) | `datascrapers/bc/enmods/output/` |
 | BC drought | `drought:sync`, `drought:canonical` | BC drought region/status feeds | `public/data/drought/` |
 | BC River Forecast Centre flood advisories | `flood:sync` | BC RFC advisory pages and documents | `public/data/flood/` |
 | BC Flood Study Explorer | `flood-studies:sync`, `flood-studies:ecocat`, `flood-studies:ecocat:audit` | ClimateReadyBC Access Only study-index layer, report links, and EcoCat collections | Ignored local research cache under `datascrapers/bc/flood/studies/cache/`; no deploy snapshot without permission |
@@ -67,12 +69,12 @@ commands. Scraper-owned outputs should live under `datascrapers/*/output`,
 | Native Land API GeoJSON bundled snapshot | `native-land:geojson`, `native-land:copy` | Native Land Digital key-gated GeoJSON API | `datascrapers/native-land/snapshot/` and `public/data/native-land/` |
 | CIMD | `cimd:sync` | Canadian Index of Multiple Deprivation data joined to local census boundaries | `public/data/cimd/` |
 | CANUE extracts and map layers | `canue:bc:*`, `canue:map-*`, `canue:pmtiles`, `canue:v2:*` | Local CANUE archives plus app boundary data | `public/data/canue/bc/`, `build/canue-*`, and external PMTiles/R2 outputs when requested |
-| Canada administrative geographies | `canada-admin:sync`, `canada-admin:overviews`, `canada-admin:validate`, `canada-admin:pmtiles:*` | Statistics Canada CSD/CD boundaries, NRCan CLSS legal lands, and provincial overlays | `datascrapers/canada/admin-geographies/output/`, generated PMTiles, and Cloudflare R2 publication catalog |
+| Canada administrative geographies | `canada-admin:sync`, `canada-admin:overviews`, `canada-admin:validate`, `canada-admin:pmtiles:*` | Statistics Canada CSD/CD boundaries, NRCan CLSS legal lands, and provincial overlays | `datascrapers/canada/admin-geographies/output/` (git-ignored; archived outside the repository), generated PMTiles, and Cloudflare R2 publication catalog |
 | Census boundaries and variables | `census:sync`, `census:variables` | Statistics Canada geospatial/census vector source files | `public/data/census/` |
-| BC Assessment parcels | `bc-assessment:build`, `bc-assessment:refresh` | BC Assessment ArcGIS layer plus checked-in assessment source CSV | `public/data/bc-assessment/` |
+| BC Assessment parcels | `bc-assessment:build`, `bc-assessment:refresh` | BC Assessment ArcGIS layer plus checked-in assessment source CSV | `datascrapers/bc/assessment/output/` |
 | Northern Health food inspection data | `food-health:refresh`, `food-health:geocode`, `food-health:bc-geocoder-check` | Northern Health / HealthSpace restaurant inspection pages and geocoding | `datascrapers/food-health/output/`, `datascrapers/food-health/cache/` |
 | BC MSP facility map | `health:msp-facilities` | BC MSP Blue Book SQLite data joined to public BC health-service provider layers and the BC Address Geocoder | `datascrapers/health/msp-facilities/output/` |
-| Walkability | `walkability:build`, `walkability:import-supplements`, `walkability:build-grid-heatmap` | CityPG layers, ICBC crashes, transit-owned stop snapshots, BC child care output, and supplemental walkability inputs | `public/data/walkability/` |
+| Walkability | `walkability:build`, `walkability:import-supplements`, `walkability:build-grid-heatmap`; the live heatmap's factor masks by `npm run walkability:build-factor-masks` from PGMaps | CityPG layers, ICBC crashes, transit-owned stop snapshots, BC child care output, and supplemental walkability inputs | `public/data/walkability/`, including `heatmap/factor_masks.json` (built with PGMaps' worker code; it records the SHA-256 of each source file it read, and PGMaps' tests fail when one changes) |
 
 Scraper-related documentation lives in `docs/`:
 
@@ -84,6 +86,11 @@ Scraper-related documentation lives in `docs/`:
   source, cache, licensing, validation, and route-index operations.
 - [EcoCat display and sub-project resource audit](docs/ecocat-display-resource-audit.md)
   with content coverage, browser treatment, ZIP findings, and licensing guardrails.
+- [Climate and health portal review](docs/climate-health-portal-review.md): what 14 public
+  climate/health portals hold, their endpoints and licences, and what we are missing.
+- [Climate and health sizes and plan](docs/climate-health-sizes-and-plan.md): measured sizes of the
+  missing geographies and datasets, what merges into existing data, which indices we can compute,
+  and where each map feature goes in PGMaps.
 
 Shared location helpers live under `datascrapers/bc/geocoder/`, including BC
 Address Geocoder query/cache/GeoJSON helpers, Overpass queries, OSM address
@@ -236,7 +243,10 @@ npm run bc-assessment:refresh
 ```
 
 The refresh command updates `datascrapers/bc/assessment/source/prince_george_parcels.geojson`
-and then rebuilds `public/data/bc-assessment/parcels.geojson`. It converts Esri
+and then rebuilds `datascrapers/bc/assessment/output/parcels.geojson`, which is
+committed and which PGMaps copies to `public/data/bc-assessment/`. The build
+reads the census and boundary snapshots in this repository, so rerun it and
+commit the result when those change. It converts Esri
 polygon rings into valid GeoJSON `Polygon`/`MultiPolygon` geometries and applies
 a Shapely validity repair fallback for self-intersections. The detail CSV remains
 `datascrapers/bc/assessment/source/prince_george_full.csv`; the live map layer does not

@@ -1,12 +1,12 @@
 #!/usr/bin/env node
 
-import { createHash } from 'node:crypto';
-import { createReadStream, createWriteStream } from 'node:fs';
+import { createWriteStream } from 'node:fs';
 import { mkdir, readFile, rename, rm, stat, writeFile } from 'node:fs/promises';
 import { Readable } from 'node:stream';
 import { pipeline } from 'node:stream/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { sha256File } from '../../lib/checksum.mjs';
 
 const scraperDirectory = path.dirname(fileURLToPath(import.meta.url));
 
@@ -53,12 +53,6 @@ Options:
   return options;
 }
 
-async function sha256(file) {
-  const hash = createHash('sha256');
-  for await (const chunk of createReadStream(file)) hash.update(chunk);
-  return hash.digest('hex');
-}
-
 function requestsFrom(config) {
   const requests = [];
   for (const group of config.groups ?? []) {
@@ -84,7 +78,7 @@ async function download(config, request, options, rawDirectory) {
         ...request,
         status: 'existing',
         bytes: existing.size,
-        sha256: await sha256(file),
+        sha256: await sha256File(file),
         file,
       };
     }
@@ -118,7 +112,7 @@ async function download(config, request, options, rawDirectory) {
         ...request,
         status: 'downloaded',
         bytes: downloaded.size,
-        sha256: await sha256(file),
+        sha256: await sha256File(file),
         contentType,
         file,
       };

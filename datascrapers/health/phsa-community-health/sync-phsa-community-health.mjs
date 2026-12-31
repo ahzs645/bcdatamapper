@@ -2,6 +2,7 @@ import { existsSync } from 'node:fs'
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { sleep } from '../../lib/run.mjs'
 
 const SCRIPT_DIR = path.dirname(fileURLToPath(import.meta.url))
 const OUTPUT_DIR = path.join(SCRIPT_DIR, 'output')
@@ -58,10 +59,6 @@ function listArg(value, fallback) {
     .split(',')
     .map((item) => item.trim())
     .filter(Boolean)
-}
-
-function sleep(ms) {
-  return new Promise((resolve) => setTimeout(resolve, ms))
 }
 
 async function fetchWithRetry(url, options = {}, attempts = 3) {

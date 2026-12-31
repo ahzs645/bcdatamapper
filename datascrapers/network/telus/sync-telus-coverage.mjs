@@ -2,6 +2,7 @@ import { mkdir, readFile, stat, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { chromium } from 'playwright'
+import { prettyBytes, runPool, sleep } from '../../lib/run.mjs'
 
 const SCRIPT_DIR = path.dirname(fileURLToPath(import.meta.url))
 const OUTPUT_DIR = path.join(SCRIPT_DIR, 'output')
@@ -161,10 +162,6 @@ async function fetchTilejson(page, tileset) {
   }, url)
 }
 
-function sleep(ms) {
-  return new Promise((resolve) => setTimeout(resolve, ms))
-}
-
 async function fetchTileViaPage(page, url, args) {
   const waitForResponse = page.waitForResponse((response) => response.url() === url, { timeout: 30_000 })
   await page.evaluate((requestUrl) => fetch(requestUrl, { credentials: 'include' }).then((response) => response.arrayBuffer()), url)
@@ -186,24 +183,6 @@ async function fetchTileWithRetry(page, url, args) {
     if (attempt < args.retries) await sleep(args.retryDelayMs * (attempt + 1))
   }
   return lastResult
-}
-
-async function runPool(items, concurrency, worker) {
-  let index = 0
-  const workers = Array.from({ length: concurrency }, async () => {
-    while (index < items.length) {
-      const currentIndex = index
-      index += 1
-      await worker(items[currentIndex], currentIndex)
-    }
-  })
-  await Promise.all(workers)
-}
-
-function prettyBytes(bytes) {
-  if (bytes >= 1024 * 1024) return `${(bytes / 1024 / 1024).toFixed(2)} MB`
-  if (bytes >= 1024) return `${(bytes / 1024).toFixed(1)} KB`
-  return `${bytes} B`
 }
 
 async function main() {

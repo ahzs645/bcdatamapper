@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url'
 import { execFileSync } from 'node:child_process'
 import { gzipSync } from 'node:zlib'
 import { createHash } from 'node:crypto'
-import { ShinyClient, initialInputs, plain, charts, verifyIdentity, polygonFeatures } from './shiny.mjs'
+import { ShinyClient, initialInputs, plain, regionName, charts, verifyIdentity, polygonFeatures } from './shiny.mjs'
 
 const ROOT = dirname(fileURLToPath(import.meta.url))
 const args = process.argv.slice(2)
@@ -74,8 +74,7 @@ async function collect(work) {
         else response = await client.update(request)
         verifyIdentity(response.values,region.id,requestedWave)
         const label = [...(response.values.breadcrumb?.html ?? '').matchAll(/<a\b[^>]*>([\s\S]*?)<\/a>/g)].at(-1)?.[1]
-        const code = region.id.slice(region.boundary.length+1)
-        const resolved = {...region,name:plain(label).replace(new RegExp(` - ${code}$`),'') || region.name}
+        const resolved = {...region,name:regionName(label, region)}
         disabledWaves = [...client.disabledCases].filter(id => id.startsWith(region.id + '_')).map(id => Number(id.split('_').at(-1)))
         const result = { collectorVersion: 2, ...resolved, inventoryName:region.name, requestedWave, detailWaveSelection, disabledWaves, scales: [extract(response, resolved, 'overall', requestedWave)], demographics: plain(response.values.demoTable), participation: plain(response.values.demoParticipationTable) }
         for (const scale of scales.slice(1)) {

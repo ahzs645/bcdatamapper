@@ -28,19 +28,6 @@
     ]
   },
   {
-    "name": "MSJV Meter Station First Aid Trailer",
-    "city": "Kitimat",
-    "latitude": 53.9777054,
-    "longitude": -128.6450924,
-    "formatted_address": "Wathl Creek Rd, Kitimat-Stikine, BC V8C 9B2, Canada",
-    "location_type": "GEOMETRIC_CENTER",
-    "quality": "review",
-    "notes": "Approximate Kitimat-area fix using South Hirsch Creek/Wathl Creek road context; replaces incorrect Chilliwack partial match. Keep as review because the exact trailer point was not found.",
-    "sources": [
-      "https://www.google.com/maps/search/?api=1&query=South+Hirsch+Creek+FSR+Wathl+Creek+FSR+Kitimat+BC"
-    ]
-  },
-  {
     "name": "Eagle Pointe Lodge",
     "city": "North Coast Regional District",
     "latitude": 54.7883311,
@@ -64,6 +51,140 @@
     "notes": "NPRI facility coordinates for PETRONAS Energy Canada Ltd. Altares C-65-G Gas Plant; replaces incorrect Kamloops Highway 97 partial match.",
     "sources": [
       "https://pollution-waste.canada.ca/national-release-inventory/archives/index.cfm?do=facility_substance_summary&facility=0000024900&lang=en&opt_npri_id=0000024900&opt_report_year=2020"
+    ]
+  },
+  {
+    "name": "2nd Avenue Pumphouse",
+    "city": "Dease Lake",
+    "latitude": 58.4366236,
+    "longitude": -129.9959247,
+    "formatted_address": "2nd Ave, Dease Lake, BC",
+    "location_type": "GEOMETRIC_CENTER",
+    "quality": "review",
+    "notes": "BC Address Geocoder point for 2nd Avenue; replaces a match on Dease Lake Highway in Kitimat. Keep as review because the pumphouse itself was not found, only its street.",
+    "sources": [
+      "https://geocoder.api.gov.bc.ca/addresses.json?maxResults=1&addressString=2nd+Avenue%2C+Dease+Lake%2C+BC",
+      "https://www.openstreetmap.org/way/28808026"
+    ]
+  },
+  {
+    "name": "Dease Lake Government Office (DW8)",
+    "city": "Dease Lake",
+    "latitude": 58.4347217,
+    "longitude": -129.986118,
+    "formatted_address": "Block D, Highway 37, Dease Lake, BC V0C 1L0",
+    "location_type": "ROOFTOP",
+    "quality": "review",
+    "notes": "Service BC Centre, the government office on Highway 37; replaces the middle of Highway 37. Keep as review because the building is matched by its description, not by the number DW8.",
+    "sources": [
+      "https://www.openstreetmap.org/node/7040373251"
+    ]
+  },
+  {
+    "name": "Dease Lake Highways Complex & Trailer Park Water System",
+    "city": "Dease Lake",
+    "latitude": 58.4515508,
+    "longitude": -129.9885426,
+    "formatted_address": "District Lot 3134, Cassiar District, Highway 37, Dease Lake, BC",
+    "location_type": "GEOMETRIC_CENTER",
+    "quality": "ok",
+    "notes": "Centre of the surveyed lot in the address, District Lot 3134 (5 ha); replaces the middle of Highway 37.",
+    "sources": [
+      "https://openmaps.gov.bc.ca/geo/pub/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=pub:WHSE_TANTALIS.TA_SURVEY_PARCELS_SVW&outputFormat=application/json&srsName=EPSG:4326&cql_filter=PIN_SID=1705540"
+    ]
+  },
+  {
+    "name": "School District No. 87 Board Office (PGOB #1 DW1) Water System",
+    "city": "Dease Lake",
+    "latitude": 58.4338875,
+    "longitude": -129.9874801,
+    "formatted_address": "5 Commercial Drive, Dease Lake, BC V0C 1L0",
+    "location_type": "GEOMETRIC_CENTER",
+    "quality": "review",
+    "notes": "The district gives its board office as 5 Commercial Drive; this is the BC Address Geocoder point for that street. Replaces the middle of Highway 37. Keep as review because the building itself was not found.",
+    "sources": [
+      "https://www.sd87.bc.ca/?page_id=54",
+      "https://geocoder.api.gov.bc.ca/addresses.json?maxResults=1&addressString=Commercial+Drive%2C+Dease+Lake%2C+BC"
+    ]
+  },
+  {
+    "name": "MSJV - Kitimat Meter Station, Tank #2",
+    "city": "Kitimat",
+    "latitude": 54.0580831,
+    "longitude": -128.5800778,
+    "formatted_address": "Coastal GasLink Kitimat Meter Station, South Hirsch Mainline, Kitimat, BC",
+    "location_type": "GEOMETRIC_CENTER",
+    "quality": "review",
+    "notes": "Where the powerline enters the Coastal GasLink Kitimat Meter Station on the survey plan in the notice (UTM 9N 527487 E, 5990066 N), about 1.2 km along the road from Forest Avenue. Replaces a match in Chilliwack. Keep as review because this places the station, not the building or tank within it.",
+    "sources": [
+      "https://www.coastalgaslink.com/siteassets/pdfs/construction/notifications/cgl4703-cgp-ir-nb-0071_kitimat_powerline_mar_01_2021.pdf"
+    ]
+  },
+  {
+    "name": "MSJV Meter Station - Construction",
+    "city": "Kitimat",
+    "latitude": 54.0580831,
+    "longitude": -128.5800778,
+    "formatted_address": "Coastal GasLink Kitimat Meter Station, South Hirsch Mainline, Kitimat, BC",
+    "location_type": "GEOMETRIC_CENTER",
+    "quality": "review",
+    "notes": "Where the powerline enters the Coastal GasLink Kitimat Meter Station on the survey plan in the notice (UTM 9N 527487 E, 5990066 N), about 1.2 km along the road from Forest Avenue. Replaces a match in Chilliwack. Keep as review because this places the station, not the building or tank within it.",
+    "sources": [
+      "https://www.coastalgaslink.com/siteassets/pdfs/construction/notifications/cgl4703-cgp-ir-nb-0071_kitimat_powerline_mar_01_2021.pdf"
+    ]
+  },
+  {
+    "name": "MSJV Meter Station - Training Room",
+    "city": "Kitimat",
+    "latitude": 54.0580831,
+    "longitude": -128.5800778,
+    "formatted_address": "Coastal GasLink Kitimat Meter Station, South Hirsch Mainline, Kitimat, BC",
+    "location_type": "GEOMETRIC_CENTER",
+    "quality": "review",
+    "notes": "Where the powerline enters the Coastal GasLink Kitimat Meter Station on the survey plan in the notice (UTM 9N 527487 E, 5990066 N), about 1.2 km along the road from Forest Avenue. Replaces a match in Chilliwack. Keep as review because this places the station, not the building or tank within it.",
+    "sources": [
+      "https://www.coastalgaslink.com/siteassets/pdfs/construction/notifications/cgl4703-cgp-ir-nb-0071_kitimat_powerline_mar_01_2021.pdf"
+    ]
+  },
+  {
+    "name": "MSJV Meter Station First Aid Trailer",
+    "city": "Kitimat",
+    "latitude": 54.0580831,
+    "longitude": -128.5800778,
+    "formatted_address": "Coastal GasLink Kitimat Meter Station, South Hirsch Mainline, Kitimat, BC",
+    "location_type": "GEOMETRIC_CENTER",
+    "quality": "review",
+    "notes": "Where the powerline enters the Coastal GasLink Kitimat Meter Station on the survey plan in the notice (UTM 9N 527487 E, 5990066 N), about 1.2 km along the road from Forest Avenue. Replaces an earlier approximate point about 10 km south on Wathl Creek Road. Keep as review because this places the station, not the building or tank within it.",
+    "sources": [
+      "https://www.coastalgaslink.com/siteassets/pdfs/construction/notifications/cgl4703-cgp-ir-nb-0071_kitimat_powerline_mar_01_2021.pdf"
+    ]
+  },
+  {
+    "name": "Mount Robson Motor Village",
+    "city": "Valemount",
+    "latitude": 53.0351271,
+    "longitude": -119.2316646,
+    "formatted_address": "18344 Hwy 16, Mount Robson, BC",
+    "location_type": "ROOFTOP",
+    "quality": "ok",
+    "notes": "BC Address Geocoder match on the house number, beside the Mount Robson store and cafe; replaces the middle of Highway 16.",
+    "sources": [
+      "https://geocoder.api.gov.bc.ca/addresses.json?maxResults=1&addressString=18344+Highway+16%2C+Valemount%2C+BC",
+      "https://www.openstreetmap.org/way/127274563"
+    ]
+  },
+  {
+    "name": "Terracana Ranch Resort Water System",
+    "city": "Valemount",
+    "latitude": 53.0532533,
+    "longitude": -119.5977991,
+    "formatted_address": "12155 McBride Hwy 16 E, Dunster, BC",
+    "location_type": "ROOFTOP",
+    "quality": "ok",
+    "notes": "BC Address Geocoder match on the house number, 33 km from Valemount, as the resort's listing says; replaces the middle of Highway 16.",
+    "sources": [
+      "https://geocoder.api.gov.bc.ca/addresses.json?maxResults=1&addressString=12155+Highway+16+E%2C+Tete+Jaune+Cache%2C+BC",
+      "https://hellobc.com/listings/thompson-okanagan_tete-jaune-cache_4541039_terracana-ranch-resort"
     ]
   }
 ]

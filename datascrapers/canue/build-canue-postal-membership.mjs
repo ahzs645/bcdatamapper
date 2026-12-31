@@ -4,6 +4,7 @@ import path from 'node:path'
 import { createInterface } from 'node:readline'
 import { createGunzip } from 'node:zlib'
 import { bbox, booleanPointInPolygon, point } from '@turf/turf'
+import { splitCsvLine } from '../lib/csv.mjs'
 
 const DEFAULT_MANIFEST = 'public/data/canue/bc/manifest.json'
 const DEFAULT_OUTPUT = 'public/data/canue/bc/postal-boundary-membership.json'
@@ -96,30 +97,6 @@ function parseArgs(argv) {
     }
   }
   return parsed
-}
-
-function splitCsvLine(line) {
-  const values = []
-  let value = ''
-  let quoted = false
-
-  for (let index = 0; index < line.length; index += 1) {
-    const char = line[index]
-    if (char === '"' && line[index + 1] === '"') {
-      value += '"'
-      index += 1
-    } else if (char === '"') {
-      quoted = !quoted
-    } else if (char === ',' && !quoted) {
-      values.push(value)
-      value = ''
-    } else {
-      value += char
-    }
-  }
-
-  values.push(value)
-  return values
 }
 
 function normalizePostalCode(value) {

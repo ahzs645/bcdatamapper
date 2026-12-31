@@ -1,3 +1,5 @@
+import { readArcgisLayer, replaceSnapshot } from '../lib/arcgis-layer.mjs'
+import { ROAD_LAYER_URL } from '../citypg/sources.mjs'
 import { mkdir, mkdtemp, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
@@ -14,39 +16,6 @@ const SEGMENTS_OUTPUT = path.join(TRANSIT_DIR, 'output', 'prince_george_gtfs_rou
 const BUNDLES_OUTPUT = path.join(TRANSIT_DIR, 'output', 'prince_george_gtfs_route_bundles.geojson')
 const STOPS_SOURCE_OUTPUT = path.join(TRANSIT_DIR, 'source', 'bc_transit_pg_stops.geojson')
 const ROADS_OUTPUT = path.join(BCDATAMAPPER_DIR, 'datascrapers', 'citypg', 'output', 'roads.geojson')
-const ROAD_LAYER_URL =
-  'https://gishub.princegeorge.ca/server/rest/services/GroupMapServices/Transportation_Infrastructure/MapServer/37'
-const PAGE_SIZE = 2000
-
-function layerQueryUrl(layerUrl, offset) {
-  const params = new URLSearchParams({
-    where: '1=1',
-    outFields: '*',
-    outSR: '4326',
-    f: 'geojson',
-    resultRecordCount: String(PAGE_SIZE),
-    resultOffset: String(offset),
-  })
-  return `${layerUrl}/query?${params.toString()}`
-}
-
-async function fetchGeojsonLayer(layerUrl) {
-  const features = []
-  let offset = 0
-  let template = null
-
-  while (true) {
-    const response = await fetch(layerQueryUrl(layerUrl, offset))
-    if (!response.ok) throw new Error(`Failed to fetch road centerlines: ${response.status}`)
-    const geojson = await response.json()
-    if (!template) template = { ...geojson, features }
-    features.push(...geojson.features)
-    if (!geojson.exceededTransferLimit || geojson.features.length < PAGE_SIZE) break
-    offset += PAGE_SIZE
-  }
-
-  return template ?? { type: 'FeatureCollection', features }
-}
 
 async function main() {
   const response = await fetch(GTFS_URL)
@@ -55,7 +24,9 @@ async function main() {
   const zipPath = path.join(tempDir, 'gtfs.zip')
   const roadsPath = path.join(tempDir, 'roads.geojson')
   await writeFile(zipPath, Buffer.from(await response.arrayBuffer()))
-  const roadsGeojson = await fetchGeojsonLayer(ROAD_LAYER_URL)
+  const roadsGeojson = await readArcgisLayer(ROAD_LAYER_URL, {
+    name: 'Road centre lines', params: { outFields: '*', outSR: '4326', f: 'geojson' }, pageSize: 2000,
+  })
   await writeFile(roadsPath, JSON.stringify(roadsGeojson))
 
   const python = String.raw`
@@ -716,7 +687,7 @@ print(json.dumps({'summary': summary, 'stops': stops_geojson, 'routes': routes_g
   await writeFile(SEGMENTS_OUTPUT, `${JSON.stringify(payload.segments)}\n`)
   await writeFile(BUNDLES_OUTPUT, `${JSON.stringify(payload.bundles)}\n`)
   await mkdir(path.dirname(ROADS_OUTPUT), { recursive: true })
-  await writeFile(ROADS_OUTPUT, `${JSON.stringify(roadsGeojson)}\n`)
+  await replaceSnapshot(ROADS_OUTPUT, roadsGeojson, { name: 'Road centre lines' })
   console.log(`GTFS summary: wrote ${SUMMARY_OUTPUT}`)
   console.log(`GTFS stops: wrote ${payload.stops.features.length} features to ${STOPS_SOURCE_OUTPUT}`)
   console.log(`GTFS routes: wrote ${ROUTES_OUTPUT}`)

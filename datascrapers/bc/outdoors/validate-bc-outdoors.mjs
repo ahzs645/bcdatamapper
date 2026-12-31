@@ -1,18 +1,14 @@
 #!/usr/bin/env node
 
-import { createHash } from 'node:crypto'
 import { readFile } from 'node:fs/promises'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { gunzipSync } from 'node:zlib'
 import { area, bbox, intersect } from '@turf/turf'
+import { sha256 } from '../../lib/checksum.mjs'
 
 const SCRIPT_DIR = dirname(fileURLToPath(import.meta.url))
 const OUTPUT_DIR = join(SCRIPT_DIR, 'output')
-
-function sha256(contents) {
-  return createHash('sha256').update(contents).digest('hex')
-}
 
 function boxesOverlap(left, right) {
   return left[0] < right[2] && left[2] > right[0] && left[1] < right[3] && left[3] > right[1]

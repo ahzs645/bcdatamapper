@@ -1,0 +1,278 @@
+{
+    "331": {
+        "highway": 16,
+        "station": "45-009EW",
+        "reportId": 16728,
+        "name": "Saranovich Rd to Upper Mud River Rd",
+        "anchor": [
+            -123.3659,
+            53.8683
+        ],
+        "readings": [
+            [
+                2017,
+                3521,
+                4947
+            ],
+            [
+                2020,
+                3562,
+                5169
+            ],
+            [
+                2023,
+                4241,
+                5686
+            ]
+        ]
+    },
+    "332": {
+        "highway": 16,
+        "station": "45-010EW",
+        "reportId": 17963,
+        "name": "Upper Mud River Rd to Blackwater Rd",
+        "anchor": [
+            -122.8984,
+            53.8165
+        ],
+        "readings": [
+            [
+                2017,
+                8599,
+                12152
+            ],
+            [
+                2020,
+                7013,
+                10177
+            ]
+        ]
+    },
+    "333": {
+        "highway": 16,
+        "station": "42-015EW",
+        "reportId": 16729,
+        "name": "Blackwater Rd to Hwy 97",
+        "anchor": [
+            -122.781,
+            53.8682
+        ],
+        "readings": [
+            [
+                2017,
+                23489,
+                25556
+            ]
+        ]
+    },
+    "334": {
+        "highway": 16,
+        "station": "42-008EW",
+        "reportId": 16730,
+        "name": "Hwy 97 to 1st Ave",
+        "anchor": [
+            -122.7561,
+            53.9054
+        ],
+        "readings": [
+            [
+                2017,
+                12586,
+                13694
+            ]
+        ]
+    },
+    "335": {
+        "highway": 16,
+        "station": "42-036EW",
+        "reportId": 16731,
+        "name": "1st Ave to Boeing Rd",
+        "anchor": [
+            -122.7159,
+            53.9052
+        ],
+        "readings": [
+            [
+                2017,
+                9128,
+                9931
+            ]
+        ]
+    },
+    "336": {
+        "highway": 16,
+        "station": "42-024EW",
+        "reportId": 16732,
+        "name": "Boeing Rd to Giscome Rd",
+        "anchor": [
+            -122.648,
+            53.9204
+        ],
+        "readings": [
+            [
+                2017,
+                5050,
+                5495
+            ]
+        ]
+    },
+    "337": {
+        "highway": 16,
+        "station": "42-022EW",
+        "reportId": 16733,
+        "name": "Giscome Rd to Old Dome Creek",
+        "anchor": [
+            -122.3342,
+            53.9078
+        ],
+        "readings": [
+            [
+                2017,
+                1342,
+                2391
+            ],
+            [
+                2020,
+                2200,
+                3707
+            ]
+        ]
+    },
+    "541": {
+        "highway": 97,
+        "station": "42-021NS",
+        "reportId": 16867,
+        "name": "Plett Rd to Sintich Rd",
+        "anchor": [
+            -122.6568,
+            53.8199
+        ],
+        "readings": [
+            [
+                2017,
+                7281,
+                7922
+            ]
+        ]
+    },
+    "542": {
+        "highway": 97,
+        "station": "42-018NS",
+        "reportId": 16868,
+        "name": "Sintich Rd to City Centre exit",
+        "anchor": [
+            -122.7352,
+            53.873
+        ],
+        "readings": [
+            [
+                2006,
+                18308,
+                19547
+            ]
+        ]
+    },
+    "543": {
+        "highway": 97,
+        "station": "42-033NS",
+        "reportId": 16869,
+        "name": "City Centre exit to Hwy 16",
+        "anchor": [
+            -122.7579,
+            53.8946
+        ],
+        "readings": [
+            [
+                2017,
+                17074,
+                18577
+            ]
+        ]
+    },
+    "544": {
+        "highway": 97,
+        "station": "P-42-1NS",
+        "reportId": 14131,
+        "name": "Hwy 16 to station 42-016",
+        "anchor": [
+            -122.7816,
+            53.9154
+        ],
+        "readings": [
+            [
+                2018,
+                24861,
+                25167
+            ],
+            [
+                2019,
+                24099,
+                24466
+            ],
+            [
+                2020,
+                21582,
+                23508
+            ],
+            [
+                2021,
+                22905,
+                24945
+            ],
+            [
+                2022,
+                22944,
+                23483
+            ],
+            [
+                2023,
+                23702,
+                24608
+            ],
+            [
+                2024,
+                23283,
+                23805
+            ],
+            [
+                2025,
+                23390,
+                23619
+            ]
+        ]
+    },
+    "545": {
+        "highway": 97,
+        "station": "42-005NS",
+        "reportId": 16870,
+        "name": "Station 42-016 to New North Kelly Rd",
+        "anchor": [
+            -122.7625,
+            53.9469
+        ],
+        "readings": [
+            [
+                2013,
+                10258,
+                14156
+            ]
+        ]
+    },
+    "546": {
+        "highway": 97,
+        "station": "42-035NS",
+        "reportId": 16871,
+        "name": "New North Kelly Rd to Hall Rd",
+        "anchor": [
+            -122.736,
+            54.0569
+        ],
+        "readings": [
+            [
+                2014,
+                1971,
+                2699
+            ]
+        ]
+    }
+}

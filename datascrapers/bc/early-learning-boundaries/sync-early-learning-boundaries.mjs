@@ -1,4 +1,3 @@
-import { createHash } from 'node:crypto'
 import { execFileSync } from 'node:child_process'
 import { mkdirSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
@@ -16,6 +15,8 @@ import {
   simplifyPolygonTopology,
   TOPOLOGY_PROFILES,
 } from '../../lib/mapshaper-topology.mjs'
+import { sha256 } from '../../lib/checksum.mjs'
+import { countPositions } from '../../lib/geometry.mjs'
 
 const SCRIPT_DIR = dirname(fileURLToPath(import.meta.url))
 const VENDOR_ROOT = join(SCRIPT_DIR, '..', '..', '..')
@@ -43,10 +44,6 @@ const TOLERANCE_METRES = Object.freeze({
   mcfdSdas: 100,
   mcfdLsas: 50,
 })
-
-function sha256(payload) {
-  return createHash('sha256').update(payload).digest('hex')
-}
 
 function stableStringify(value) {
   return `${JSON.stringify(value, null, 2)}\n`
@@ -310,16 +307,6 @@ function simplifyLayer(collection, toleranceMetres, tempPrefix) {
     coordinatePrecision: COORDINATE_PRECISION,
     tempPrefix,
   })
-}
-
-function countPositions(geometry) {
-  if (geometry.type === 'Polygon') {
-    return geometry.coordinates.reduce((sum, ring) => sum + ring.length, 0)
-  }
-  return geometry.coordinates.reduce(
-    (sum, polygon) => sum + polygon.reduce((inner, ring) => inner + ring.length, 0),
-    0,
-  )
 }
 
 function canonicalSegment(a, b) {

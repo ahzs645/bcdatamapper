@@ -31,9 +31,10 @@ datascrapers/eccc/output/modelled-pm25-vector-tiles/
 # Generated BC DB boundary chunks are large and should be published to object storage.
 datascrapers/census/output/bc-db-chunks/
 
-# Generated simplified canada-csd overview is derived from the committed
-# full-detail snapshot at build time (census:canada-csd-simplified).
-datascrapers/census/output/canada-csd-simplified.geojson
+# The Canada administrative geography snapshots (about 200 MB) are kept outside
+# the repository. Nothing loads them from a website: the app reads the PMTiles
+# built from them on R2. See datascrapers/canada/admin-geographies/README.md.
+datascrapers/canada/admin-geographies/output/
 
 # Generated TELUS network vector tiles are local scraper output.
 datascrapers/network/telus/output/tiles/
@@ -67,11 +68,14 @@ datascrapers/bc/early-learning-boundaries/cache/
 # assessment/build artifacts. Keep the maintained inventory and converters only.
 datascrapers/climate/climatedata-ca/cache/
 
-# Full-resolution VLI download cache; reproducible compressed deployment is in output.
-datascrapers/bc/forest-map-sources/source/visual-inventory/
-
 # Province-wide ParcelMap BC File Geodatabases; retain manifests, not large archives.
 datascrapers/bc/parcelmap/source/
 
 # Versioned EDI source and normalized review data remain local pending publication.
 datascrapers/bc/early-learning/cache/
+
+# pages/build-site.mjs output
+/_site/
+
+# Fish observations: built locally only; the bcfishobs output has no established licence.
+datascrapers/bc/fish-observations/output/

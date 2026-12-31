@@ -7,6 +7,7 @@ import {
   simplifyPolygonTopology,
   TOPOLOGY_PROFILES,
 } from '../../lib/mapshaper-topology.mjs'
+import { countPositions } from '../../lib/geometry.mjs'
 
 const TYPE_NAME = 'WHSE_LEGAL_ADMIN_BOUNDARIES.ABMS_MUNICIPALITIES_SP'
 const WFS_BASE = 'https://openmaps.gov.bc.ca/geo/pub'
@@ -42,23 +43,6 @@ function getWfsUrl() {
   })
 
   return `${WFS_BASE}/${TYPE_NAME}/ows?${params.toString()}`
-}
-
-function countPositions(geometry) {
-  if (!geometry) return 0
-  let count = 0
-
-  function walk(coordinates) {
-    if (!Array.isArray(coordinates)) return
-    if (typeof coordinates[0] === 'number') {
-      count += 1
-      return
-    }
-    for (const entry of coordinates) walk(entry)
-  }
-
-  walk(geometry.coordinates)
-  return count
 }
 
 function roundNumber(value) {
