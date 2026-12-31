@@ -1,0 +1,41 @@
+{
+  "attribution": "Airspace data © OpenAIP contributors, Garrecht Avionik GmbH.",
+  "categories": {
+    "class": 807,
+    "danger": 3,
+    "fir": 2,
+    "restricted": 28
+  },
+  "changes": "Selected Canadian polygons intersecting the B.C. region. Retained original geometry, normalized labels and dates and removed unused attributes.",
+  "featureCount": 840,
+  "geojsonBytes": 1588745,
+  "geometry": "Unmodified source polygons, including any extent outside the selection box. No simplification or clipping. Overlaps are intentional.",
+  "gzipBytes": 269036,
+  "gzipSha256": "7c0d92e87e045b04e49276c64707b63972243a6ad0756c864a48fffd0cf16cb4",
+  "license": "CC BY-NC 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+  "notamMentions": 30,
+  "outputCrs": "WGS 84 longitude, latitude (OGC:CRS84)",
+  "recordUpdateDates": {
+    "2023-03-10": 838,
+    "2026-08-20": 2
+  },
+  "selectionBbox": [
+    -140,
+    48,
+    -113,
+    61
+  ],
+  "source": "https://www.openaip.net/data/exports?country=CA",
+  "sourceBytes": 7766909,
+  "sourceCount": 2272,
+  "sourceCrs": "WGS 84 longitude, latitude (OGC:CRS84)",
+  "sourceFile": "ca_asp.geojson",
+  "sourceSha256": "2cce8f68ba4ec3ffd3beb5a7f9b01440f2a50f33d4eef45406d5d7809cc9a6be",
+  "warnings": [
+    "Historical community reference only. Not for navigation or flight authorization.",
+    "Coverage can be incomplete or outdated. The region includes areas outside B.C.",
+    "Areas overlap in plan and at different altitudes. A footprint alone does not establish a restriction.",
+    "Activation, schedules and current NOTAMs are not evaluated. Check NAV CANADA before flying."
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "attribution": "Contains information licensed under the Open Government Licence – British Columbia.",
+  "licenseUrl": "https://www2.gov.bc.ca/gov/content/data/policy-standards/data-policies/open-data/open-government-licence-bc",
+  "sourceCrs": "EPSG:4326",
+  "outputCrs": "WGS84 longitude, latitude",
+  "geometry": "Source points and complete polygons retained. No clipping or simplification.",
+  "layers": {
+    "airports.geojson": {
+      "source": "https://openmaps.gov.bc.ca/geo/pub/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=pub:WHSE_IMAGERY_AND_BASE_MAPS.GSR_AIRPORTS_SVW&outputFormat=application%2Fjson&srsName=EPSG:4326",
+      "count": 451,
+      "rawBytes": 98083,
+      "bytes": 98083,
+      "sourceDate": "2026-12-31"
+    },
+    "parks.geojson.gz": {
+      "source": "https://openmaps.gov.bc.ca/geo/pub/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=pub:WHSE_TANTALIS.TA_PARK_ECORES_PA_SVW&outputFormat=application%2Fjson&srsName=EPSG:4326",
+      "count": 930,
+      "rawBytes": 34054724,
+      "bytes": 10273470,
+      "sourceDate": "2026-12-31"
+    }
+  }
+}
