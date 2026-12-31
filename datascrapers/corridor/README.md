@@ -7,16 +7,17 @@ views of PGMaps' `/dev/corridor`, published at `/data/corridor/`
 PGMaps holds the code that builds them (`scripts/corridor` and
 `src/pages/dev-corridor/tabletop/*.py`, which write here through its
 `vendor/bcdatamapper` submodule), the readers and their tests. A reader refuses a
-file from another edition, and some files only match each other: `city/downtown.json`
-with everything else under `city`, each `tabletop/grids/<site>.json` with that
+file from another edition, and some files only match each other: `city-8km/downtown.json`
+with everything else under `city-8km`, each `tabletop/grids/<site>.json` with that
 site's other files, `resources/fire/reports-2026.json` with the `season.json` in
 PGMaps. Publish a changed set under new names, and keep the old one until PGMaps'
 `main` has stopped asking for it.
 
 | Folder | Contents | Source |
 | --- | --- | --- |
-| `city` | Downtown Prince George: buildings, utilities, places, terrain, new-build completions, the December 2024 outlines | City of Prince George open data; Statistics Canada ODB v3; LidarBC |
-| `city/departures` | Scheduled buses, 27 December 2026 to 24 April 2027 | BC Transit GTFS |
+| `city-8km` | Prince George, 8 × 8 km: buildings, sewer depths, utilities, places, terrain, new-build completions, the December 2024 outlines | City of Prince George open data; Statistics Canada ODB v3; LidarBC |
+| `city-8km/departures` | Scheduled buses, 29 December 2026 to 24 April 2027 | BC Transit GTFS |
+| `city` | The 4 × 4 km edition before it. Delete it once PGMaps' `main` asks for `city-8km` | As `city-8km` |
 | `resources` | Mines, bedrock overview, harvest openings, power plants, turbines, dams, lines, solar yield, rivers, calls for power | NRCan, BC Geological Survey, DataBC, BC Hydro |
 | `resources/fire` | Incidents and perimeters, 1917 to 2025, and the 2026 season to 29 December | BC Wildfire Service |
 | `resources/loss` | Canopy loss by 1.2 to 1.6 km cell and year | Hansen/UMD/Google/USGS/NASA Global Forest Change v1.13 (CC BY 4.0) |
