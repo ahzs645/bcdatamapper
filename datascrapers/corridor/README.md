@@ -17,7 +17,6 @@ PGMaps. Publish a changed set under new names, and keep the old one until PGMaps
 | --- | --- | --- |
 | `city-8km` | Prince George, 8 × 8 km: buildings, sewer depths, utilities, places, terrain, new-build completions, the December 2024 outlines | City of Prince George open data; Statistics Canada ODB v3; LidarBC |
 | `city-8km/departures` | Scheduled buses, 29 December 2026 to 24 April 2027 | BC Transit GTFS |
-| `city` | The 4 × 4 km edition before it. Delete it once PGMaps' `main` asks for `city-8km` | As `city-8km` |
 | `resources` | Mines, bedrock overview, harvest openings, power plants, turbines, dams, lines, solar yield, rivers, calls for power | NRCan, BC Geological Survey, DataBC, BC Hydro |
 | `resources/fire` | Incidents and perimeters, 1917 to 2025, and the 2026 season to 29 December | BC Wildfire Service |
 | `resources/loss` | Canopy loss by 1.2 to 1.6 km cell and year | Hansen/UMD/Google/USGS/NASA Global Forest Change v1.13 (CC BY 4.0) |
