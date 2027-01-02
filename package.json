@@ -4,6 +4,8 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "unbc:sync": "python3 datascrapers/bc/unbc-schedule/schedule.py --refresh",
+    "unbc:check": "python3 datascrapers/bc/unbc-schedule/schedule.py --check && python3 -m unittest discover -s datascrapers/bc/unbc-schedule",
     "ecolens:sync": "node datascrapers/bc/ecolens/sync-ecolens.mjs",
     "remediation:sync": "python3 datascrapers/bc/environmental-remediation/download.py",
     "boundaries:fsa": "node --max-old-space-size=6144 datascrapers/bc/boundaries/sync-statcan-fsa.mjs",

@@ -1,5 +1,8 @@
 # bcdatamapper
 
+[UNBC class schedules and course descriptions](datascrapers/bc/unbc-schedule/README.md) cover current and archived semesters. Run `npm run unbc:check` to verify the snapshots.
+
+
 Data scraper and scraper-related source-documentation repo split out from PGMaps.
 
 The scripts are kept here, but their default runtime target is the sibling PGMaps

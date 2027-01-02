@@ -1,5 +1,5 @@
 {
-  "folders": ["cciss", "census", "citypg", "corridor", "drought", "fish-access", "fish-passage-crossings", "forest", "network-availability", "weather-replays"],
+  "folders": ["cciss", "census", "citypg", "corridor", "drought", "fish-access", "fish-passage-crossings", "forest", "network-availability", "unbc-schedule", "weather-replays"],
   "mappings": [
     ["datascrapers/bc/cciss/output", "cciss"],
     ["datascrapers/census/output", "census"],
@@ -14,6 +14,7 @@
     ],
     ["datascrapers/bc/forest-map-sources/output/species-at-risk", "forest/species-at-risk"],
     ["datascrapers/network-availability/output", "network-availability"],
+    ["datascrapers/bc/unbc-schedule/output", "unbc-schedule"],
     ["datascrapers/weather-replays/output", "weather-replays"]
   ]
 }
