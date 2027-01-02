@@ -1,0 +1,197 @@
+{
+  "signs": [
+    {
+      "id": "putnam-creek/name",
+      "road": "Putnam Creek FSR",
+      "panel": "Putnam Creek",
+      "location": "Okanagan Shuswap · 0962.12",
+      "date": "1977-09",
+      "basis": "Manual edition",
+      "form": ""
+    },
+    {
+      "id": "putnam-creek/warning",
+      "road": "Putnam Creek FSR",
+      "panel": "Company radio warning",
+      "location": "Okanagan Shuswap · 0962.12",
+      "date": "",
+      "basis": "Before the RR overlay",
+      "form": ""
+    },
+    {
+      "id": "putnam-creek/vernon",
+      "road": "Putnam Creek FSR",
+      "panel": "Vernon Forest District",
+      "location": "Okanagan Shuswap · 0962.12",
+      "date": "2003-04-01",
+      "basis": "Successor district on map",
+      "form": ""
+    },
+    {
+      "id": "putnam-creek/channel",
+      "road": "Putnam Creek FSR",
+      "panel": "RR-28",
+      "location": "Okanagan Shuswap · 0962.12",
+      "date": "2015-05-04",
+      "basis": "District conversion",
+      "form": "Fi-008-13"
+    },
+    {
+      "id": "putnam-creek/stake",
+      "road": "Putnam Creek FSR",
+      "panel": "Numbered stake",
+      "location": "Okanagan Shuswap · 0962.12",
+      "date": "",
+      "basis": "Unidentified marker",
+      "form": ""
+    },
+    {
+      "id": "soo-river/name",
+      "road": "Soo River FSR",
+      "panel": "Forests and Range",
+      "location": "Sea to Sky · 7910.01",
+      "date": "2005-06-16",
+      "basis": "Ministry name begins",
+      "form": ""
+    },
+    {
+      "id": "soo-river/warning",
+      "road": "Soo River FSR",
+      "panel": "Horizontal warning",
+      "location": "Sea to Sky · 7910.01",
+      "date": "1977-09",
+      "basis": "Manual comparison",
+      "form": ""
+    },
+    {
+      "id": "soo-river/channel",
+      "road": "Soo River FSR",
+      "panel": "RR-12",
+      "location": "Sea to Sky · 7910.01",
+      "date": "2014-08-23",
+      "basis": "Sea to Sky conversion",
+      "form": "Fi-008-13"
+    },
+    {
+      "id": "mabel-lake/entry",
+      "road": "Mabel Lake FSR",
+      "panel": "Mabel Lake · RR-24",
+      "location": "Okanagan Shuswap · 1111.01",
+      "date": "2010-07",
+      "basis": "Provincial sign standard",
+      "form": "Fi-008-3B"
+    },
+    {
+      "id": "harrison-east/change",
+      "road": "Harrison East FSR",
+      "panel": "Channel change",
+      "location": "Chilliwack · 5748.01 · 70 km",
+      "date": "2018-01-15",
+      "basis": "Effective date on notice",
+      "form": ""
+    },
+    {
+      "id": "harrison-east/name",
+      "road": "Harrison East FSR",
+      "panel": "Gold road name",
+      "location": "Chilliwack · 5748.01 · 70 km",
+      "date": "2010",
+      "basis": "Comparable order artwork",
+      "form": "Fi-008-1 / 2"
+    },
+    {
+      "id": "harrison-east/channel",
+      "road": "Harrison East FSR",
+      "panel": "Road Channel RR-18",
+      "location": "Chilliwack · 5748.01 · 70 km",
+      "date": "2018-01-15",
+      "basis": "Channel effective date",
+      "form": "Fi-008-13 family"
+    },
+    {
+      "id": "harrison-east/call",
+      "road": "Harrison East FSR",
+      "panel": "70 km · DOWN",
+      "location": "Chilliwack · 5748.01 · 70 km",
+      "date": "2010-07",
+      "basis": "Provincial sign standard",
+      "form": "Fi-008-4"
+    },
+    {
+      "id": "gorge/entry",
+      "road": "Gorge FSR",
+      "panel": "Gorge · RR-9",
+      "location": "Okanagan Shuswap · 0839.01",
+      "date": "2015-05-04",
+      "basis": "District conversion",
+      "form": "Fi-008-3B"
+    },
+    {
+      "id": "gorge/notice",
+      "road": "Gorge FSR",
+      "panel": "Mandatory radios",
+      "location": "Okanagan Shuswap · 0839.01",
+      "date": "2023-10-31",
+      "basis": "Reported seasonal start",
+      "form": ""
+    },
+    {
+      "id": "harrison-zero/name",
+      "road": "Harrison East · 0 km",
+      "panel": "Brown road name",
+      "location": "Chilliwack · earlier entrance",
+      "date": "2011-07-19",
+      "basis": "Photograph",
+      "form": ""
+    },
+    {
+      "id": "harrison-zero/zero",
+      "road": "Harrison East · 0 km",
+      "panel": "Kilometre zero",
+      "location": "Chilliwack · earlier entrance",
+      "date": "2011-07-19",
+      "basis": "Photograph",
+      "form": ""
+    },
+    {
+      "id": "harrison-zero/warning",
+      "road": "Harrison East · 0 km",
+      "panel": "Company frequency",
+      "location": "Chilliwack · earlier entrance",
+      "date": "2011-07-19",
+      "basis": "Photograph",
+      "form": ""
+    }
+  ],
+  "checks": {
+    "FerriteFW": {
+      "matched": 49,
+      "missing": []
+    },
+    "SPUD": {
+      "matched": 49,
+      "missing": []
+    },
+    "TobGrab": {
+      "matched": 40,
+      "missing": [
+        "LD-10",
+        "LD-11",
+        "LD-12",
+        "LD-13",
+        "LD-14",
+        "LD-6",
+        "LD-7",
+        "LD-8",
+        "LD-9"
+      ]
+    }
+  },
+  "sources": [
+    "https://github.com/quimby5/KootenayLake_FSR_kms/blob/b422420e78f33fc4c1a87cdd79386c5400384742/KL_FSR_kms.gpx",
+    "https://github.com/FerriteFW/data/blob/08254880720b2c8918ce0f1174882feb6343d68d/fixed/src/CA.json",
+    "https://github.com/spudsurvival/spud/blob/a5a20d1e4ef5fab4e9156b75ff185db17148d13c/spud-knowledge/AB_BC_Road_Channels_CHIRP.csv",
+    "https://github.com/TobGrab/repeater-map/blob/1bd87f53c362434f71f455fbc94f3381a5424bbf/app/src/main/java/ca/grabmann/repeatermap/rr/RrChannels.kt",
+    "https://github.com/ahzs645/PofBC/blob/31eabff79901f72a5888332ef7f20f64f48baf77/research/road-signs/forest-roads/BC-Forest-Sign-Register.csv"
+  ]
+}

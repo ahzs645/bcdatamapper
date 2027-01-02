@@ -1,0 +1,434 @@
+[
+  {
+    "metrics": {
+      "beforeBytes": 2,
+      "toleranceMetres": 0,
+      "maxAreaChangePct": 0,
+      "bytes": 2,
+      "gzipBytes": 22
+    },
+    "sheet": 1,
+    "referenced": false,
+    "zones": 0,
+    "roads": 0,
+    "heldZones": 0,
+    "heldRoads": 0,
+    "note": "No embedded transformation. PDF review required."
+  },
+  {
+    "metrics": {
+      "beforeBytes": 341199,
+      "toleranceMetres": 45,
+      "maxAreaChangePct": 0.0,
+      "bytes": 341197,
+      "gzipBytes": 108374
+    },
+    "sheet": 2,
+    "referenced": true,
+    "zones": 13,
+    "roads": 0,
+    "heldZones": 6,
+    "heldRoads": 0,
+    "note": "Review PDF for gaps."
+  },
+  {
+    "metrics": {
+      "beforeBytes": 479185,
+      "toleranceMetres": 45,
+      "maxAreaChangePct": 0.00137,
+      "bytes": 304901,
+      "gzipBytes": 88808
+    },
+    "sheet": 3,
+    "referenced": true,
+    "zones": 33,
+    "roads": 0,
+    "heldZones": 2,
+    "heldRoads": 0,
+    "note": "Review PDF for gaps."
+  },
+  {
+    "metrics": {
+      "beforeBytes": 1082960,
+      "toleranceMetres": 45,
+      "maxAreaChangePct": 0.01132,
+      "bytes": 318425,
+      "gzipBytes": 91989
+    },
+    "sheet": 4,
+    "referenced": true,
+    "zones": 22,
+    "roads": 0,
+    "heldZones": 0,
+    "heldRoads": 0,
+    "note": "Review PDF for gaps."
+  },
+  {
+    "metrics": {
+      "beforeBytes": 2179374,
+      "toleranceMetres": 45,
+      "maxAreaChangePct": 0.01194,
+      "bytes": 411548,
+      "gzipBytes": 115961
+    },
+    "sheet": 5,
+    "referenced": true,
+    "zones": 36,
+    "roads": 47,
+    "heldZones": 15,
+    "heldRoads": 60,
+    "note": "Review PDF for gaps."
+  },
+  {
+    "metrics": {
+      "beforeBytes": 1083630,
+      "toleranceMetres": 45,
+      "maxAreaChangePct": 0.01588,
+      "bytes": 152260,
+      "gzipBytes": 46172
+    },
+    "sheet": 6,
+    "referenced": true,
+    "zones": 16,
+    "roads": 0,
+    "heldZones": 11,
+    "heldRoads": 0,
+    "note": "Review PDF for gaps."
+  },
+  {
+    "metrics": {
+      "beforeBytes": 622809,
+      "toleranceMetres": 45,
+      "maxAreaChangePct": 0.00508,
+      "bytes": 118554,
+      "gzipBytes": 34606
+    },
+    "sheet": 7,
+    "referenced": true,
+    "zones": 23,
+    "roads": 0,
+    "heldZones": 5,
+    "heldRoads": 0,
+    "note": "Review PDF for gaps."
+  },
+  {
+    "metrics": {
+      "beforeBytes": 226692,
+      "toleranceMetres": 45,
+      "maxAreaChangePct": 0.00084,
+      "bytes": 158125,
+      "gzipBytes": 41519
+    },
+    "sheet": 8,
+    "referenced": true,
+    "zones": 13,
+    "roads": 0,
+    "heldZones": 6,
+    "heldRoads": 0,
+    "note": "Review PDF for gaps."
+  },
+  {
+    "metrics": {
+      "beforeBytes": 655608,
+      "toleranceMetres": 45,
+      "maxAreaChangePct": 0.0,
+      "bytes": 655604,
+      "gzipBytes": 204522
+    },
+    "sheet": 9,
+    "referenced": true,
+    "zones": 13,
+    "roads": 0,
+    "heldZones": 47,
+    "heldRoads": 0,
+    "note": "Review PDF for gaps."
+  },
+  {
+    "metrics": {
+      "beforeBytes": 479760,
+      "toleranceMetres": 45,
+      "maxAreaChangePct": 0.0,
+      "bytes": 479762,
+      "gzipBytes": 145592
+    },
+    "sheet": 10,
+    "referenced": true,
+    "zones": 15,
+    "roads": 0,
+    "heldZones": 11,
+    "heldRoads": 0,
+    "note": "Review PDF for gaps."
+  },
+  {
+    "metrics": {
+      "beforeBytes": 570546,
+      "toleranceMetres": 45,
+      "maxAreaChangePct": 0.0,
+      "bytes": 570546,
+      "gzipBytes": 182677
+    },
+    "sheet": 11,
+    "referenced": true,
+    "zones": 16,
+    "roads": 0,
+    "heldZones": 10,
+    "heldRoads": 0,
+    "note": "Review PDF for gaps."
+  },
+  {
+    "metrics": {
+      "beforeBytes": 1676295,
+      "toleranceMetres": 45,
+      "maxAreaChangePct": 0.0,
+      "bytes": 1676304,
+      "gzipBytes": 460226
+    },
+    "sheet": 12,
+    "referenced": true,
+    "zones": 31,
+    "roads": 241,
+    "heldZones": 62,
+    "heldRoads": 11,
+    "note": "Review PDF for gaps."
+  },
+  {
+    "metrics": {
+      "beforeBytes": 579122,
+      "toleranceMetres": 45,
+      "maxAreaChangePct": 0.0,
+      "bytes": 579114,
+      "gzipBytes": 163328
+    },
+    "sheet": 13,
+    "referenced": true,
+    "zones": 32,
+    "roads": 42,
+    "heldZones": 18,
+    "heldRoads": 1,
+    "note": "Review PDF for gaps."
+  },
+  {
+    "metrics": {
+      "beforeBytes": 1357417,
+      "toleranceMetres": 45,
+      "maxAreaChangePct": 0.0,
+      "bytes": 1357417,
+      "gzipBytes": 374614
+    },
+    "sheet": 14,
+    "referenced": true,
+    "zones": 26,
+    "roads": 69,
+    "heldZones": 0,
+    "heldRoads": 0,
+    "note": "Review PDF for gaps."
+  },
+  {
+    "metrics": {
+      "beforeBytes": 1201086,
+      "toleranceMetres": 45,
+      "maxAreaChangePct": 0.0,
+      "bytes": 1201084,
+      "gzipBytes": 335240
+    },
+    "sheet": 15,
+    "referenced": true,
+    "zones": 23,
+    "roads": 49,
+    "heldZones": 0,
+    "heldRoads": 0,
+    "note": "Review PDF for gaps."
+  },
+  {
+    "metrics": {
+      "beforeBytes": 2,
+      "toleranceMetres": 0,
+      "maxAreaChangePct": 0,
+      "bytes": 2,
+      "gzipBytes": 22
+    },
+    "sheet": 16,
+    "referenced": true,
+    "zones": 0,
+    "roads": 0,
+    "heldZones": 0,
+    "heldRoads": 0,
+    "note": "Road text over coloured areas. No verified area key."
+  },
+  {
+    "metrics": {
+      "beforeBytes": 216846,
+      "toleranceMetres": 0,
+      "maxAreaChangePct": 0,
+      "bytes": 216846,
+      "gzipBytes": 55498
+    },
+    "sheet": 17,
+    "referenced": true,
+    "zones": 0,
+    "roads": 20,
+    "heldZones": 0,
+    "heldRoads": 90,
+    "note": "Review PDF for gaps."
+  },
+  {
+    "metrics": {
+      "beforeBytes": 514058,
+      "toleranceMetres": 45,
+      "maxAreaChangePct": 0.0,
+      "bytes": 514060,
+      "gzipBytes": 153623
+    },
+    "sheet": 18,
+    "referenced": true,
+    "zones": 15,
+    "roads": 0,
+    "heldZones": 5,
+    "heldRoads": 0,
+    "note": "Review PDF for gaps."
+  },
+  {
+    "metrics": {
+      "beforeBytes": 2,
+      "toleranceMetres": 0,
+      "maxAreaChangePct": 0,
+      "bytes": 2,
+      "gzipBytes": 22
+    },
+    "sheet": 19,
+    "referenced": true,
+    "zones": 0,
+    "roads": 0,
+    "heldZones": 0,
+    "heldRoads": 0,
+    "note": "One area label does not establish an extent."
+  },
+  {
+    "metrics": {
+      "beforeBytes": 1080361,
+      "toleranceMetres": 45,
+      "maxAreaChangePct": 0.0,
+      "bytes": 1080361,
+      "gzipBytes": 325148
+    },
+    "sheet": 20,
+    "referenced": true,
+    "zones": 36,
+    "roads": 22,
+    "heldZones": 27,
+    "heldRoads": 84,
+    "note": "Review PDF for gaps."
+  },
+  {
+    "metrics": {
+      "beforeBytes": 1161733,
+      "toleranceMetres": 45,
+      "maxAreaChangePct": 0.0,
+      "bytes": 1161733,
+      "gzipBytes": 355968
+    },
+    "sheet": 21,
+    "referenced": true,
+    "zones": 53,
+    "roads": 16,
+    "heldZones": 17,
+    "heldRoads": 59,
+    "note": "Review PDF for gaps."
+  },
+  {
+    "metrics": {
+      "beforeBytes": 1044780,
+      "toleranceMetres": 45,
+      "maxAreaChangePct": 0.0,
+      "bytes": 1044778,
+      "gzipBytes": 322984
+    },
+    "sheet": 22,
+    "referenced": true,
+    "zones": 60,
+    "roads": 19,
+    "heldZones": 10,
+    "heldRoads": 11,
+    "note": "Review PDF for gaps."
+  },
+  {
+    "metrics": {
+      "beforeBytes": 1406654,
+      "toleranceMetres": 45,
+      "maxAreaChangePct": 0.20047,
+      "bytes": 416707,
+      "gzipBytes": 112943
+    },
+    "sheet": 23,
+    "referenced": true,
+    "zones": 58,
+    "roads": 0,
+    "heldZones": 10,
+    "heldRoads": 0,
+    "note": "Review PDF for gaps."
+  },
+  {
+    "metrics": {
+      "beforeBytes": 472013,
+      "toleranceMetres": 45,
+      "maxAreaChangePct": 0.01263,
+      "bytes": 296730,
+      "gzipBytes": 76418
+    },
+    "sheet": 24,
+    "referenced": true,
+    "zones": 146,
+    "roads": 0,
+    "heldZones": 4,
+    "heldRoads": 0,
+    "note": "Review PDF for gaps."
+  },
+  {
+    "metrics": {
+      "beforeBytes": 2,
+      "toleranceMetres": 0,
+      "maxAreaChangePct": 0,
+      "bytes": 2,
+      "gzipBytes": 22
+    },
+    "sheet": 25,
+    "referenced": false,
+    "zones": 0,
+    "roads": 0,
+    "heldZones": 0,
+    "heldRoads": 0,
+    "note": "No embedded transformation. PDF review required."
+  },
+  {
+    "metrics": {
+      "beforeBytes": 2414113,
+      "toleranceMetres": 45,
+      "maxAreaChangePct": 0.03122,
+      "bytes": 528416,
+      "gzipBytes": 150801
+    },
+    "sheet": 26,
+    "referenced": true,
+    "zones": 44,
+    "roads": 3,
+    "heldZones": 5,
+    "heldRoads": 21,
+    "note": "Review PDF for gaps."
+  },
+  {
+    "metrics": {
+      "beforeBytes": 868168,
+      "toleranceMetres": 45,
+      "maxAreaChangePct": 0.01173,
+      "bytes": 109604,
+      "gzipBytes": 32263
+    },
+    "sheet": 27,
+    "referenced": true,
+    "zones": 21,
+    "roads": 0,
+    "heldZones": 4,
+    "heldRoads": 0,
+    "note": "Proposal only."
+  }
+]

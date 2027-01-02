@@ -1,0 +1,191 @@
+[
+  {
+    "id": 1,
+    "name": "Selkirk",
+    "url": "https://www2.gov.bc.ca/assets/gov/farming-natural-resources-and-industry/natural-resource-use/resource-roads/channel-maps/dse_road_channel_map_feb_2017.pdf",
+    "date": "2017-06-19",
+    "sha256": "7e71c6d111c11e8446e671e1f7916f8bf86b17ed097675188b874257e47c8c41"
+  },
+  {
+    "id": 2,
+    "name": "Rocky Mountain",
+    "url": "https://www2.gov.bc.ca/assets/gov/farming-natural-resources-and-industry/natural-resource-use/resource-roads/channel-maps/drm_rr_channels.pdf",
+    "date": "2016",
+    "sha256": "b316311bdd2221ef90f7717b1c47b64965fa1b0e8a077988c7d29d40ecf46727"
+  },
+  {
+    "id": 3,
+    "name": "Okanagan Shuswap",
+    "url": "https://www2.gov.bc.ca/assets/gov/farming-natural-resources-and-industry/natural-resource-use/resource-roads/channel-maps/ok_resource_road_channest_no_freq.pdf",
+    "date": "2017-02-01",
+    "sha256": "57ee5db9a975f70dfc097d064971976f207b384095f74f73d7056f2e41b66907"
+  },
+  {
+    "id": 4,
+    "name": "Thompson Rivers",
+    "url": "https://www2.gov.bc.ca/assets/gov/farming-natural-resources-and-industry/natural-resource-use/resource-roads/channel-maps/thompson_rivers_resource_road_channels_2017.pdf",
+    "date": "2017",
+    "sha256": "0001fb9a97236fadd1f622bd819b3f52bc75bec8a8458c7192c57760f5a319a0"
+  },
+  {
+    "id": 5,
+    "name": "Quesnel",
+    "url": "https://www2.gov.bc.ca/assets/gov/farming-natural-resources-and-industry/natural-resource-use/resource-roads/channel-maps/quesnel_road_channel_map_june2017.pdf",
+    "date": "2017-06-05",
+    "sha256": "55cb5cd35878a4ac3474204d6022cd689f8707cd393b662920d38565cc298c1c"
+  },
+  {
+    "id": 6,
+    "name": "Cascades · Lillooet",
+    "url": "https://www2.gov.bc.ca/assets/gov/farming-natural-resources-and-industry/natural-resource-use/resource-roads/channel-maps/lillooetradiopolysfinal.pdf",
+    "date": "2015-01",
+    "sha256": "a32db3fea838a7e90ea5d1bd18244aa4905dc7dcf45a84cfbdfcccff309c4acd"
+  },
+  {
+    "id": 7,
+    "name": "Cascades · Merritt",
+    "url": "https://www2.gov.bc.ca/assets/gov/farming-natural-resources-and-industry/natural-resource-use/resource-roads/channel-maps/merrittradiopolysfinal.pdf",
+    "date": "2015-01",
+    "sha256": "6cce5559580da748c251950a226dbdcc2d13fb58073464fc9d4f67783c755b8a"
+  },
+  {
+    "id": 8,
+    "name": "100 Mile House",
+    "url": "https://www2.gov.bc.ca/assets/gov/farming-natural-resources-and-industry/natural-resource-use/resource-roads/channel-maps/dmh_res_rd_channels_175.pdf",
+    "date": "2016-06-29",
+    "sha256": "0bf573fe1c7860fa822bf009a7ff3a1c987a9e3f5bbe810fd558af61ff87b2bc"
+  },
+  {
+    "id": 9,
+    "name": "Cariboo-Chilcotin",
+    "url": "https://www2.gov.bc.ca/assets/gov/farming-natural-resources-and-industry/natural-resource-use/resource-roads/channel-maps/central_caribou_2014_frequency_road_map_rv7.pdf",
+    "date": "2014-05",
+    "sha256": "560a500f740f527674f843a755be29d597958aaf6fecc47af1cf2e70d297cb58"
+  },
+  {
+    "id": 10,
+    "name": "Mackenzie South",
+    "url": "https://www2.gov.bc.ca/assets/gov/farming-natural-resources-and-industry/natural-resource-use/resource-roads/channel-maps/dmk_road_frequency_south.pdf",
+    "date": "2026-05-26",
+    "sha256": "839adf8c56b6c5428a325fed2a75053d859da7c97f4252681279fe600c0d2f21"
+  },
+  {
+    "id": 11,
+    "name": "Mackenzie North",
+    "url": "https://www2.gov.bc.ca/assets/gov/farming-natural-resources-and-industry/natural-resource-use/resource-roads/channel-maps/dmk_road_frequency_north.pdf",
+    "date": "2026-05-26",
+    "sha256": "d9b336684816b806b8ac1a9c6d63265e280a96408300fb3f3fc1bf30f48d35b8"
+  },
+  {
+    "id": 12,
+    "name": "Prince George",
+    "url": "https://www2.gov.bc.ca/assets/gov/farming-natural-resources-and-industry/natural-resource-use/resource-roads/channel-maps/pg_district_radio_frequency_map_georeferenced_low_resolution.pdf",
+    "date": "2022-03-03",
+    "sha256": "c9f1d0a1165788cbb17bc569bd7f9333eeed1121062971887b03427089c004b6"
+  },
+  {
+    "id": 13,
+    "name": "Robson Valley",
+    "url": "https://www2.gov.bc.ca/assets/gov/farming-natural-resources-and-industry/natural-resource-use/resource-roads/channel-maps/robson_radio_roads.pdf",
+    "date": "2018-10",
+    "sha256": "3ffa8ad3b65d590f920d525b003c0acbe7fa746cd249d30f9a6e098d23561bd7"
+  },
+  {
+    "id": 14,
+    "name": "Fort St. James",
+    "url": "https://www2.gov.bc.ca/assets/gov/farming-natural-resources-and-industry/natural-resource-use/resource-roads/channel-maps/dja_radio_freq_map.pdf",
+    "date": "2015-04-12",
+    "sha256": "e88fe7e490b3fbb2bb36789234e34dc9c8352efb1d7846c15ce1989eecae990f"
+  },
+  {
+    "id": 15,
+    "name": "Vanderhoof",
+    "url": "https://www2.gov.bc.ca/assets/gov/farming-natural-resources-and-industry/natural-resource-use/resource-roads/channel-maps/dva_radio_freq_map.pdf",
+    "date": "2015-04-14",
+    "sha256": "6be87c369bf0f171cff1f9ffa3984c9b2283ccaebb7b51047fd793536debea57"
+  },
+  {
+    "id": 16,
+    "name": "Nadina",
+    "url": "https://www2.gov.bc.ca/assets/gov/farming-natural-resources-and-industry/natural-resource-use/resource-roads/channel-maps/nadinachannelmap.pdf",
+    "date": "2015",
+    "sha256": "c400beae655f357c63c06d5601eaa4c2eda47969c060449d2321520df038fc5c"
+  },
+  {
+    "id": 17,
+    "name": "Coast Mountains",
+    "url": "https://www2.gov.bc.ca/assets/gov/farming-natural-resources-and-industry/natural-resource-use/resource-roads/channel-maps/coastmtnchannelmap.pdf",
+    "date": "2015-09-29",
+    "sha256": "11288785062ba9c4969223a0297bf50a127a37a1f266237dea419c23b3cf7602"
+  },
+  {
+    "id": 18,
+    "name": "Bulkley & Kispiox",
+    "url": "https://www2.gov.bc.ca/assets/gov/farming-natural-resources-and-industry/natural-resource-use/resource-roads/channel-maps/dbu_dki_channel_map.pdf",
+    "date": "2015-06-18",
+    "sha256": "ad4a979473c05ea611558919883d51768dd92b43abb84a23c101e15ad2555488"
+  },
+  {
+    "id": 19,
+    "name": "Cassiar",
+    "url": "https://www2.gov.bc.ca/assets/gov/farming-natural-resources-and-industry/natural-resource-use/resource-roads/channel-maps/skeenastikinecassiarchannelmap.pdf",
+    "date": "2015",
+    "sha256": "69060e65a82f7e0db80bee4f797a0b0118b68f9e59c5da9c2ae640af5baffc7d"
+  },
+  {
+    "id": 20,
+    "name": "Dawson Creek",
+    "url": "https://www2.gov.bc.ca/assets/gov/farming-natural-resources-and-industry/natural-resource-use/resource-roads/channel-maps/southpeace_radiofrequency_may26_2014.pdf",
+    "date": "2014-05-26",
+    "sha256": "298b53ab7e11534553655b8b4426af95ed1aa8767b87bb4af5442462ddba930d"
+  },
+  {
+    "id": 21,
+    "name": "Fort St. John",
+    "url": "https://www2.gov.bc.ca/assets/gov/farming-natural-resources-and-industry/natural-resource-use/resource-roads/channel-maps/fsj_northpeace_radiofrequency_april_29_2014.pdf",
+    "date": "2014-04-29",
+    "sha256": "cb1236892f58e25e1da072f059fd9949a608b5d85293596d68958eff2ba0998a"
+  },
+  {
+    "id": 22,
+    "name": "Fort Nelson",
+    "url": "https://www2.gov.bc.ca/assets/gov/farming-natural-resources-and-industry/natural-resource-use/resource-roads/channel-maps/fn_northpeace_radiofrequency_may_12_2014_final.pdf",
+    "date": "2014-05-12",
+    "sha256": "5314d9b20669d5c38710c64ea9a5567d210b0c40dd8f54341a3e9935a407a8dc"
+  },
+  {
+    "id": 23,
+    "name": "Chilliwack",
+    "url": "https://www2.gov.bc.ca/assets/gov/farming-natural-resources-and-industry/natural-resource-use/resource-roads/channel-maps/dck_resource_roads_radio_channels_map_-_january2018.pdf",
+    "date": "2018-01-29",
+    "sha256": "32345ecff8570f4be27547645a3bb5148edffa427dd55fa372a7d3c101b28f7c"
+  },
+  {
+    "id": 24,
+    "name": "Campbell River / Sunshine Coast / South Island",
+    "url": "https://www2.gov.bc.ca/assets/gov/farming-natural-resources-and-industry/natural-resource-use/resource-roads/channel-maps/coastradiofrequencynov23-2015_v10_8.pdf",
+    "date": "2015-01-30",
+    "sha256": "589f9bb250e76e9cf481ce4f2524e3ec6eb8158c9a113a19e21fd75cf6e43aa4"
+  },
+  {
+    "id": 25,
+    "name": "Haida Gwaii",
+    "url": "https://www2.gov.bc.ca/assets/gov/farming-natural-resources-and-industry/natural-resource-use/resource-roads/channel-maps/haidagwaiieffectivenov19-2018.pdf",
+    "date": "2018-11-19",
+    "sha256": "5bc6102cb8ecf3b50eab9b8948f4fa96c286f027cf492640261654f9576210cb"
+  },
+  {
+    "id": 26,
+    "name": "Sea to Sky",
+    "url": "https://www2.gov.bc.ca/assets/gov/farming-natural-resources-and-industry/natural-resource-use/resource-roads/local-road-safety-information/sea-to-sky/seatosky_road_channels_jul02_2025.pdf",
+    "date": "2025-07-02",
+    "sha256": "e4dd21c495ce5b830bca9cab54f64752a303e623c9925c10968b26d5155a1fad"
+  },
+  {
+    "id": 27,
+    "name": "North Island – Central Coast",
+    "url": "https://www2.gov.bc.ca/assets/gov/farming-natural-resources-and-industry/natural-resource-use/resource-roads/channel-maps/northislandjuly11-2014.pdf",
+    "date": "2014-07-11",
+    "sha256": "5b766590849d27e28b3bf813275593214cfba9b10edaa10b96b388aca558e675"
+  }
+]
