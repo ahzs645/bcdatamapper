@@ -1,0 +1,7 @@
+*.pdf
+*.gz
+*.png
+*.geojson
+cache/
+maps/
+work/
